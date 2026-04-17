@@ -26,5 +26,5 @@ pnpm-debug.log*
 
 # Skills
 .agents/skills/convercus-codebase-researcher/
-.claude/skills/convercus-codebase-researcher/
+.claude/skills/
 skills-lock.json
