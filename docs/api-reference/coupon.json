@@ -1,0 +1,6259 @@
+{
+  "components": {
+    "schemas": {
+      "AccountCoupon": {
+        "properties": {
+          "accountCouponId": {
+            "description": "unique identifier",
+            "type": "string"
+          },
+          "accountId": {
+            "description": "account identifier",
+            "type": "string"
+          },
+          "couponId": {
+            "description": "coupon identifier",
+            "type": "string"
+          },
+          "customProperties": {
+            "description": "Array of custom properties",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "externalCode": {
+            "$ref": "#/components/schemas/ExternalCode"
+          },
+          "externalReference": {
+            "type": "string"
+          },
+          "i18nFields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AccountCouponI18nFields"
+            },
+            "example": {
+              "de": {
+                "title": "Titel"
+              },
+              "en": {
+                "title": "Title"
+              }
+            },
+            "type": "object"
+          },
+          "images": {
+            "description": "Array of images including tags and urls",
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "type": "array"
+          },
+          "maxRedeemCount": {
+            "description": "maximal redeem count per account",
+            "type": "number"
+          },
+          "maxRedeemCountGlobal": {
+            "description": "maximal redeem count per coupon",
+            "type": "number"
+          },
+          "points": {
+            "description": "necessary point amount for redemption",
+            "type": "number"
+          },
+          "pointsOfRedemption": {
+            "description": "Array of programUnits where the coupon is redeemable",
+            "items": {
+              "$ref": "#/components/schemas/ProgramUnit"
+            },
+            "type": "array"
+          },
+          "redeemCount": {
+            "description": "current redeem count per accountcoupon",
+            "type": "number"
+          },
+          "redeemCountGlobal": {
+            "description": "current redeem count per coupon",
+            "type": "number"
+          },
+          "stateLevel": {
+            "description": "name of the necessary statelevel",
+            "type": "string"
+          },
+          "usageType": {
+            "enum": ["INCENTIVE", "REWARD"],
+            "type": "string"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          }
+        },
+        "title": "AccountCoupon",
+        "type": "object"
+      },
+      "AccountCouponI18nFields": {
+        "description": "Contains title, subtitle and description fields for the specified language (key)",
+        "properties": {
+          "description": {
+            "description": "Descriptions",
+            "type": "string"
+          },
+          "subTitle": {
+            "description": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "description": "Title",
+            "type": "string"
+          }
+        },
+        "title": "AccountCouponI18nFields",
+        "type": "object"
+      },
+      "AccountCouponV2": {
+        "properties": {
+          "accountCouponId": {
+            "description": "unique identifier",
+            "type": "string"
+          },
+          "accountId": {
+            "description": "account identifier",
+            "type": "string"
+          },
+          "activation": {
+            "$ref": "#/components/schemas/Activation"
+          },
+          "assignationType": {
+            "description": "Describes if this coupon can be assigned or its conditions get calculated dynamically",
+            "enum": ["CAMPAIGN", "DYNAMIC"],
+            "example": "DYNAMIC",
+            "type": "string"
+          },
+          "couponId": {
+            "description": "coupon identifier",
+            "type": "string"
+          },
+          "couponStatus": {
+            "description": "coupon status",
+            "enum": ["ACTIVE", "INACTIVE", "PENDING", "TERMINATED"],
+            "type": "string"
+          },
+          "couponValue": {
+            "description": "necessary point amount for redemption",
+            "example": 100,
+            "type": "number"
+          },
+          "customProperties": {
+            "description": "Array of custom properties",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "externalCode": {
+            "$ref": "#/components/schemas/ExternalCode"
+          },
+          "externalReference": {
+            "type": "string"
+          },
+          "i18nFields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AccountCouponV2I18nFields"
+            },
+            "example": {
+              "de": {
+                "title": "Titel"
+              },
+              "en": {
+                "title": "Title"
+              }
+            },
+            "type": "object"
+          },
+          "images": {
+            "description": "Array of images including tags and urls",
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "type": "array"
+          },
+          "maxRedeemCount": {
+            "description": "maximal redeem count per account",
+            "type": "number"
+          },
+          "maxRedeemCountGlobal": {
+            "description": "maximal redeem count per coupon",
+            "type": "number"
+          },
+          "name": {
+            "description": "coupon name",
+            "type": "string"
+          },
+          "pointsOfRedemption": {
+            "description": "Array of programUnits where the coupon is redeemable",
+            "items": {
+              "$ref": "#/components/schemas/ProgramUnit"
+            },
+            "type": "array"
+          },
+          "reasonNotRedeemable": {
+            "description": "contains a list of codes indicating the invalid conditions when <code>redeemable=false</code>. All possible errors are: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b> The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b> The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE (Redeem limit by code):</b> The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b> The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b> The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b> The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b> The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li><li><b>NO_CONDITIONS_FOUND:</b> The coupon conditions are empty.</li><li><b>CONDITION_EVALUATION_ERROR:</b> An error occurred evaluating coupon conditions.</li></ul>",
+            "items": {
+              "enum": [
+                "NO_LONGER_REDEEMABLE",
+                "NOT_YET_REDEEMABLE",
+                "NO_MORE_REDEEM_BY_ACCOUNT",
+                "NO_MORE_REDEEM_BY_PROGRAM",
+                "NO_MORE_REDEEM_BY_PROMOCODE",
+                "WRONG_INTERACTION_POINT",
+                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS",
+                "ACCOUNT_NOT_HAVE_MEMBERSHIP",
+                "ACCOUNT_NOT_HAVE_STATUS_LEVEL",
+                "ACCOUNT_NOT_HAVE_RATING_LEVELS",
+                "NO_CONDITIONS_FOUND",
+                "CONDITION_EVALUATION_ERROR"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "redeemActions": {
+            "description": "Array of actions that will be executed at redemption",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "redeemCount": {
+            "description": "current redeem count per accountcoupon",
+            "type": "number"
+          },
+          "redeemCountGlobal": {
+            "description": "current redeem count per coupon",
+            "type": "number"
+          },
+          "redeemable": {
+            "description": "tells if coupon can be redeemed",
+            "type": "boolean"
+          },
+          "stateLevel": {
+            "description": "name of the necessary statelevel",
+            "type": "string"
+          },
+          "usageType": {
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ],
+            "type": "string"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          }
+        },
+        "title": "AccountCouponV2",
+        "type": "object"
+      },
+      "AccountCouponV2I18nFields": {
+        "description": "Contains title, subtitle and description fields for the specified language (key)",
+        "properties": {
+          "bookingText": {
+            "description": "Booking text",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description",
+            "type": "string"
+          },
+          "subTitle": {
+            "description": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "description": "Title",
+            "type": "string"
+          }
+        },
+        "title": "AccountCouponV2I18nFields",
+        "type": "object"
+      },
+      "Action": {
+        "properties": {
+          "actionType": {
+            "enum": [
+              "DISCOUNTACTION",
+              "FIXEDPOINTACTION",
+              "MULTIPLIERACTION",
+              "NOMINALDISCOUNTACTION"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "example": "1000",
+            "type": "string"
+          }
+        },
+        "required": ["actionType", "value"],
+        "title": "Action",
+        "type": "object"
+      },
+      "Activation": {
+        "properties": {
+          "activatable": {
+            "description": "info whether the accountcoupon is activatable or not",
+            "example": false,
+            "type": "boolean"
+          },
+          "activated": {
+            "description": "activation state of the accountcoupon. is not set when activatable is false",
+            "type": "boolean"
+          },
+          "lastActivationDate": {
+            "description": "Last activated date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          }
+        },
+        "required": ["activatable"],
+        "title": "Activation",
+        "type": "object"
+      },
+      "ActivationPatchData": {
+        "properties": {
+          "activated": {
+            "description": "Whether the account coupon is activated and will be redeemed the next time the conditions match or not.",
+            "example": true,
+            "type": "boolean"
+          }
+        },
+        "required": ["activated"],
+        "title": "ActivationPatchData",
+        "type": "object"
+      },
+      "AmountOfAssignedAccountsToCoupon": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "title": "AmountOfAssignedAccountsToCoupon",
+        "type": "object"
+      },
+      "AssignedAccountCoupon": {
+        "properties": {
+          "accountCouponId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "accountRedemptionLimit": {
+            "description": "custom account redemption limit",
+            "example": 3,
+            "type": "integer"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "description": "additional information for coupon personalization",
+            "example": {
+              "de": {
+                "var1": "var1_de_value",
+                "var2": "var2_de_value",
+                "var3": "var3_de_value"
+              },
+              "en": {
+                "var1": "var1_en_value",
+                "var2": "var2_en_value",
+                "var3": "var3_en_value"
+              },
+              "fr": {
+                "var1": "var1_fr_value",
+                "var2": "var2_fr_value",
+                "var3": "var3_fr_value"
+              }
+            },
+            "type": "object"
+          },
+          "pushDate": {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "pushNotification": {
+            "description": "Notify using push notifications",
+            "example": true,
+            "type": "boolean"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          }
+        },
+        "title": "AssignedAccountCoupon",
+        "type": "object"
+      },
+      "AssignedAccountCouponData": {
+        "properties": {
+          "accountRedemptionLimit": {
+            "description": "custom account redemption limit",
+            "example": 3,
+            "type": "integer"
+          },
+          "payload": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "description": "additional information for coupon personalization",
+            "example": {
+              "de": {
+                "var1": "var1_de_value",
+                "var2": "var2_de_value",
+                "var3": "var3_de_value"
+              },
+              "en": {
+                "var1": "var1_en_value",
+                "var2": "var2_en_value",
+                "var3": "var3_en_value"
+              },
+              "fr": {
+                "var1": "var1_fr_value",
+                "var2": "var2_fr_value",
+                "var3": "var3_fr_value"
+              }
+            },
+            "type": "object"
+          },
+          "pushDate": {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "pushNotification": {
+            "description": "Notify using push notifications",
+            "example": true,
+            "type": "boolean"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          }
+        },
+        "title": "AssignedAccountCouponData",
+        "type": "object"
+      },
+      "BatchAccountCouponAssign": {
+        "properties": {
+          "accountRedemptionLimit": {
+            "description": "custom account redemption limit",
+            "example": 3,
+            "type": "integer"
+          },
+          "completedCount": {
+            "example": 132,
+            "format": "int32",
+            "type": "integer"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "errorsCount": {
+            "example": 23,
+            "format": "int32",
+            "type": "integer"
+          },
+          "finishDate": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "initDate": {
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/BatchAccountCouponAssignMessages"
+            },
+            "type": "array"
+          },
+          "pushDate": {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "pushNotification": {
+            "description": "Notify using push notifications",
+            "example": true,
+            "type": "boolean"
+          },
+          "rowsCount": {
+            "example": 132,
+            "format": "int32",
+            "type": "integer"
+          },
+          "selectionCriteria": {
+            "example": "RFM",
+            "type": "string"
+          },
+          "startedBy": {
+            "type": "string"
+          },
+          "status": {
+            "enum": ["ABORTED", "ERROR", "FINISHED", "PROCESSING"],
+            "type": "string"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          }
+        },
+        "title": "BatchAccountCouponAssign",
+        "type": "object"
+      },
+      "BatchAccountCouponAssignFields": {
+        "description": "BatchAccountCouponAssign fields for sorting and filtering",
+        "enum": [
+          "id",
+          "completedCount",
+          "couponId",
+          "errorsCount",
+          "finishDate",
+          "initDate",
+          "pushDate",
+          "pushNotification",
+          "rowsCount",
+          "selectionCriteria",
+          "startedBy",
+          "status",
+          "validFrom",
+          "validTo",
+          "visibleFrom",
+          "visibleTo"
+        ],
+        "type": "string"
+      },
+      "BatchAccountCouponAssignMessages": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "title": "BatchAccountCouponAssignMessages",
+        "type": "object"
+      },
+      "BatchAccountCouponAssignV2": {
+        "properties": {
+          "accountRedemptionLimit": {
+            "description": "custom account redemption limit",
+            "example": 3,
+            "type": "integer"
+          },
+          "completedCount": {
+            "example": 132,
+            "format": "int32",
+            "type": "integer"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "errorsCount": {
+            "example": 23,
+            "format": "int32",
+            "type": "integer"
+          },
+          "finishDate": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "initDate": {
+            "type": "string"
+          },
+          "pushDate": {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "pushNotification": {
+            "description": "Notify using push notifications",
+            "example": true,
+            "type": "boolean"
+          },
+          "rowsCount": {
+            "example": 132,
+            "format": "int32",
+            "type": "integer"
+          },
+          "selectionCriteria": {
+            "example": "RFM",
+            "type": "string"
+          },
+          "startedBy": {
+            "type": "string"
+          },
+          "status": {
+            "enum": ["ABORTED", "ERROR", "FINISHED", "PROCESSING"],
+            "type": "string"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-03-01T00:00:00.000Z",
+            "type": "string"
+          },
+          "visibleTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "example": "2020-06-01T00:00:00.000Z",
+            "type": "string"
+          }
+        },
+        "title": "BatchAccountCouponAssignV2",
+        "type": "object"
+      },
+      "BatchAccountCouponResponse": {
+        "properties": {
+          "count": {
+            "description": "Indicates the number of records returned in the current page.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/BatchAccountCouponAssignV2"
+            },
+            "type": "array"
+          },
+          "page": {
+            "description": "Indicates the current page number in the paginated response. The first page is represented as 1.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageCount": {
+            "description": "Represents the total number of pages available based on the current page size and the total number of records.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "total": {
+            "description": "Represents the total number of records available across all pages.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "title": "BatchAccountCouponResponse",
+        "type": "object"
+      },
+      "BatchAssignment": {
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "description": "additional information for coupon personalization",
+            "example": {
+              "de": {
+                "var1": "var1_de_value",
+                "var2": "var2_de_value",
+                "var3": "var3_de_value"
+              },
+              "en": {
+                "var1": "var1_en_value",
+                "var2": "var2_en_value",
+                "var3": "var3_en_value"
+              },
+              "fr": {
+                "var1": "var1_fr_value",
+                "var2": "var2_fr_value",
+                "var3": "var3_fr_value"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": ["accountId"],
+        "title": "BatchAssignment",
+        "type": "object"
+      },
+      "BatchScore": {
+        "properties": {
+          "analysisWindow": {
+            "description": "Analysis window",
+            "enum": ["12 months", "24 months"],
+            "type": "string"
+          },
+          "maxMonetaryValue": {
+            "description": "Max monetary value",
+            "type": "number"
+          },
+          "minMonetaryValue": {
+            "description": "Min monetary value",
+            "type": "number"
+          },
+          "segment": {
+            "description": "Segment ID",
+            "type": "number"
+          }
+        },
+        "title": "BatchScore",
+        "type": "object"
+      },
+      "Condition": {
+        "properties": {
+          "conditionType": {
+            "enum": [
+              "amount",
+              "boolean",
+              "effectiveness",
+              "maxRedeem",
+              "points",
+              "product",
+              "programUnit",
+              "statelevel",
+              "ratinglevel"
+            ],
+            "type": "string"
+          },
+          "conditionUsage": {
+            "enum": ["REDEEM", "REDEEM_VISIBILITY", "VISIBILITY"],
+            "type": "string"
+          },
+          "operator": {
+            "description": "operator",
+            "enum": ["<", "<=", "==", ">", ">=", "in"],
+            "type": "string",
+            "x-enum-varnames": [
+              "LessThan",
+              "LessThanOrEqualTo",
+              "Equal",
+              "GreaterThan",
+              "GreaterThanOrEqualTo",
+              "In"
+            ]
+          },
+          "propertyPath": {
+            "description": "property",
+            "enum": [
+              "account.anonymous",
+              "account.maxRedeem",
+              "account.points",
+              "account.stateLevel",
+              "promocode.maxRedeem",
+              "coupon.maxRedeem",
+              "coupon.programUnit",
+              "product.groupCode",
+              "product.itemId",
+              "product.brandCode",
+              "product.subGroupCode",
+              "system.currentDateTime",
+              "transaction.loyaltyRevenue",
+              "transaction.revenue",
+              "transaction.transactionTime",
+              "account.ratingLevel"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "description": "value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conditionType",
+          "conditionUsage",
+          "operator",
+          "propertyPath",
+          "value"
+        ],
+        "title": "Condition",
+        "type": "object"
+      },
+      "Coupon": {
+        "properties": {
+          "activatable": {
+            "description": "Whether the coupon is activatable or not",
+            "example": true,
+            "type": "boolean"
+          },
+          "assignationType": {
+            "description": "Describes if this coupon can be assigned or its conditions get calculated dynamically",
+            "enum": ["CAMPAIGN", "DYNAMIC", "PROMOCODE"],
+            "example": "DYNAMIC",
+            "type": "string"
+          },
+          "assignmentCount": {
+            "description": "number of account assignment, if the same account is assigned more than once, the assignmentCount is increased",
+            "example": 100,
+            "type": "integer"
+          },
+          "codeAssigmentMode": {
+            "description": "Promocode assigment mode",
+            "enum": ["GENERIC_CODE", "UNIQUE_CODE"],
+            "type": "string"
+          },
+          "conditions": {
+            "description": "Array of conditions that must be fulfilled for user assignment",
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            },
+            "type": "array"
+          },
+          "couponId": {
+            "description": "unique identifier",
+            "type": "string"
+          },
+          "createDatetime": {
+            "deprecated": true,
+            "description": "Creation timestamp in ISO8601 (e.g. 2018-02-05T09:10:16Z). Deprecated, use createdAt",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Creation timestamp in ISO8601 format (e.g. 2018-02-05T09:10:16Z)",
+            "example": "2025-09-29T12:34:56Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "description": "UUID of the user who created this coupon",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          },
+          "customProperties": {
+            "description": "Array of custom properties",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "deleteDatetime": {
+            "description": "Deletion timestamp in ISO8601 (e.g. 2018-02-05T09:10:16Z)",
+            "type": "string"
+          },
+          "externalCode": {
+            "$ref": "#/components/schemas/ExternalCode"
+          },
+          "externalReference": {
+            "description": "external identifier",
+            "type": "string"
+          },
+          "i18nFields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CouponDataI18nFields"
+            },
+            "example": {
+              "de": {
+                "title": "Titel"
+              },
+              "en": {
+                "title": "Title"
+              }
+            },
+            "type": "object"
+          },
+          "images": {
+            "description": "Array of images including tags and urls",
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "type": "array"
+          },
+          "lastEditorId": {
+            "deprecated": true,
+            "description": "Last user editing the coupon. Deprecated, use updatedBy",
+            "example": "6cf57396-4f86-330b-a231-b534398f5706",
+            "type": "string"
+          },
+          "lastUpdate": {
+            "deprecated": true,
+            "description": "Last update timestamp in ISO8601 (e.g. 2018-02-05T09:10:16Z). Deprecated, use updatedAt",
+            "type": "string"
+          },
+          "managingUnit": {
+            "$ref": "#/components/schemas/ProgramUnit"
+          },
+          "name": {
+            "description": "coupon name",
+            "type": "string"
+          },
+          "redeemActions": {
+            "description": "Array of actions that will be executed at redemption",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "reedemCount": {
+            "description": "global count, how often the coupon has already been redeemed",
+            "type": "number"
+          },
+          "sponsor": {
+            "$ref": "#/components/schemas/ProgramUnit"
+          },
+          "status": {
+            "description": "Status of the coupon",
+            "enum": ["ACTIVE", "INACTIVE", "TERMINATED", "PENDING"],
+            "example": "ACTIVE",
+            "type": "string"
+          },
+          "trigger": {
+            "description": "Trigger for the coupon to be applied",
+            "enum": ["MANUAL", "TRANSACTION"],
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update timestamp in ISO8601 format (e.g. 2018-02-05T09:10:16Z)",
+            "example": "2025-09-29T15:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedBy": {
+            "description": "UUID of the user who last updated this coupon",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "format": "uuid",
+            "type": "string"
+          },
+          "usageType": {
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ],
+            "type": "string"
+          },
+          "variables": {
+            "description": "Allowed list of variables to set as part of coupon title, subtitle and description",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": ["managingUnit", "trigger"],
+        "title": "Coupon",
+        "type": "object"
+      },
+      "CouponCode": {
+        "properties": {
+          "externalValue": {
+            "description": "external Code readable by POS",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          },
+          "value": {
+            "description": "Code readable by POS",
+            "type": "string"
+          }
+        },
+        "required": ["value"],
+        "title": "CouponCode",
+        "type": "object"
+      },
+      "CouponData": {
+        "properties": {
+          "activatable": {
+            "description": "Whether the coupon is activatable or not",
+            "example": true,
+            "type": "boolean"
+          },
+          "assignationType": {
+            "description": "Describes if this coupon can be assigned or its conditions get calculated dynamically",
+            "enum": ["CAMPAIGN", "DYNAMIC", "PROMOCODE"],
+            "example": "DYNAMIC",
+            "type": "string"
+          },
+          "conditions": {
+            "description": "Array of conditions that must be fulfilled for user assignment",
+            "example": [
+              {
+                "conditionType": "effectiveness",
+                "conditionUsage": "VISIBILITY",
+                "operator": ">=",
+                "propertyPath": "system.currentDateTime",
+                "value": "2019-03-01T00:00:00.000Z"
+              },
+              {
+                "conditionType": "points",
+                "conditionUsage": "REDEEM",
+                "operator": ">=",
+                "propertyPath": "account.points",
+                "value": 5000
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            },
+            "type": "array"
+          },
+          "customProperties": {
+            "description": "Array of custom properties",
+            "example": [
+              {
+                "name": "Redeem_Channel",
+                "value": "online"
+              },
+              {
+                "name": "SortOrder",
+                "value": 10
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "externalCode": {
+            "$ref": "#/components/schemas/ExternalCode"
+          },
+          "externalReference": {
+            "description": "external identifier",
+            "example": "ext_1",
+            "type": "string"
+          },
+          "i18nFields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CouponDataI18nFields"
+            },
+            "example": {
+              "de": {
+                "title": "Titel"
+              },
+              "en": {
+                "title": "Title"
+              }
+            },
+            "type": "object"
+          },
+          "images": {
+            "description": "Array of images including tags and urls",
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "redeemActions": {
+            "description": "Array of actions that will be executed at redemption",
+            "example": [
+              {
+                "actionType": "FixedPointAction",
+                "value": 100
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "sponsor": {
+            "$ref": "#/components/schemas/ProgramUnit"
+          },
+          "trigger": {
+            "description": "Trigger for the coupon to be applied",
+            "enum": ["MANUAL", "TRANSACTION"],
+            "type": "string"
+          },
+          "usageType": {
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ],
+            "example": "REWARD",
+            "type": "string"
+          },
+          "variables": {
+            "description": "Allowed list of variables to set as part of coupon title, subtitle and description",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": ["i18nFields", "trigger", "usageType"],
+        "title": "CouponData",
+        "type": "object"
+      },
+      "CouponDataI18nFields": {
+        "description": "Contains title, subtitle and description fields for the specified language (key)",
+        "properties": {
+          "bookingText": {
+            "description": "Booking text",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description",
+            "type": "string"
+          },
+          "subTitle": {
+            "description": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "description": "Title",
+            "type": "string"
+          }
+        },
+        "title": "CouponDataI18nFields",
+        "type": "object"
+      },
+      "CouponPaginationDTO": {
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/Coupon"
+            },
+            "type": "array"
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "numberOfElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "title": "CouponPaginationDTO",
+        "type": "object"
+      },
+      "CouponStatusData": {
+        "properties": {
+          "status": {
+            "enum": ["ACTIVE", "INACTIVE", "TERMINATED", "PENDING"],
+            "example": "INACTIVE",
+            "type": "string"
+          }
+        },
+        "required": ["status"],
+        "title": "CouponStatusData",
+        "type": "object"
+      },
+      "CustomProperty": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["name", "value"],
+        "title": "CustomProperty",
+        "type": "object"
+      },
+      "ErrorInfo": {
+        "properties": {
+          "code": {
+            "description": "code representing an specific exception",
+            "enum": [
+              "IMAGE_LIMIT_EXCEEDED",
+              "IMAGE_PROCESSING_ERROR",
+              "INTERNAL_SERVER_ERROR",
+              "CONDITION_NOT_FULFILLED",
+              "CONDITION_NOT_DEFINED",
+              "ACCOUNT_LOCKED",
+              "COUPON_NOT_FOUND",
+              "PROMOCODE_NOT_FOUND",
+              "COUPON_NOT_PROMOCODE",
+              "COUPON_NOT_ACTIVATABLE",
+              "COUPON_PREVIEW_NOT_AVAILABLE",
+              "COUPON_NOT_ASSIGNED_ACCOUNT",
+              "COUPON_NOT_VALID",
+              "COUPON_NOT_MANUAL_REDEEMABLE",
+              "COUPON_NOT_ACTIVATED",
+              "COUPON_REDEMPTION_IN_PROGRESS",
+              "CONDITION_VALIDATION_ERROR",
+              "OWNER_APPROVAL_REJECTED"
+            ],
+            "example": "ACCOUNT_LOCKED",
+            "type": "string"
+          },
+          "details": {
+            "description": "coupon identifier",
+            "type": "string"
+          },
+          "errorType": {
+            "description": "name of the exception",
+            "example": "CouponNotFount",
+            "type": "string"
+          },
+          "message": {
+            "description": "error description",
+            "example": "requested coupon does not exist",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "name of the service returning the error",
+            "example": "account-core",
+            "type": "string"
+          }
+        },
+        "title": "ErrorInfo",
+        "type": "object"
+      },
+      "ExternalCode": {
+        "description": "external Code readable by POS",
+        "properties": {
+          "type": {
+            "enum": ["ENDPOINT", "TEXT"],
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "title": "ExternalCode",
+        "type": "object"
+      },
+      "ExternalReferenceValidationDTO": {
+        "properties": {
+          "exists": {
+            "description": "whether the external reference belongs to a coupon or not",
+            "type": "boolean"
+          }
+        },
+        "title": "ExternalReferenceValidationDTO",
+        "type": "object"
+      },
+      "GenericCodeDTO": {
+        "properties": {
+          "couponId": {
+            "description": "unique identifier of the coupon",
+            "example": "781508aa-e5d7-4228-94f8-f5db8065f133",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Creation timestamp in ISO8601 (e.g. 2023-11-08T09:10:16Z)",
+            "example": "2023-11-08T09:10:16.000Z",
+            "type": "string"
+          },
+          "description": {
+            "description": "description of the promo code",
+            "example": "My first promo code",
+            "type": "string"
+          },
+          "promoCodeId": {
+            "description": "unique identifier of promocodes",
+            "example": "28fdc348-628b-4efc-b186-cf3d0f7cf0aa",
+            "type": "string"
+          },
+          "promocode": {
+            "description": "the promo code created",
+            "example": "HelloWorld",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status of the promo code",
+            "enum": ["ACTIVE", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          }
+        },
+        "required": ["couponId", "promoCodeId", "promocode", "status"],
+        "title": "GenericCodeDTO",
+        "type": "object"
+      },
+      "GenericCodeData": {
+        "properties": {
+          "description": {
+            "description": "description of the promo code",
+            "example": "My first promo code",
+            "type": "string"
+          },
+          "promocode": {
+            "description": "The promo code that you want to use",
+            "example": "HelloWorld",
+            "type": "string"
+          }
+        },
+        "required": ["promocode"],
+        "title": "GenericCodeData",
+        "type": "object"
+      },
+      "Image": {
+        "description": "Image object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "example": "unicorn.jpg",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the saved image file",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags related to the image",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "targetLink": {
+            "description": "URL",
+            "type": "string"
+          }
+        },
+        "title": "Image",
+        "type": "object"
+      },
+      "ImageDTO": {
+        "description": "Image object",
+        "properties": {
+          "fileUrl": {
+            "description": "Path of the saved image file",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "example": "unicorn.jpg",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags related to the image",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "title": "ImageDTO",
+        "type": "object"
+      },
+      "LastRedemptionDTO": {
+        "properties": {
+          "redemptionId": {
+            "description": "redemption identifier",
+            "type": "string"
+          }
+        },
+        "title": "LastRedemptionDTO",
+        "type": "object"
+      },
+      "MessagePaginationDTO": {
+        "properties": {
+          "content": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "title": "MessagePaginationDTO",
+        "type": "object"
+      },
+      "Number": {
+        "title": "Number",
+        "type": "object"
+      },
+      "Order": {
+        "description": "Sorting order",
+        "enum": ["asc", "desc"],
+        "type": "string"
+      },
+      "ProductCondition": {
+        "properties": {
+          "brandCodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxTransactionRevenue": {
+            "type": "number"
+          },
+          "minTransactionRevenue": {
+            "type": "number"
+          },
+          "productGroupIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "productIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "productSubGroupIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "title": "ProductCondition",
+        "type": "object"
+      },
+      "ProgramUnit": {
+        "properties": {
+          "unitType": {
+            "enum": ["INTERACTIONPOINT", "PARTNER", "PROGRAM", "STORE"],
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["unitType", "value"],
+        "title": "ProgramUnit",
+        "type": "object"
+      },
+      "RedeemableDetailsDTO": {
+        "properties": {
+          "accountId": {
+            "description": "account identifier, valid only for ACCOUNTCOUPONID",
+            "type": "string"
+          },
+          "activation": {
+            "$ref": "#/components/schemas/Activation"
+          },
+          "assignationType": {
+            "description": "Describes if this coupon can be assigned or its conditions get calculated dynamically",
+            "enum": ["CAMPAIGN", "DYNAMIC", "PROMOCODE"],
+            "example": "DYNAMIC",
+            "type": "string"
+          },
+          "couponId": {
+            "description": "coupon identifier",
+            "type": "string"
+          },
+          "couponStatus": {
+            "description": "coupon status",
+            "enum": ["ACTIVE", "INACTIVE", "PENDING", "TERMINATED"],
+            "type": "string"
+          },
+          "couponValue": {
+            "description": "necessary point amount for redemption",
+            "example": 100,
+            "type": "number"
+          },
+          "customProperties": {
+            "description": "Array of custom properties",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "externalCode": {
+            "$ref": "#/components/schemas/ExternalCode"
+          },
+          "externalReference": {
+            "type": "string"
+          },
+          "i18nFields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AccountCouponV2I18nFields"
+            },
+            "example": {
+              "de": {
+                "title": "Titel"
+              },
+              "en": {
+                "title": "Title"
+              }
+            },
+            "type": "object"
+          },
+          "images": {
+            "description": "Array of images including tags and urls",
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "type": "array"
+          },
+          "lastRedemption": {
+            "$ref": "#/components/schemas/LastRedemptionDTO"
+          },
+          "maxRedeemCount": {
+            "description": "maximal redeem count per account",
+            "type": "number"
+          },
+          "maxRedeemCountGlobal": {
+            "description": "maximal redeem count per coupon",
+            "type": "number"
+          },
+          "name": {
+            "description": "coupon name",
+            "type": "string"
+          },
+          "pointsOfRedemption": {
+            "description": "Array of programUnits where the coupon is redeemable",
+            "items": {
+              "$ref": "#/components/schemas/ProgramUnit"
+            },
+            "type": "array"
+          },
+          "productCondition": {
+            "$ref": "#/components/schemas/ProductCondition"
+          },
+          "reasonNotRedeemable": {
+            "description": "contains a list of codes indicating the invalid conditions when <code>redeemable=false</code>. All possible errors are: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b> The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b> The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE (Redeem limit by code):</b> The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b> The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b> The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b> The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b> The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li><li><b>NO_CONDITIONS_FOUND:</b> The coupon conditions are empty.</li><li><b>CONDITION_EVALUATION_ERROR:</b> An error occurred evaluating coupon conditions.</li></ul>",
+            "items": {
+              "enum": [
+                "NO_LONGER_REDEEMABLE",
+                "NOT_YET_REDEEMABLE",
+                "NO_MORE_REDEEM_BY_ACCOUNT",
+                "NO_MORE_REDEEM_BY_PROGRAM",
+                "NO_MORE_REDEEM_BY_PROMOCODE",
+                "WRONG_INTERACTION_POINT",
+                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS",
+                "ACCOUNT_NOT_HAVE_MEMBERSHIP",
+                "ACCOUNT_NOT_HAVE_STATUS_LEVEL",
+                "ACCOUNT_NOT_HAVE_RATING_LEVELS",
+                "NO_CONDITIONS_FOUND",
+                "CONDITION_EVALUATION_ERROR"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "redeemActions": {
+            "description": "Array of actions that will be executed at redemption",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "redeemCount": {
+            "description": "current redeem count per accountcoupon",
+            "type": "number"
+          },
+          "redeemCountGlobal": {
+            "description": "current redeem count per coupon",
+            "type": "number"
+          },
+          "redeemable": {
+            "description": "tells if coupon can be redeemed",
+            "type": "boolean"
+          },
+          "redeemableId": {
+            "description": "unique AccountCoupon/Promo-code",
+            "type": "string"
+          },
+          "redeemableIdType": {
+            "description": "redeemableId type",
+            "enum": ["ACCOUNTCOUPONID", "EXTERNALREFERENCE", "PROMOCODE"],
+            "type": "string"
+          },
+          "stateLevel": {
+            "description": "name of the necessary statelevel, valid only for ACCOUNTCOUPONID",
+            "type": "string"
+          },
+          "usageType": {
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ],
+            "type": "string"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "type": "string"
+          }
+        },
+        "title": "RedeemableDetailsDTO",
+        "type": "object"
+      },
+      "RedemptionLimitCommand": {
+        "properties": {
+          "accountRedemptionLimit": {
+            "description": "custom account redemption limit",
+            "example": 3,
+            "type": "integer"
+          }
+        },
+        "title": "RedemptionLimitCommand",
+        "type": "object"
+      },
+      "UniqueIndividualCodeDTO": {
+        "properties": {
+          "batchId": {
+            "description": "unique identifier",
+            "example": "28fdc348-628b-4efc-b186-cf3d0f7cf0aa",
+            "type": "string"
+          },
+          "couponId": {
+            "description": "unique identifier of the coupon",
+            "example": "781508aa-e5d7-4228-94f8-f5db8065f133",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Creation timestamp in ISO8601 (e.g. 2023-11-08T09:10:16Z)",
+            "example": "2023-11-08T09:10:16.000Z",
+            "type": "string"
+          },
+          "description": {
+            "description": "description of the promo code",
+            "example": "My first promo code batch",
+            "type": "string"
+          },
+          "prefix": {
+            "description": "string used at the beginner of the promo code",
+            "example": "SUMMER",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "number of promo codes generated",
+            "example": 1,
+            "type": "integer"
+          },
+          "status": {
+            "description": "Status of the batch",
+            "enum": ["PENDING", "CREATING", "CREATED", "TERMINATED"],
+            "example": "CREATED",
+            "type": "string"
+          },
+          "suffix": {
+            "description": "string used at the end of the promo code",
+            "example": "2024",
+            "type": "string"
+          },
+          "urlFile": {
+            "description": "url to get the file with the promo codes generated",
+            "example": "path/to/fil/of/promocodes",
+            "type": "string"
+          }
+        },
+        "required": ["batchId", "couponId", "quantity", "status"],
+        "title": "UniqueIndividualCodeDTO",
+        "type": "object"
+      },
+      "UniqueIndividualCodeData": {
+        "properties": {
+          "description": {
+            "description": "description of the promo code",
+            "example": "My first promo code batch",
+            "type": "string"
+          },
+          "format": {
+            "description": "regex used to create the promo codes",
+            "enum": [
+              "ALPHANUMERIC",
+              "ALPHANUMERIC_UPPERCASE",
+              "EAN_18",
+              "ALPHANUMERIC_10_CAP",
+              "ALPHANUMERIC_12_CAP",
+              "ODE-BARCODE_EAN18",
+              "OAT-BARCODE_EAN18",
+              "OSK-BARCODE_EAN18",
+              "OCH-BARCODE_EAN18",
+              "OPL-BARCODE_EAN18",
+              "OHU-BARCODE_EAN18",
+              "OIT-BARCODE_EAN18",
+              "OCZ-BARCODE_EAN18"
+            ],
+            "example": "ALPHANUMERIC",
+            "type": "string"
+          },
+          "prefix": {
+            "description": "string used at the beginner of the promo code",
+            "example": "SUMMER",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "number of promo codes generated",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "suffix": {
+            "description": "string used at the end of the promo code",
+            "example": "2024",
+            "type": "string"
+          }
+        },
+        "required": ["quantity"],
+        "title": "UniqueIndividualCodeData",
+        "type": "object"
+      },
+      "UniqueIndividualUploadCodeDTO": {
+        "properties": {
+          "batchId": {
+            "description": "unique identifier",
+            "example": "28fdc348-628b-4efc-b186-cf3d0f7cf0aa",
+            "type": "string"
+          },
+          "couponId": {
+            "description": "unique identifier of the coupon",
+            "example": "781508aa-e5d7-4228-94f8-f5db8065f133",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Creation timestamp in ISO8601 (e.g. 2023-11-08T09:10:16Z)",
+            "example": "2023-11-08T09:10:16.000Z",
+            "type": "string"
+          },
+          "createdPromoCodes": {
+            "description": "number of promo codes created",
+            "example": 1,
+            "type": "integer"
+          },
+          "description": {
+            "description": "description of the promo code",
+            "example": "My first promo code batch",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "number of promo codes generated",
+            "example": 1,
+            "type": "integer"
+          },
+          "status": {
+            "description": "Status of the batch",
+            "enum": [
+              "PENDING",
+              "CREATING",
+              "CREATED",
+              "TERMINATED",
+              "INCOMPLETE"
+            ],
+            "example": "CREATED",
+            "type": "string"
+          },
+          "urlFile": {
+            "description": "url to get the file with the promo codes generated",
+            "example": "path/to/fil/of/promocodes",
+            "type": "string"
+          }
+        },
+        "required": ["batchId", "couponId", "quantity", "status"],
+        "title": "UniqueIndividualUploadCodeDTO",
+        "type": "object"
+      },
+      "UniqueIndividualUploadCodeData": {
+        "properties": {
+          "description": {
+            "description": "description of the promo code",
+            "example": "My first promo code batch",
+            "type": "string"
+          },
+          "promocode": {
+            "description": "all the promo codes that you want to add",
+            "example": "",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": ["promocode"],
+        "title": "UniqueIndividualUploadCodeData",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Coupon API",
+    "version": "2.0.0"
+  },
+  "openapi": "3.0.1",
+  "paths": {
+    "/accountcoupons/{accountcouponid}": {
+      "get": {
+        "deprecated": true,
+        "description": "get the accountcoupon specified by id",
+        "operationId": "getAccountCouponUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the AccountCoupon",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountCoupon"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get the couponcode for the specified AccountCoupon",
+        "tags": ["Redemptions Legacy"]
+      },
+      "patch": {
+        "deprecated": true,
+        "description": "redeem the specified AccountCoupon. Same operation as redeemAccountCouponPut",
+        "operationId": "redeemAccountCouponPatchUsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be redeemed",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "redeem the AccountCoupon",
+        "tags": ["Redemptions Legacy"]
+      },
+      "put": {
+        "deprecated": true,
+        "description": "redeem the specified AccountCoupon. Same operation as redeemAccountCouponPatch.",
+        "operationId": "redeemAccountCouponPutUsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be redeemed",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "redeem the AccountCoupon",
+        "tags": ["Redemptions Legacy"]
+      }
+    },
+    "/accountcoupons/{accountcouponid}/code": {
+      "get": {
+        "deprecated": true,
+        "description": "get the CouponCode for the specified user id and coupon id",
+        "operationId": "getCouponCodeUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the AccountCoupon",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouponCode"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get the couponcode for the specified AccountCoupon",
+        "tags": ["Redemptions Legacy"]
+      }
+    },
+    "/coupons": {
+      "get": {
+        "description": "By passing in the appropriate options, you can search for coupons in the system ",
+        "operationId": "searchCouponsUsingGET",
+        "parameters": [
+          {
+            "description": "Filter the list of coupon by status. By default search by ACTIVE and INACTIVE",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "items": {
+                "enum": ["ACTIVE", "INACTIVE", "TERMINATED", "PENDING"],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Coupon"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get all coupons for the specified query params",
+        "tags": ["Coupons Legacy"],
+        "deprecated": true
+      },
+      "post": {
+        "description": "Adds an coupon to the system",
+        "operationId": "addCouponUsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CouponData"
+              }
+            }
+          },
+          "description": "Coupon object",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Coupon created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create a new coupon",
+        "tags": ["Coupons Legacy"],
+        "x-codegen-request-body-name": "body",
+        "deprecated": true
+      }
+    },
+    "/coupons/accounts/count": {
+      "post": {
+        "description": "By passing an array of Coupon Ids, it most be returned the amount of unique Ids of the Accounts related to those Coupons",
+        "operationId": "getAmountOfRelatedAccountsUsingPOST",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "description": "list of couponIds to count related accounts",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmountOfAssignedAccountsToCoupon"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Internal Error"
+          }
+        },
+        "summary": "Get amount of Accounts related to an array of Coupons",
+        "tags": ["Coupon Assignments"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/coupons/external-references/{externalReference}/verify": {
+      "get": {
+        "description": "Check if the external reference is assigned to a coupon",
+        "operationId": "checkCouponExternalReferenceUsingGET",
+        "parameters": [
+          {
+            "description": "coupon external reference",
+            "in": "path",
+            "name": "externalReference",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalReferenceValidationDTO"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Verifies external reference",
+        "tags": ["Coupons"]
+      }
+    },
+    "/coupons/{couponId}": {
+      "delete": {
+        "description": "delete the coupon with the specified id",
+        "operationId": "deleteCouponUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the coupon that should be deleted",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Deletes a coupon",
+        "tags": ["Coupons Legacy"],
+        "deprecated": true
+      },
+      "get": {
+        "description": "returns the coupon with the specified id",
+        "operationId": "getCouponUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coupon"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get coupon by id",
+        "tags": ["Coupons"]
+      },
+      "put": {
+        "description": "update the coupon with the specified id to the new values",
+        "operationId": "updateCouponUsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CouponData"
+              }
+            }
+          },
+          "description": "Coupon object",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "202": {
+            "content": {},
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Update existing coupon",
+        "tags": ["Coupons Legacy"],
+        "x-codegen-request-body-name": "body",
+        "deprecated": true
+      }
+    },
+    "/coupons/{couponId}/accounts": {
+      "get": {
+        "description": "Returns a list of accounts assigned to this coupon",
+        "operationId": "getAssignedCouponAccountsUsingGET",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get accounts assigned to this coupon",
+        "tags": ["Coupon Assignments"]
+      }
+    },
+    "/coupons/{couponId}/accounts/batch": {
+      "get": {
+        "operationId": "getCouponAssignBatchesUsingGET",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BatchAccountCouponAssign"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Returns a list of batch assignation operations",
+        "tags": ["Assignment Batches Legacy"],
+        "deprecated": true
+      },
+      "patch": {
+        "description": "Allows setting a custom redemption limit for a coupon to a list of accounts",
+        "operationId": "patchAccountsToCouponUsingPOST",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "force coupon assignment for INACTIVE coupons",
+            "in": "query",
+            "name": "forceAssignment",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "custom account redemption limit",
+            "in": "query",
+            "name": "accountRedemptionLimit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "description": "Visibility and validity conditions",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Update accounts redemption limit",
+        "tags": ["Assignment Batches"],
+        "x-codegen-request-body-name": "body"
+      },
+      "post": {
+        "description": "Valid for campaign coupons, assigns a list of accounts to a coupon to make it visible and optionally pass visibility and/or validity date conditions",
+        "operationId": "assignAccountsToCouponUsingPOST",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "pushDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notify using push notifications",
+            "in": "query",
+            "name": "pushNotification",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Campaign Selection Criteria (Example: RFM)",
+            "in": "query",
+            "name": "selectionCriteria",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "validFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "validTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "visibleFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "visibleTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "force coupon assignment for INACTIVE coupons",
+            "in": "query",
+            "name": "forceAssignment",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "custom account redemption limit",
+            "in": "query",
+            "name": "accountRedemptionLimit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "description": "Visibility and validity conditions",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Assigns a list of accounts to a coupon",
+        "tags": ["Assignment Batches Legacy"],
+        "x-codegen-request-body-name": "body",
+        "deprecated": true
+      }
+    },
+    "/coupons/{couponId}/accounts/batch/{batchId}": {
+      "get": {
+        "operationId": "getBatchAssignDetailsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the batch that will be fetched",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchAccountCouponAssign"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get details of coupon batch assignation",
+        "tags": ["Assignment Batches Legacy"],
+        "deprecated": true
+      }
+    },
+    "/coupons/{couponId}/accounts/batch/{batchId}/abort": {
+      "post": {
+        "operationId": "abortBatchAssignationUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the batch that will be fetched",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Abort batch assignation",
+        "tags": ["Assignment Batches"]
+      }
+    },
+    "/coupons/{couponId}/accounts/{accountId}": {
+      "delete": {
+        "operationId": "unnasignAccountFromCouponUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "202": {
+            "content": {},
+            "description": "Accepted"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Unassign account from coupon",
+        "tags": ["Coupon Assignments"]
+      },
+      "get": {
+        "operationId": "getAssignedAccountCouponDetailsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignedAccountCoupon"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get details about account assignation for this coupon",
+        "tags": ["Coupon Assignments"]
+      },
+      "patch": {
+        "description": "Allows setting a custom account redemption limit for a coupon",
+        "operationId": "patchAccountToCouponUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedemptionLimitCommand"
+              }
+            }
+          },
+          "description": "Visibility and validity conditions",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "202": {
+            "content": {},
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Update account redemption limit",
+        "tags": ["Coupon Assignments"],
+        "x-codegen-request-body-name": "body"
+      },
+      "post": {
+        "description": "Valid for campaign coupons, assigns an account to a coupon to make the coupon visible and optionally pass visibility and/or validity date conditions",
+        "operationId": "assignAccountToCouponUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "force coupon assignment for INACTIVE coupons",
+            "in": "query",
+            "name": "forceAssignment",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignedAccountCouponData"
+              }
+            }
+          },
+          "description": "Visibility and validity conditions",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "202": {
+            "content": {},
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Assigns an account to this coupon",
+        "tags": ["Coupon Assignments"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/coupons/{couponId}/count": {
+      "get": {
+        "operationId": "getAmountOfAssignmentsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmountOfAssignedAccountsToCoupon"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Internal Error"
+          }
+        },
+        "summary": "Get number of accounts assigned to a coupon",
+        "tags": ["Coupons"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/coupons/{couponId}/images": {
+      "post": {
+        "description": "add an Image to specified coupon",
+        "operationId": "addImageUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the coupon that should be deleted",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {},
+            "description": "Request accepted to be processed"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Upload an image for the specified coupon",
+        "tags": ["Images Legacy"],
+        "deprecated": true
+      }
+    },
+    "/coupons/{couponId}/images/{imageId}": {
+      "delete": {
+        "description": "delete an specified Image for the specified coupon",
+        "operationId": "deleteImageUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the coupon that should be deleted",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the image that should be deleted",
+            "in": "path",
+            "name": "imageId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Image not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Deletes an specific image which is related to the specified coupon",
+        "tags": ["Images"]
+      }
+    },
+    "/coupons/{couponId}/promocodes": {
+      "get": {
+        "description": "Get all generics code created for promocodes",
+        "operationId": "genericCodeV1UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GenericCodeDTO"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get all generics codes created for promocodes",
+        "tags": ["Promo Codes"]
+      },
+      "post": {
+        "description": "create a new generic promo code",
+        "operationId": "genericCodeV1UsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenericCodeData"
+              }
+            }
+          },
+          "description": "Generic promo code body",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericCodeDTO"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create a generic promo code",
+        "tags": ["Promo Codes"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/coupons/{couponId}/promocodes/batches": {
+      "get": {
+        "description": "Get all unique individual code created for promocodes",
+        "operationId": "uniqueIndividualCodeV1UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UniqueIndividualCodeDTO"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get all unique individual codes created for promocodes",
+        "tags": ["Promo Codes"]
+      },
+      "post": {
+        "description": "create a new unique individual codes of promo codes",
+        "operationId": "uniqueIndividualCodeV1UsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {
+                "$ref": "#/components/schemas/UniqueIndividualCodeData"
+              }
+            }
+          },
+          "description": "Coupon object",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UniqueIndividualCodeDTO"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create an unique individual codes of promo codes",
+        "tags": ["Promo Codes"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/coupons/{couponId}/promocodes/batches/upload": {
+      "post": {
+        "description": "create a new promocodes",
+        "operationId": "uniqueIndividualUploadCodeV1UsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UniqueIndividualUploadCodeData"
+              }
+            }
+          },
+          "description": "List of promo codes",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UniqueIndividualUploadCodeDTO"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create an unique individual of promo codes",
+        "tags": ["Promo Codes"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/coupons/{couponId}/promocodes/batches/{batchId}": {
+      "delete": {
+        "description": "delete a unique promo code with the specified id, this means that delete all the promo codes related",
+        "operationId": "uniqueIndividualCodeV1UsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the coupon related with the unique individual code",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the unique individual that should be deleted",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Deletes a unique promo code of a coupon",
+        "tags": ["Promo Codes"]
+      }
+    },
+    "/coupons/{couponId}/promocodes/{promoCodeId}": {
+      "delete": {
+        "description": "delete a generic code with the specified id",
+        "operationId": "genericCodeV1UsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the coupon related with the generic code",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the generic code that should be deleted",
+            "in": "path",
+            "name": "promoCodeId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Deletes a generic code of a coupon",
+        "tags": ["Promo Codes"]
+      }
+    },
+    "/coupons/{couponId}/status": {
+      "patch": {
+        "description": "update the coupon status",
+        "operationId": "updateCouponStatusUsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CouponStatusData"
+              }
+            }
+          },
+          "description": "Coupon object",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "202": {
+            "content": {},
+            "description": "Accepted"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Update existing coupon status",
+        "tags": ["Coupons"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/accountcoupons/{accountcouponid}": {
+      "get": {
+        "description": "get the accountcoupon specified by id",
+        "operationId": "getAccountCouponV2UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the AccountCoupon",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountCouponV2"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get the accountcoupon details",
+        "tags": ["Redemptions Legacy"],
+        "deprecated": true
+      },
+      "patch": {
+        "description": "redeem the specified AccountCoupon. Same operation as redeemAccountCouponPut",
+        "operationId": "redeemAccountCouponPatchV2UsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be redeemed",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "redeem the AccountCoupon",
+        "tags": ["Redemptions Legacy"],
+        "deprecated": true
+      },
+      "put": {
+        "description": "redeem the specified AccountCoupon. Same operation as redeemAccountCouponPatch.",
+        "operationId": "redeemAccountCouponPutV2UsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be redeemed",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "redeem the AccountCoupon",
+        "tags": ["Redemptions Legacy"],
+        "deprecated": true
+      }
+    },
+    "/v2/accountcoupons/{accountcouponid}/activation": {
+      "patch": {
+        "description": "activate or deactivate the specified AccountCoupon.",
+        "operationId": "changeActivationStatusUsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be activated or deactivated",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivationPatchData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "activate or deactivate the AccountCoupon",
+        "tags": ["Redemptions"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/accountcoupons/{accountcouponid}/code": {
+      "get": {
+        "description": "get the CouponCode for the specified user id and coupon id",
+        "operationId": "getCouponCodeV2UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the AccountCoupon",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouponCode"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get the couponcode for the specified AccountCoupon",
+        "tags": ["Redemptions"]
+      }
+    },
+    "/v2/accountcoupons/{accountcouponid}/preview": {
+      "patch": {
+        "description": "Previews the redeem for the specified AccountCoupon. Same operation as redeemAccountCouponPutPreview",
+        "operationId": "redeemAccountCouponPatchV2PreviewUsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be redeemed",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Previews the redeem for the AccountCoupon",
+        "tags": ["Redemptions Legacy"],
+        "deprecated": true
+      },
+      "put": {
+        "description": "redeem the specified AccountCoupon. Same operation as redeemAccountCouponPatchPreview.",
+        "operationId": "redeemAccountCouponPutV2PreviewUsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the user coupon that shall be redeemed",
+            "in": "path",
+            "name": "accountcouponid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Previews the redeem for the AccountCoupon",
+        "tags": ["Redemptions Legacy"],
+        "deprecated": true
+      }
+    },
+    "/v2/coupons": {
+      "get": {
+        "description": "By passing in the appropriate options, you can search for coupons in the system with pagination",
+        "operationId": "searchCouponsPaginationUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Determining the sorting order. Its default value is desc (from highest to lowest). This parameter must be a string that matches one of the following options: asc (from lowest to highest) or desc (from highest to lowest).",
+            "example": "desc",
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The page number to be displayed. Its default value is 0, which means the first page will be displayed. This parameter must be a non-negative integer.",
+            "example": 0,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The size is the number of elements displayed per page. Its default value is 10, but it can be adjusted according to user needs. This parameter must be a positive integer and has a range between 1 and a maximum of 100.",
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "default": 10,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Determining the field by which the elements will be sorted. Its default value is createDatetime (sorted by creation date). This parameter must be a string that matches the name of a field in the Coupon entity.",
+            "example": "createTimeDate",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter the list of coupon by status. By default search by ACTIVE and INACTIVE",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "items": {
+                "enum": ["ACTIVE", "INACTIVE", "TERMINATED", "PENDING"],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouponPaginationDTO"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get all coupons for the specified query params",
+        "tags": ["Coupons"]
+      }
+    },
+    "/v2/coupons/{couponId}/accounts/batch": {
+      "get": {
+        "operationId": "getCouponAssignBatchesUsingV2GET",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BatchAccountCouponAssignV2"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Returns a list of batch assignation operations",
+        "tags": ["Assignment Batches Legacy"],
+        "deprecated": true
+      },
+      "post": {
+        "description": "Valid for campaign coupons, assigns a list of accounts to a coupon to make it visible and optionally pass visibility and/or validity date conditions",
+        "operationId": "assignAccountsToCouponUsingV2POST",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "pushDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notify using push notifications",
+            "in": "query",
+            "name": "pushNotification",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Campaign Selection Criteria (Example: RFM)",
+            "in": "query",
+            "name": "selectionCriteria",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "validFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "validTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "visibleFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "visibleTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "force coupon assignment for INACTIVE coupons",
+            "in": "query",
+            "name": "forceAssignment",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "custom account redemption limit",
+            "in": "query",
+            "name": "accountRedemptionLimit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/BatchAssignment"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "description": "Personalization details",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Assigns a list of accounts to a coupon",
+        "tags": ["Assignment Batches"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/coupons/{couponId}/accounts/batch/scores": {
+      "post": {
+        "description": "Gets the list of accounts from matching the score defined in the request and created the assignment.",
+        "operationId": "assignAccountsToCouponUsingPOSTV2",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notify on (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "pushDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notify using push notifications",
+            "in": "query",
+            "name": "pushNotification",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Campaign Selection Criteria (Example: RFM)",
+            "in": "query",
+            "name": "selectionCriteria",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "validFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "validTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "visibleFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "...to this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "visibleTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "force coupon assignment for INACTIVE coupons",
+            "in": "query",
+            "name": "forceAssignment",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "custom account redemption limit",
+            "in": "query",
+            "name": "accountRedemptionLimit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchScore"
+              }
+            }
+          },
+          "description": "Score data",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Assigns a list of accounts to a coupon",
+        "tags": ["Assignment Batches"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/coupons/{couponId}/accounts/batch/{batchId}": {
+      "get": {
+        "operationId": "getBatchAssignDetailsUsingV2GET",
+        "parameters": [
+          {
+            "description": "ID of the batch that will be fetched",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "limit batch error messages, default limit is 200",
+            "in": "query",
+            "name": "messageCount",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchAccountCouponAssign"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get details of coupon batch assignation, allows limiting the number of error messages to include",
+        "tags": ["Assignment Batches"]
+      }
+    },
+    "/v2/coupons/{couponId}/accounts/batch/{batchId}/messages": {
+      "get": {
+        "operationId": "getBatchMessageUsingV2GET",
+        "parameters": [
+          {
+            "description": "ID of the batch that will be fetched",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The page number to be displayed. Its default value is 1, which means the first page will be displayed. This parameter must be a non-negative integer.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The size is the number of elements displayed per page. Its default value is 200, but it can be adjusted according to user needs. This parameter must be a non-negative integer.",
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePaginationDTO"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Paginate error messages within a batch",
+        "tags": ["Assignment Batches"]
+      }
+    },
+    "/v2/coupons/{couponId}/images": {
+      "post": {
+        "description": "add an Image to specified coupon",
+        "operationId": "addImageUsingPOSTV2",
+        "parameters": [
+          {
+            "description": "ID of the coupon that should be deleted",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageDTO"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageDTO"
+                }
+              }
+            },
+            "description": "Image uploaded"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Upload an image for the specified coupon",
+        "tags": ["Images"]
+      }
+    },
+    "/v3/accountcoupons/{redeemableId}": {
+      "get": {
+        "description": "Get AccountCoupon/PromoCode details depending on the request",
+        "operationId": "redeemAccountCouponGetV3UsingGET",
+        "parameters": [
+          {
+            "description": "AccountCoupon/Promo-code",
+            "in": "path",
+            "name": "redeemableId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "redeemableId type",
+            "in": "header",
+            "name": "id-type",
+            "required": true,
+            "schema": {
+              "enum": ["ACCOUNTCOUPONID", "EXTERNALREFERENCE", "PROMOCODE"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "required account ID when id-type header equals to EXTERNALREFERENCE",
+            "in": "header",
+            "name": "account-id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "account ID type",
+            "in": "header",
+            "name": "account-id-type",
+            "schema": {
+              "enum": ["ID", "APPCODE", "CARDCODE", "EXTERNALCODE"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "whether to include product conditions or not",
+            "in": "query",
+            "name": "showProducts",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedeemableDetailsDTO"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get AccountCoupon/PromoCode details depending on the request",
+        "tags": ["Redemptions"]
+      },
+      "patch": {
+        "description": "Redeem the specified AccountCoupon/Promo-code. List of possible error codes: <ul><li><b>INTERNAL_SERVER_ERROR:</b> Uncontrolled error during coupon redemption.</li><li><b>CONDITION_NOT_FULFILLED:</b>One or more conditions are not meet. An additional <code>detail</code> field contains invalid conditions.</li><li><b>CONDITION_NOT_DEFINED:</b>Coupon has no valid conditions and cannot redeem.</li><li><b>ACCOUNT_LOCKED:</b>The account trying to redeem the coupon is not ACTIVE.</li><li><b>COUPON_NOT_FOUND:</b>The coupon does not exist.</li><li><b> PROMOCODE_NOT_FOUND:</b>The promo code does not exist.</li><li><b>COUPON_NOT_PROMOCODE:</b>The coupon assignation type is not PROMOCODE.</li><li><b> COUPON_NOT_ACTIVATABLE:</b>The coupon has not been activated by the account.</li><li><b> COUPON_PREVIEW_NOT_AVAILABLE:</b>The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.</li><li><b> COUPON_NOT_ASSIGNED_ACCOUNT:</b>The coupon has not been assigned to the account.</li><li><b> COUPON_NOT_MANUAL_REDEEMABLE:</b>The coupon cannot be redeemed manually.</li><li><b>COUPON_NOT_ACTIVATED:</b>The coupon status is not ACTIVE.</li><li><b>COUPON_REDEMPTION_IN_PROGRESS:</b>There is another redemption in progress for the account.</li></ul> <hr> When the error code is <b>CONDITION_NOT_FULFILLED</b>, the <code>detail</code> field will contain one or more codes indicating which conditions are not fulfilled: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b>The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b>The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE:</b>The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b>The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b>The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b>The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b>The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li></ul>",
+        "operationId": "redeemAccountCouponPatchV3UsingPATCH",
+        "parameters": [
+          {
+            "description": "AccountCoupon/Promo-code",
+            "in": "path",
+            "name": "redeemableId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "redeemableId type",
+            "in": "header",
+            "name": "id-type",
+            "required": true,
+            "schema": {
+              "enum": ["EXTERNALREFERENCE", "ACCOUNTCOUPONID", "PROMOCODE"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "optional account id",
+            "in": "header",
+            "name": "account-id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "account ID type",
+            "in": "header",
+            "name": "account-id-type",
+            "schema": {
+              "enum": ["ID", "APPCODE", "CARDCODE", "EXTERNALCODE"],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Redeem for the AccountCoupon or Promo-codes depending on id-type value.",
+        "tags": ["Redemptions"]
+      }
+    },
+    "/v3/accountcoupons/{redeemableId}/preview": {
+      "patch": {
+        "description": "Previews the redeem for the specified AccountCoupon/Promo-code. List of possible error codes: <ul><li><b>INTERNAL_SERVER_ERROR:</b> Uncontrolled error during coupon redemption.</li><li><b>CONDITION_NOT_FULFILLED:</b>One or more conditions are not meet. An additional <code>detail</code> field contains invalid conditions.</li><li><b>CONDITION_NOT_DEFINED:</b>Coupon has no valid conditions and cannot redeem.</li><li><b>ACCOUNT_LOCKED:</b>The account trying to redeem the coupon is not ACTIVE.</li><li><b>COUPON_NOT_FOUND:</b>The coupon does not exist.</li><li><b> PROMOCODE_NOT_FOUND:</b>The promo code does not exist.</li><li><b>COUPON_NOT_PROMOCODE:</b>The coupon assignation type is not PROMOCODE.</li><li><b> COUPON_NOT_ACTIVATABLE:</b>The coupon has not been activated by the account.</li><li><b> COUPON_PREVIEW_NOT_AVAILABLE:</b>The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.</li><li><b> COUPON_NOT_ASSIGNED_ACCOUNT:</b>The coupon has not been assigned to the account.</li><li><b> COUPON_NOT_MANUAL_REDEEMABLE:</b>The coupon cannot be redeemed manually.</li><li><b>COUPON_NOT_ACTIVATED:</b>The coupon status is not ACTIVE.</li><li><b>COUPON_REDEMPTION_IN_PROGRESS:</b>There is another redemption in progress for the account.</li></ul> <hr> When the error code is <b>CONDITION_NOT_FULFILLED</b>, the <code>detail</code> field will contain one or more codes indicating which conditions are not fulfilled: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b>The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b>The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE:</b>The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b>The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b>The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b>The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b>The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li></ul>",
+        "operationId": "redeemAccountCouponPatchV3PreviewUsingPATCH",
+        "parameters": [
+          {
+            "description": "AccountCoupon/Promo-code",
+            "in": "path",
+            "name": "redeemableId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "redeemableId type",
+            "in": "header",
+            "name": "id-type",
+            "required": true,
+            "schema": {
+              "enum": ["EXTERNALREFERENCE", "ACCOUNTCOUPONID", "PROMOCODE"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "optional account id",
+            "in": "header",
+            "name": "account-id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "account ID type",
+            "in": "header",
+            "name": "account-id-type",
+            "schema": {
+              "enum": ["ID", "APPCODE", "CARDCODE", "EXTERNALCODE"],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Previews the redeem for the AccountCoupon or Promo-codes depending on id-type value.",
+        "tags": ["Redemptions"]
+      }
+    },
+    "/v3/accountcoupons/{redemptionId}": {
+      "delete": {
+        "description": "Cancels a coupon redemption using the redemptionId",
+        "operationId": "deleteRedeemCouponGetV3UsingGET",
+        "parameters": [
+          {
+            "description": "Redemption ID",
+            "in": "path",
+            "name": "redemptionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Type of the redemption to cancel",
+            "in": "header",
+            "name": "redemption-type",
+            "required": true,
+            "schema": {
+              "enum": ["ACCOUNTCOUPON", "PROMOCODE"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Cancels a coupon redemption using the redemptionId",
+        "tags": ["Redemptions"]
+      }
+    },
+    "/v3/coupons": {
+      "post": {
+        "description": "Adds an coupon to the system",
+        "operationId": "addCouponV2UsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CouponData"
+              }
+            }
+          },
+          "description": "Coupon object",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coupon"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Coupon created"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create a new coupon",
+        "tags": ["Coupons"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v3/coupons/{couponId}": {
+      "delete": {
+        "description": "delete the coupon with the specified id",
+        "operationId": "deleteCouponV3UsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the coupon that should be deleted",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "This query param delete all the assignation and activation coupons. By default is false",
+            "example": "false",
+            "in": "query",
+            "name": "revokeAssignmentsAndActivations",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Deletes a coupon",
+        "tags": ["Coupons"]
+      },
+      "put": {
+        "description": "update the coupon with the specified id to the new values",
+        "operationId": "updateCouponV2UsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the coupon that needs to be updated",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CouponData"
+              }
+            }
+          },
+          "description": "Coupon object",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coupon"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "202": {
+            "content": {},
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Coupon not Found"
+          },
+          "500": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Update existing coupon",
+        "tags": ["Coupons"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v3/coupons/{couponId}/accounts/batch": {
+      "get": {
+        "operationId": "getCouponAssignBatchesUsingV3GET",
+        "parameters": [
+          {
+            "description": "coupon-id-type",
+            "in": "header",
+            "name": "coupon-id-type",
+            "schema": {
+              "enum": ["EXTERNAL_REFERENCE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The page number to be displayed. Its default value is 1, which means the first page will be displayed. This parameter must be a non-negative integer.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The limit is the number of elements displayed per page. Its default value is 10, but it can be adjusted according to user needs. This parameter must be a positive integer and has a range between 1 and a maximum of 200.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 10,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Determining the field by which the elements will be sorted. Its default value is createDatetime (sorted by creation date). This parameter must be a string that matches the name of a field in the Partner entity.",
+            "example": "errorsCount",
+            "in": "query",
+            "name": "orderBy",
+            "schema": {
+              "$ref": "#/components/schemas/BatchAccountCouponAssignFields"
+            }
+          },
+          {
+            "description": "Determining the sorting order. Its default value is desc (from highest to lowest). This parameter must be a string that matches one of the following options: asc (from lowest to highest) or desc (from highest to lowest).",
+            "example": "desc",
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "$ref": "#/components/schemas/Order"
+            }
+          },
+          {
+            "description": "ID of the coupon that will be fetched",
+            "in": "path",
+            "name": "couponId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchAccountCouponResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Returns a list of batch assignation operations",
+        "tags": ["Assignment Batches"]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://staging.convercus.io/",
+      "description": "Staging"
+    },
+    {
+      "url": "https://api.convercus.io/",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Coupons",
+      "description": "Coupon catalog, lifecycle, verification, and status operations."
+    },
+    {
+      "name": "Coupon Assignments",
+      "description": "Assign coupons to accounts and inspect assignment-level details."
+    },
+    {
+      "name": "Assignment Batches",
+      "description": "Run and inspect bulk coupon assignment operations."
+    },
+    {
+      "name": "Promo Codes",
+      "description": "Manage generic and batch-generated promo codes for coupons."
+    },
+    {
+      "name": "Images",
+      "description": "Upload and remove coupon images."
+    },
+    {
+      "name": "Redemptions",
+      "description": "Retrieve, preview, activate, redeem, and cancel account coupon redemptions."
+    },
+    {
+      "name": "Coupons Legacy",
+      "description": "Superseded coupon operations kept visible for existing integrators."
+    },
+    {
+      "name": "Assignment Batches Legacy",
+      "description": "Superseded batch assignment operations kept visible for existing integrators."
+    },
+    {
+      "name": "Images Legacy",
+      "description": "Superseded image operations kept visible for existing integrators."
+    },
+    {
+      "name": "Redemptions Legacy",
+      "description": "Superseded redemption operations kept visible for existing integrators."
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": [
+        "Coupons",
+        "Coupon Assignments",
+        "Assignment Batches",
+        "Promo Codes",
+        "Images",
+        "Redemptions"
+      ]
+    },
+    {
+      "name": "Legacy",
+      "tags": [
+        "Coupons Legacy",
+        "Assignment Batches Legacy",
+        "Images Legacy",
+        "Redemptions Legacy"
+      ]
+    }
+  ],
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}

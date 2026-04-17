@@ -58,6 +58,18 @@
                 "filepath": "docs/api-reference/openapi.yaml",
                 "title": "Example API",
                 "icon": "phosphor/regular/plug"
+              },
+              "/coupon": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/coupon.json",
+                "title": "Coupon API",
+                "icon": "phosphor/regular/tag"
+              },
+              "/account": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/account-.json",
+                "title": "Account API",
+                "icon": "phosphor/regular/user"
               }
             }
           }

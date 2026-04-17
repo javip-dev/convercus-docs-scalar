@@ -1,0 +1,4602 @@
+{
+  "components": {
+    "schemas": {
+      "Account": {
+        "properties": {
+          "createdAt": {
+            "description": "account creation time.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "id": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "program": { "example": "Pgr-A", "type": "string" },
+          "status": {
+            "enum": ["ACTIVE", "INACTIVE", "LOCKED", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          }
+        },
+        "title": "Account",
+        "type": "object"
+      },
+      "AccountBalance": {
+        "properties": {
+          "lockedPoints": { "example": 120, "type": "number" },
+          "points": { "example": 150, "type": "number" }
+        },
+        "title": "AccountBalance",
+        "type": "object"
+      },
+      "AccountCouponI18nFields": {
+        "description": "Contains title, subtitle and description fields for the specified language (key)",
+        "properties": {
+          "description": { "description": "Description", "type": "string" },
+          "subTitle": { "description": "Subtitle", "type": "string" },
+          "title": { "description": "Title", "type": "string" }
+        },
+        "title": "AccountCouponI18nFields",
+        "type": "object"
+      },
+      "AccountCouponRedemption": {
+        "properties": {
+          "accountCouponId": {
+            "description": "unique identifier",
+            "type": "string"
+          },
+          "accountId": {
+            "description": "account identifier",
+            "type": "string"
+          },
+          "bookingText": { "type": "string" },
+          "couponId": { "description": "coupon identifier", "type": "string" },
+          "interactionPoint": { "type": "string" },
+          "name": { "description": "coupon name", "type": "string" },
+          "partnerId": { "type": "string" },
+          "redemptionId": { "type": "string" },
+          "redemptionTime": { "type": "string" },
+          "status": {
+            "description": "Current redemption status.",
+            "enum": ["CANCELLED", "REDEEMED"],
+            "type": "string"
+          },
+          "storeId": { "type": "string" },
+          "title": { "type": "string" },
+          "usageType": {
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ],
+            "type": "string"
+          }
+        },
+        "title": "AccountCouponRedemption",
+        "type": "object"
+      },
+      "AccountCouponV2": {
+        "properties": {
+          "accountCouponId": {
+            "description": "unique identifier",
+            "type": "string"
+          },
+          "accountId": {
+            "description": "account identifier",
+            "type": "string"
+          },
+          "activation": { "$ref": "#/components/schemas/Activation" },
+          "assignationType": {
+            "description": "Describes if this coupon can be assigned or its conditions get calculated dynamically",
+            "enum": ["CAMPAIGN", "DYNAMIC"],
+            "example": "DYNAMIC",
+            "type": "string"
+          },
+          "couponId": { "description": "coupon identifier", "type": "string" },
+          "couponStatus": {
+            "description": "coupon status",
+            "enum": ["ACTIVE", "INACTIVE", "PENDING", "TERMINATED"],
+            "type": "string"
+          },
+          "couponValue": {
+            "description": "meaning of this value depends on the usageType.",
+            "example": 100,
+            "type": "number"
+          },
+          "customProperties": {
+            "description": "Array of custom properties",
+            "items": { "$ref": "#/components/schemas/CustomProperty" },
+            "type": "array"
+          },
+          "externalCode": { "$ref": "#/components/schemas/ExternalCode" },
+          "externalReference": { "type": "string" },
+          "i18nFields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AccountCouponV2I18nFields"
+            },
+            "example": {
+              "de": { "title": "Titel" },
+              "en": { "title": "Title" }
+            },
+            "type": "object"
+          },
+          "images": {
+            "description": "Array of images including tags and urls",
+            "items": { "$ref": "#/components/schemas/Image" },
+            "type": "array"
+          },
+          "maxRedeemCount": {
+            "description": "maximal redeem count per account",
+            "type": "number"
+          },
+          "maxRedeemCountGlobal": {
+            "description": "maximal redeem count per coupon",
+            "type": "number"
+          },
+          "name": { "description": "coupon name", "type": "string" },
+          "payload": {
+            "additionalProperties": {
+              "additionalProperties": { "type": "string" },
+              "type": "object"
+            },
+            "description": "additional information for coupon personalization",
+            "example": {
+              "de": {
+                "var1": "var1_de_value",
+                "var2": "var2_de_value",
+                "var3": "var3_de_value"
+              },
+              "en": {
+                "var1": "var1_en_value",
+                "var2": "var2_en_value",
+                "var3": "var3_en_value"
+              },
+              "fr": {
+                "var1": "var1_fr_value",
+                "var2": "var2_fr_value",
+                "var3": "var3_fr_value"
+              }
+            },
+            "type": "object"
+          },
+          "pointsOfRedemption": {
+            "description": "Array of programUnits where the coupon is redeemable",
+            "items": { "$ref": "#/components/schemas/ProgramUnit" },
+            "type": "array"
+          },
+          "productCondition": {
+            "$ref": "#/components/schemas/ProductCondition"
+          },
+          "redeemActions": {
+            "description": "Array of actions that will be executed at redemption",
+            "items": { "$ref": "#/components/schemas/Action" },
+            "type": "array"
+          },
+          "redeemCount": {
+            "description": "current redeem count per accountcoupon",
+            "type": "number"
+          },
+          "redeemCountGlobal": {
+            "description": "current redeem count per coupon",
+            "type": "number"
+          },
+          "redeemable": {
+            "description": "tells if the accountcoupon can be redeemed",
+            "type": "boolean"
+          },
+          "stateLevel": {
+            "description": "name of the necessary statelevel",
+            "type": "string"
+          },
+          "usageType": {
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ],
+            "type": "string"
+          },
+          "validFrom": {
+            "description": "...to this date (e.g. 2018-02-05 09:10:16)",
+            "type": "string"
+          },
+          "validTo": {
+            "description": "...to this date (e.g. 2018-02-05 09:10:16)",
+            "type": "string"
+          }
+        },
+        "title": "AccountCouponV2",
+        "type": "object"
+      },
+      "AccountCouponV2I18nFields": {
+        "description": "Contains title, subtitle and description fields for the specified language (key)",
+        "properties": {
+          "bookingText": { "description": "Booking text", "type": "string" },
+          "description": { "description": "Description", "type": "string" },
+          "subTitle": { "description": "Subtitle", "type": "string" },
+          "title": { "description": "Title", "type": "string" }
+        },
+        "title": "AccountCouponV2I18nFields",
+        "type": "object"
+      },
+      "AccountCreateDTO": {
+        "properties": {
+          "customProperties": {
+            "items": { "$ref": "#/components/schemas/CustomPropertyCreateDTO" },
+            "type": "array"
+          }
+        },
+        "title": "AccountCreateDTO",
+        "type": "object"
+      },
+      "AccountDetails": {
+        "properties": {
+          "accountBalance": { "$ref": "#/components/schemas/AccountBalance" },
+          "accountId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "account creation time.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "identifiers": {
+            "items": { "$ref": "#/components/schemas/Identifier" },
+            "type": "array"
+          },
+          "level": { "$ref": "#/components/schemas/StateLevel" },
+          "memberships": {
+            "items": { "$ref": "#/components/schemas/MembershipDetails" },
+            "type": "array"
+          },
+          "status": {
+            "enum": ["ACTIVE", "INACTIVE", "LOCKED", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          }
+        },
+        "title": "AccountDetails",
+        "type": "object"
+      },
+      "AccountDetailsV2": {
+        "properties": {
+          "accountBalance": { "$ref": "#/components/schemas/AccountBalance" },
+          "accountId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "account creation time.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "customProperties": {
+            "items": { "$ref": "#/components/schemas/CustomPropertyDTO" },
+            "type": "array"
+          },
+          "identifiers": {
+            "items": { "$ref": "#/components/schemas/Identifier" },
+            "type": "array"
+          },
+          "level": { "$ref": "#/components/schemas/StateLevel" },
+          "memberships": {
+            "items": { "$ref": "#/components/schemas/MembershipDetails" },
+            "type": "array"
+          },
+          "ratingLevel": { "$ref": "#/components/schemas/RatingLevel" },
+          "status": {
+            "enum": ["ACTIVE", "INACTIVE", "LOCKED", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          }
+        },
+        "title": "AccountDetailsV2",
+        "type": "object"
+      },
+      "AccountTransaction": {
+        "properties": {
+          "accountId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "amount": {
+            "description": "Amount (of currency) that has been passed to this transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "basePoints": {
+            "description": "Base points of the transaction",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "extraPoints": {
+            "description": "Extra points based on the redeemed coupon",
+            "example": 19,
+            "format": "int32",
+            "type": "integer"
+          },
+          "incentivationTime": {
+            "description": "Value date of the transaction. Is in future for locked transactions.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "interactionId": { "example": "ETOS-20001-52-01", "type": "string" },
+          "lineItems": {
+            "items": { "$ref": "#/components/schemas/LineItem" },
+            "type": "array"
+          },
+          "linkedTransaction": {
+            "$ref": "#/components/schemas/LinkedTransaction"
+          },
+          "locked": {
+            "description": "True if valuetime is in the future, otherwise false",
+            "example": false,
+            "type": "boolean"
+          },
+          "partner": { "$ref": "#/components/schemas/Partner" },
+          "pointRelevantAmount": {
+            "description": "Point relevant amount of the transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "points": {
+            "description": "Amount (of points) that has been booked by this transaction. For Earn transactions, this amount only includes basic points directly generated from revenue. This does not include any extra points. (base + extra points)",
+            "example": 20,
+            "format": "int32",
+            "type": "integer"
+          },
+          "reason": { "example": "summer action", "type": "string" },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "redeemedCoupons": {
+            "items": { "$ref": "#/components/schemas/RedeemedCoupon" },
+            "type": "array"
+          },
+          "store": { "$ref": "#/components/schemas/Store" },
+          "tenderItems": {
+            "items": { "$ref": "#/components/schemas/TenderItem" },
+            "type": "array"
+          },
+          "transactionId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "Value date of the transaction. Is in future for locked transactions.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "title": "AccountTransaction",
+        "type": "object"
+      },
+      "AccountTransactionRequestDto": {
+        "properties": {
+          "amount": { "example": 19.95, "format": "double", "type": "number" },
+          "coalitionPrograms": {
+            "$ref": "#/components/schemas/CoalitionProgramRequestDto"
+          },
+          "currencyCode": { "example": "EUR", "type": "string" },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "lineItems": {
+            "items": { "$ref": "#/components/schemas/LineItemData" },
+            "type": "array"
+          },
+          "linkedTransaction": {
+            "$ref": "#/components/schemas/LinkedTransaction"
+          },
+          "reason": { "example": "This is a  ShopName", "type": "string" },
+          "receiptImageData": {
+            "description": "The image resource encoded as Base64 string",
+            "example": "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",
+            "type": "string"
+          },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "taxRate": { "example": 19, "format": "double", "type": "number" },
+          "tenderItems": {
+            "items": { "$ref": "#/components/schemas/TenderItemData" },
+            "type": "array"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created as ISO-8601. Is set to current date if not passed in the request.",
+            "example": "2019-02-18T12:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "Value date of the transaction as ISO-8601. Is in future for locked transactions.",
+            "example": "2019-02-18T12:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "required": ["amount", "transactionType"],
+        "title": "AccountTransactionRequestDto",
+        "type": "object"
+      },
+      "AccountTransactionResponseDto": {
+        "properties": {
+          "accountId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "amount": {
+            "description": "Amount (of currency) that has been passed to this transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "basePoints": {
+            "description": "Base points of the transaction",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "coalitionPrograms": {
+            "items": {
+              "$ref": "#/components/schemas/CoalitionProgramResponseDto"
+            },
+            "type": "array"
+          },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "extraPoints": {
+            "description": "Extra points based on the redeemed coupon",
+            "example": 19,
+            "format": "int32",
+            "type": "integer"
+          },
+          "incentivationTime": {
+            "description": "Value date of the transaction. Is in future for locked transactions.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "interactionId": { "example": "ETOS-20001-52-01", "type": "string" },
+          "lineItems": {
+            "items": { "$ref": "#/components/schemas/LineItem" },
+            "type": "array"
+          },
+          "linkedTransaction": {
+            "$ref": "#/components/schemas/LinkedTransaction"
+          },
+          "locked": {
+            "description": "True if valuetime is in the future, otherwise false",
+            "example": false,
+            "type": "boolean"
+          },
+          "partner": { "$ref": "#/components/schemas/Partner" },
+          "pointRelevantAmount": {
+            "description": "Point relevant amount of the transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "points": {
+            "description": "Amount (of points) that has been booked by this transaction. For Earn transactions, this amount only includes basic points directly generated from revenue. This does not include any extra points. (base + extra points)",
+            "example": 20,
+            "format": "int32",
+            "type": "integer"
+          },
+          "reason": { "example": "summer action", "type": "string" },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "redeemedCoupons": {
+            "items": { "$ref": "#/components/schemas/RedeemedCoupon" },
+            "type": "array"
+          },
+          "store": { "$ref": "#/components/schemas/Store" },
+          "tenderItems": {
+            "items": { "$ref": "#/components/schemas/TenderItem" },
+            "type": "array"
+          },
+          "transactionId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "Value date of the transaction. Is in future for locked transactions.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "title": "AccountTransactionResponseDto",
+        "type": "object"
+      },
+      "AccountTransactionV2": {
+        "properties": {
+          "amount": {
+            "description": "Amount (of currency) that has been passed to this transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "basePoints": {
+            "description": "Base points of the transaction",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "extraPoints": {
+            "description": "Extra points based on the redeemed coupon",
+            "example": 19,
+            "format": "int32",
+            "type": "integer"
+          },
+          "partner": { "$ref": "#/components/schemas/Partner" },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "store": { "$ref": "#/components/schemas/Store" },
+          "transactionId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          }
+        },
+        "title": "AccountTransactionV2",
+        "type": "object"
+      },
+      "AccountV2": {
+        "properties": {
+          "createdAt": {
+            "description": "account creation time.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "customProperties": {
+            "items": { "$ref": "#/components/schemas/CustomPropertyDTO" },
+            "type": "array"
+          },
+          "id": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "program": { "example": "Pgr-A", "type": "string" },
+          "status": {
+            "enum": ["ACTIVE", "INACTIVE", "LOCKED", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          }
+        },
+        "title": "AccountV2",
+        "type": "object"
+      },
+      "Action": {
+        "properties": {
+          "actionType": {
+            "enum": [
+              "DISCOUNTACTION",
+              "FIXEDPOINTACTION",
+              "MULTIPLIERACTION",
+              "NOMINALDISCOUNTACTION"
+            ],
+            "type": "string"
+          },
+          "value": { "example": "1000", "type": "string" }
+        },
+        "required": ["actionType", "value"],
+        "title": "Action",
+        "type": "object"
+      },
+      "Activation": {
+        "properties": {
+          "activatable": {
+            "description": "info whether the accountcoupon is activatable or not",
+            "example": false,
+            "type": "boolean"
+          },
+          "activated": {
+            "description": "activation state of the accountcoupon. is not set when activatable is false",
+            "type": "boolean"
+          },
+          "lastActivationDate": {
+            "description": "Date of last activation (e.g. 2018-02-05 09:10:16)",
+            "type": "string"
+          }
+        },
+        "required": ["activatable"],
+        "title": "Activation",
+        "type": "object"
+      },
+      "Booking": {
+        "properties": {
+          "bookingId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "bookingTime": {
+            "description": "time when the booking is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "bookingType": {
+            "enum": ["BURNBOOKING", "EARNBOOKING"],
+            "example": "BURNBOOKING",
+            "type": "string"
+          },
+          "bookingTypeCode": { "example": "COU", "type": "string" },
+          "couponId": {
+            "description": "coupon id referenced with this booking.",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "interactionId": { "example": "ETOS-20001-52-01", "type": "string" },
+          "locked": {
+            "description": "is true if valuetime is in future, otherwise false",
+            "example": false,
+            "type": "boolean"
+          },
+          "name": { "example": "coupon name", "type": "string" },
+          "partner": { "$ref": "#/components/schemas/Partner" },
+          "points": { "example": 100, "type": "number" },
+          "reason": { "example": "summer action", "type": "string" },
+          "redemptionId": {
+            "description": "redemption ID, only for bookings generated from coupons.",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "referenceId": {
+            "description": "technical id of the domainObject that is referenced with this booking. (e.g. couponId)",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "store": { "$ref": "#/components/schemas/Store" },
+          "transactionId": {
+            "description": "transaction id referenced with this booking.",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "value date of the booking. Is in future for locked bookings.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "title": "Booking",
+        "type": "object"
+      },
+      "BookingData": {
+        "properties": {
+          "bookingTime": {
+            "description": "time when the booking is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "bookingType": {
+            "enum": ["BURNBOOKING", "EARNBOOKING"],
+            "example": "BURNBOOKING",
+            "type": "string"
+          },
+          "bookingTypeCode": { "example": "COU", "type": "string" },
+          "partnerId": {
+            "description": "can be used to set an explicit partnerId, if the interactionPoint doesn't belong to a specific partner",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "points": { "example": 100, "type": "number" },
+          "reason": { "example": "summer action", "type": "string" },
+          "referenceId": {
+            "description": "technical id of the domainObject that is referenced with this booking. (e.g. couponId)",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "storeId": {
+            "description": "can be used to set an explicit storeId",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "value date of the booking. Is in future for locked bookings.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "required": ["bookingType", "bookingTypeCode", "points", "reason"],
+        "title": "BookingData",
+        "type": "object"
+      },
+      "CoalitionProgramOperationDto": {
+        "properties": {
+          "availablePointsAmount": { "type": "number" },
+          "basePoints": { "type": "number" },
+          "blockedPointsAmount": { "type": "number" },
+          "error": {
+            "$ref": "#/components/schemas/CoalitionProgramOperationErrorDto"
+          },
+          "extraPoints": { "type": "number" },
+          "points": { "type": "number" },
+          "relatedCoupons": { "items": { "type": "string" }, "type": "array" },
+          "success": { "type": "boolean" },
+          "totalPointsAmount": { "type": "number" },
+          "transactionReference": { "type": "string" },
+          "type": { "enum": ["SALE", "RETURN", "ERROR"], "type": "string" }
+        },
+        "required": ["success"],
+        "type": "object"
+      },
+      "CoalitionProgramOperationErrorDto": {
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "type": "object"
+      },
+      "CoalitionProgramRequestDto": {
+        "properties": {
+          "payback": { "$ref": "#/components/schemas/PaybackDto" }
+        },
+        "type": "object"
+      },
+      "CoalitionProgramResponseDto": {
+        "properties": {
+          "country": { "type": "string" },
+          "identifierCode": { "type": "string" },
+          "name": { "type": "string" },
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/CoalitionProgramOperationDto"
+            },
+            "type": "array"
+          },
+          "success": { "type": "boolean" }
+        },
+        "required": ["name", "success", "identifierCode"],
+        "type": "object"
+      },
+      "CurrencyBalance": {
+        "properties": {
+          "amount": { "example": 12.45, "type": "number" },
+          "currency": { "example": "EUR", "type": "string" },
+          "lockedAmount": { "example": 99.76, "type": "number" }
+        },
+        "title": "CurrencyBalance",
+        "type": "object"
+      },
+      "CustomProperty": {
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "required": ["name", "value"],
+        "title": "CustomProperty",
+        "type": "object"
+      },
+      "CustomPropertyCreateDTO": {
+        "properties": {
+          "name": {
+            "description": "custom property name.",
+            "example": "min_balance",
+            "type": "string"
+          },
+          "value": {
+            "description": "custom property value.",
+            "example": "300",
+            "type": "string"
+          }
+        },
+        "title": "CustomPropertyCreateDTO",
+        "type": "object"
+      },
+      "CustomPropertyDTO": {
+        "properties": {
+          "id": {
+            "description": "custom property id.",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "string"
+          },
+          "name": {
+            "description": "custom property name.",
+            "example": "min_balance",
+            "type": "string"
+          },
+          "value": {
+            "description": "custom property value.",
+            "example": "300",
+            "type": "string"
+          }
+        },
+        "title": "CustomPropertyDTO",
+        "type": "object"
+      },
+      "CustomPropertyUpdateDTO": {
+        "properties": {
+          "value": {
+            "description": "custom property value.",
+            "example": "300",
+            "type": "string"
+          }
+        },
+        "title": "CustomPropertyUpdateDTO",
+        "type": "object"
+      },
+      "ErrorInfo": {
+        "properties": {
+          "code": {
+            "description": "code representing an specific exception",
+            "enum": [
+              "IMAGE_LIMIT_EXCEEDED",
+              "IMAGE_PROCESSING_ERROR",
+              "INTERNAL_SERVER_ERROR",
+              "CONDITION_NOT_FULFILLED",
+              "CONDITION_NOT_DEFINED",
+              "ACCOUNT_LOCKED",
+              "COUPON_NOT_FOUND",
+              "PROMOCODE_NOT_FOUND",
+              "COUPON_NOT_PROMOCODE",
+              "COUPON_NOT_ACTIVATABLE",
+              "COUPON_PREVIEW_NOT_AVAILABLE",
+              "COUPON_NOT_ASSIGNED_ACCOUNT",
+              "COUPON_NOT_VALID",
+              "COUPON_NOT_MANUAL_REDEEMABLE",
+              "COUPON_NOT_ACTIVATED",
+              "COUPON_REDEMPTION_IN_PROGRESS",
+              "CONDITION_VALIDATION_ERROR",
+              "OWNER_APPROVAL_REJECTED"
+            ],
+            "example": "ACCOUNT_LOCKED",
+            "type": "string"
+          },
+          "details": { "description": "coupon identifier", "type": "string" },
+          "errorType": {
+            "description": "name of the exception",
+            "example": "CouponNotFount",
+            "type": "string"
+          },
+          "message": {
+            "description": "error description",
+            "example": "requested coupon does not exist",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "name of the service returning the error",
+            "example": "account-core",
+            "type": "string"
+          }
+        },
+        "title": "ErrorInfo",
+        "type": "object"
+      },
+      "ExternalCode": {
+        "description": "external Code readable by POS",
+        "properties": {
+          "type": { "enum": ["ENDPOINT", "TEXT"], "type": "string" },
+          "value": { "type": "string" }
+        },
+        "title": "ExternalCode",
+        "type": "object"
+      },
+      "Fraud": {
+        "properties": {
+          "createdBy": {
+            "description": "user who set the fraud",
+            "type": "string"
+          },
+          "fraudTime": {
+            "description": "time when the fraud is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "reason": { "description": "why the fraud was set", "type": "string" }
+        },
+        "required": ["reason"],
+        "title": "Fraud",
+        "type": "object"
+      },
+      "FraudData": {
+        "properties": {
+          "reason": { "description": "why the fraud was set", "type": "string" }
+        },
+        "required": ["reason"],
+        "title": "FraudData",
+        "type": "object"
+      },
+      "Identifier": {
+        "properties": {
+          "code": {
+            "description": "code that can be used to identify an account",
+            "type": "string"
+          },
+          "displayCode": {
+            "description": "display value of the identifier e.g. for printing",
+            "type": "string"
+          },
+          "identifierId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "status": {
+            "enum": ["ACTIVE", "CREATED", "LOCKED", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          },
+          "type": {
+            "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "PAYBACK"],
+            "example": "CARDCODE",
+            "type": "string"
+          }
+        },
+        "required": ["code", "type"],
+        "title": "Identifier",
+        "type": "object"
+      },
+      "IdentifierData": {
+        "properties": {
+          "code": {
+            "description": "code that can be used to identify an account",
+            "type": "string"
+          },
+          "displayCode": {
+            "description": "display value of the identifier e.g. for printing",
+            "type": "string"
+          },
+          "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
+          "type": {
+            "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "PAYBACK"],
+            "example": "CARDCODE",
+            "type": "string"
+          }
+        },
+        "required": ["type"],
+        "title": "IdentifierData",
+        "type": "object"
+      },
+      "IdentifierV2Data": {
+        "properties": {
+          "code": {
+            "description": "code that can be used to identify an account",
+            "type": "string"
+          },
+          "displayCode": {
+            "description": "display value of the identifier e.g. for printing",
+            "type": "string"
+          },
+          "format": {
+            "description": "format",
+            "enum": ["ALPHANUMERIC", "NUMERIC", "EAN13"],
+            "type": "string"
+          },
+          "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
+          "length": {
+            "description": "total length (non-EAN13 only)",
+            "example": 10,
+            "format": "int32",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "prefix": {
+            "description": "numeric prefix for numeric formats",
+            "example": "20",
+            "type": "string"
+          },
+          "type": {
+            "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "PAYBACK"],
+            "example": "CARDCODE",
+            "type": "string"
+          }
+        },
+        "required": ["type"],
+        "title": "IdentifierV2Data",
+        "type": "object"
+      },
+      "Image": {
+        "description": "Image object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "example": "unicorn.jpg", "type": "string" },
+          "path": {
+            "description": "Path of the saved image file",
+            "example": "https://image-repository/34565345-unicorn.jpg",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags related to the image",
+            "example": ["de", "400x400"],
+            "items": { "type": "string" },
+            "type": "array"
+          }
+        },
+        "title": "Image",
+        "type": "object"
+      },
+      "LevelBooking": {
+        "properties": {
+          "bookingTime": {
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "bookingTypeCode": { "example": "COU", "type": "string" },
+          "couponId": {
+            "description": "coupon id referenced with this booking.",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "interactionId": { "example": "ETOS-20001-52-01", "type": "string" },
+          "levelBookingId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "locked": {
+            "description": "is true if valuetime is in future, otherwise false",
+            "example": false,
+            "type": "boolean"
+          },
+          "partner": { "$ref": "#/components/schemas/Partner" },
+          "points": { "example": 100, "type": "number" },
+          "reason": { "example": "welcome action'", "type": "string" },
+          "referenceId": {
+            "description": "technical id of the domainObject that is referenced with this booking. (e.g. transactionId)",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "store": { "$ref": "#/components/schemas/Store" },
+          "transactionId": {
+            "description": "transaction id referenced with this booking.",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "value date of the levelBooking. Is in future for locked levelBooking.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "title": "LevelBooking",
+        "type": "object"
+      },
+      "LevelBookingData": {
+        "properties": {
+          "bookingTime": {
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "bookingTypeCode": { "example": "COU", "type": "string" },
+          "partnerId": {
+            "description": "can be used to set an explicit partnerId, if the interactionPoint doesn't belong to a specific partner",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "points": { "example": 100, "type": "number" },
+          "reason": { "example": "welcome action", "type": "string" },
+          "referenceId": {
+            "description": "technical id of the domainObject that is referenced with this booking. (e.g. couponId)",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "storeId": {
+            "description": "can be used to set an explicit storeId",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "value date of the levelBooking. Is in future for locked levelBookings.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "required": ["points", "reason"],
+        "title": "LevelBookingData",
+        "type": "object"
+      },
+      "LineItem": {
+        "properties": {
+          "actualSalesUnitPrice": {
+            "example": 4.99,
+            "format": "double",
+            "type": "number"
+          },
+          "basePoints": {
+            "description": "Base points of the transaction",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "brandCode": {
+            "description": "Brand code in the external system",
+            "example": "10543280-CODE 123",
+            "type": "string"
+          },
+          "brandName": {
+            "description": "Brand name in the external system",
+            "example": "Name 123",
+            "type": "string"
+          },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "description": {
+            "description": "Descriptiohn of the article",
+            "example": "Gelbwurst 100g.",
+            "type": "string"
+          },
+          "discountAmount": {
+            "description": "Calculated discount amount for the line item",
+            "example": 4,
+            "format": "double",
+            "type": "number"
+          },
+          "discountReason": {
+            "description": "Printable discount reason shown to end customers",
+            "example": "Employee discount 2026",
+            "type": "string"
+          },
+          "discountType": {
+            "description": "Machine-readable discount classification",
+            "example": "EMPLOYEE",
+            "type": "string"
+          },
+          "extendedAmount": {
+            "example": 19.96,
+            "format": "double",
+            "type": "number"
+          },
+          "extraPoints": {
+            "description": "Extra points based on the redeemed coupon",
+            "example": 19,
+            "format": "int32",
+            "type": "integer"
+          },
+          "itemID": {
+            "description": "Article code in the external system",
+            "example": "10543280-CODE 123",
+            "type": "string"
+          },
+          "listPrice": {
+            "description": "Single item price before discount",
+            "example": 5.99,
+            "format": "double",
+            "type": "number"
+          },
+          "merchandiseGroupCode": {
+            "description": "Merchandise group code, used for blacklist",
+            "example": "123-ABC-GROUP",
+            "type": "string"
+          },
+          "merchandiseGroupName": {
+            "description": "Description of merchandise group code",
+            "example": "Pants",
+            "type": "string"
+          },
+          "merchandiseSubGroupCode": {
+            "description": "Merchandise subgroup code, used for blacklist",
+            "example": "123-ABC-SUBGROUP",
+            "type": "string"
+          },
+          "merchandiseSubGroupName": {
+            "description": "Description of merchandise subgroup code",
+            "example": "Jeans",
+            "type": "string"
+          },
+          "originalAmount": {
+            "description": "Total amount before discount",
+            "example": 23.96,
+            "format": "double",
+            "type": "number"
+          },
+          "pointRelevant": { "example": true, "type": "boolean" },
+          "points": {
+            "description": "Amount (of points) that has been booked by this transaction. For Earn transactions, this amount only includes basic points directly generated from revenue. This does not include any extra points.",
+            "example": 20,
+            "format": "int32",
+            "type": "integer"
+          },
+          "quantity": { "example": 4, "format": "int32", "type": "integer" },
+          "sequenceNumber": {
+            "description": "Sequence number of the item",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "type": {
+            "description": "Return or sale item",
+            "enum": ["RETURN", "SALE"],
+            "example": "SALE",
+            "type": "string"
+          }
+        },
+        "title": "LineItem",
+        "type": "object"
+      },
+      "LineItemData": {
+        "properties": {
+          "actualSalesUnitPrice": {
+            "example": 4.99,
+            "format": "double",
+            "type": "number"
+          },
+          "brandCode": {
+            "description": "Brand code in the external system",
+            "example": "10543280-CODE 123",
+            "type": "string"
+          },
+          "brandName": {
+            "description": "Brand name in the external system",
+            "example": "Nike",
+            "type": "string"
+          },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "description": {
+            "description": "Descriptiohn of the article",
+            "example": "Gelbwurst 100g.",
+            "type": "string"
+          },
+          "discountReason": {
+            "description": "Printable discount reason shown to end customers",
+            "example": "Employee discount 2026",
+            "type": "string"
+          },
+          "discountType": {
+            "description": "Machine-readable discount classification",
+            "example": "EMPLOYEE",
+            "type": "string"
+          },
+          "extendedAmount": {
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "itemID": {
+            "description": "Article code in the external system",
+            "example": "10543280-CODE 123",
+            "type": "string"
+          },
+          "listPrice": {
+            "description": "Single item price before discount",
+            "example": 5.99,
+            "format": "double",
+            "type": "number"
+          },
+          "merchandiseGroupCode": {
+            "description": "Merchandise group code, used for blacklist",
+            "example": "123-ABC-GROUP",
+            "type": "string"
+          },
+          "merchandiseGroupName": {
+            "description": "Description of merchandise group code",
+            "example": "Pants",
+            "type": "string"
+          },
+          "merchandiseSubGroupCode": {
+            "description": "Merchandise subgroup code, used for blacklist",
+            "example": "123-ABC-SUBGROUP",
+            "type": "string"
+          },
+          "merchandiseSubGroupName": {
+            "description": "Description of merchandise subgroup code",
+            "example": "Jeans",
+            "type": "string"
+          },
+          "originalAmount": {
+            "description": "Total amount before discount",
+            "example": 23.96,
+            "format": "double",
+            "type": "number"
+          },
+          "quantity": { "example": 4, "format": "int32", "type": "integer" },
+          "sequenceNumber": {
+            "description": "Sequence number of the item",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "type": {
+            "description": "Return or sale item",
+            "enum": ["RETURN", "SALE"],
+            "example": "SALE",
+            "type": "string"
+          }
+        },
+        "required": ["extendedAmount", "itemID", "sequenceNumber", "type"],
+        "title": "LineItemData",
+        "type": "object"
+      },
+      "LinkedTransaction": {
+        "properties": {
+          "linkType": {
+            "enum": ["EXTERNALID", "TRANSACTIONID"],
+            "example": "EXTERNALID",
+            "type": "string"
+          },
+          "linkValue": {
+            "description": "Link to an existing transaction, type of reference is defined by linkType.",
+            "example": "bon_id_123456",
+            "type": "string"
+          }
+        },
+        "required": ["linkType", "linkValue"],
+        "title": "LinkedTransaction",
+        "type": "object"
+      },
+      "Membership": {
+        "properties": {
+          "accountId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "createdAt": { "example": "29-03-2020T13:09:43", "type": "string" },
+          "memberRole": {
+            "enum": ["COLLECTOR", "COOWNER", "OWNER"],
+            "type": "string"
+          },
+          "membershipId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "optins": {
+            "items": { "$ref": "#/components/schemas/Optin" },
+            "type": "array"
+          },
+          "partnerId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "userId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "Membership",
+        "type": "object"
+      },
+      "MembershipData": {
+        "properties": {
+          "memberRole": {
+            "enum": ["COLLECTOR", "COOWNER", "OWNER"],
+            "type": "string"
+          },
+          "optins": {
+            "items": { "$ref": "#/components/schemas/Optin" },
+            "type": "array"
+          },
+          "partnerId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "userId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "required": ["memberRole", "userId"],
+        "title": "MembershipData",
+        "type": "object"
+      },
+      "MembershipDetails": {
+        "properties": {
+          "birthDate": { "format": "date", "type": "string" },
+          "city": { "example": "München", "type": "string" },
+          "countryCode": {
+            "description": "Country Code (iso 3166-1 alpha-2)",
+            "example": "DE",
+            "type": "string"
+          },
+          "customProperties": {
+            "items": { "$ref": "#/components/schemas/CustomProperty" },
+            "type": "array"
+          },
+          "emailAddress": {
+            "example": "member1@convercus.de",
+            "type": "string"
+          },
+          "familyName": { "example": "Mustermann", "type": "string" },
+          "genderCode": {
+            "enum": ["DIVERSE", "FEMALE", "MALE"],
+            "type": "string"
+          },
+          "givenName": { "example": "Max", "type": "string" },
+          "memberRole": {
+            "enum": ["COLLECTOR", "COOWNER", "OWNER"],
+            "type": "string"
+          },
+          "membershipId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "optins": {
+            "items": { "$ref": "#/components/schemas/Optin" },
+            "type": "array"
+          },
+          "streetHouseNo": { "example": "Bahnhofstraße 1", "type": "string" },
+          "userId": { "description": "user identifier", "type": "string" },
+          "zipCode": { "example": "80469", "type": "string" }
+        },
+        "title": "MembershipDetails",
+        "type": "object"
+      },
+      "MembershipEvent": {
+        "properties": {
+          "accountId": {
+            "description": "account identifier",
+            "type": "string"
+          },
+          "createdAt": { "example": "29-03-2020T13:09:43", "type": "string" },
+          "id": { "type": "string" },
+          "interactionId": { "type": "string" },
+          "membershipEventType": {
+            "enum": [
+              "MEMBERSHIP_CREATED",
+              "MEMBERSHIP_OPTINS_CHANGED",
+              "MEMBERSHIP_TERMINATED"
+            ],
+            "type": "string"
+          },
+          "membershipId": {
+            "description": "unique identifier",
+            "type": "string"
+          },
+          "program": { "type": "string" },
+          "subject": { "$ref": "#/components/schemas/MembershipEventSubject" },
+          "userId": { "description": "user identifier", "type": "string" },
+          "userName": { "type": "string" }
+        },
+        "title": "MembershipEvent",
+        "type": "object"
+      },
+      "MembershipEventSubject": {
+        "properties": {
+          "accountId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "allowedOptIns": {
+            "items": {
+              "$ref": "#/components/schemas/MembershipEventSubjectAllowedOptIns"
+            },
+            "type": "array"
+          },
+          "declinedOptIns": {
+            "items": {
+              "$ref": "#/components/schemas/MembershipEventSubjectAllowedOptIns"
+            },
+            "type": "array"
+          },
+          "memberRole": {
+            "enum": ["COLLECTOR", "COOWNER", "OWNER"],
+            "type": "string"
+          },
+          "membershipId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "partnerId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "terminated": { "example": true, "type": "boolean" },
+          "userId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "MembershipEventSubject",
+        "type": "object"
+      },
+      "MembershipEventSubjectAllowedOptIns": {
+        "properties": { "channel": { "properties": {}, "type": "object" } },
+        "title": "MembershipEventSubjectAllowedOptIns",
+        "type": "object"
+      },
+      "MembershipUpdate": {
+        "properties": {
+          "optins": {
+            "items": { "$ref": "#/components/schemas/Optin" },
+            "type": "array"
+          },
+          "partnerId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "required": ["optins", "partnerId"],
+        "title": "MembershipUpdate",
+        "type": "object"
+      },
+      "Optin": {
+        "properties": {
+          "flag": { "example": true, "type": "boolean" },
+          "type": { "example": "email", "type": "string" }
+        },
+        "required": ["flag", "type"],
+        "title": "Optin",
+        "type": "object"
+      },
+      "Order": {
+        "description": "Sorting order",
+        "enum": ["asc", "desc"],
+        "type": "string"
+      },
+      "Partner": {
+        "properties": {
+          "name": {
+            "description": "name of the partner",
+            "example": "Partner 1",
+            "type": "string"
+          },
+          "partnerId": {
+            "description": "technical Id of the partner",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "Partner",
+        "type": "object"
+      },
+      "PaybackDto": {
+        "properties": {
+          "coupons": {
+            "description": "List of coupon codes",
+            "items": { "type": "string" },
+            "type": "array"
+          },
+          "scrid": {
+            "description": "Payback SCRID identifier",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProductCondition": {
+        "properties": {
+          "brandCodes": { "items": { "type": "string" }, "type": "array" },
+          "maxTransactionRevenue": { "type": "number" },
+          "minTransactionRevenue": { "type": "number" },
+          "productGroupIds": { "items": { "type": "string" }, "type": "array" },
+          "productIds": { "items": { "type": "string" }, "type": "array" },
+          "productSubGroupIds": {
+            "items": { "type": "string" },
+            "type": "array"
+          }
+        },
+        "title": "ProductCondition",
+        "type": "object"
+      },
+      "ProgramUnit": {
+        "properties": {
+          "unitType": {
+            "enum": ["INTERACTIONPOINT", "PARTNER", "PROGRAM", "STORE"],
+            "type": "string"
+          },
+          "value": { "type": "string" }
+        },
+        "required": ["unitType", "value"],
+        "title": "ProgramUnit",
+        "type": "object"
+      },
+      "RatingLevel": {
+        "properties": {
+          "description": {
+            "example": "Example Rating Level",
+            "type": "string"
+          },
+          "id": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "ratingSetting": { "$ref": "#/components/schemas/RatingLevelSetting" }
+        },
+        "title": "RatingLevel",
+        "type": "object"
+      },
+      "RatingLevelData": {
+        "properties": {
+          "ratingLevelId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "RatingLevelData",
+        "type": "object"
+      },
+      "RatingLevelSetting": {
+        "properties": {
+          "burnCurrencyToPointsFactor": {
+            "example": 3.5,
+            "exclusiveMinimum": false,
+            "minimum": 0,
+            "type": "number"
+          },
+          "earnCurrencyToPointsFactor": {
+            "example": 2.2,
+            "exclusiveMinimum": false,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": ["earnCurrencyToPointsFactor"],
+        "title": "RatingLevelSetting",
+        "type": "object"
+      },
+      "RedeemedCoupon": {
+        "properties": {
+          "couponId": {
+            "description": "technical id of the coupon",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "earnedPoints": {
+            "description": "value of the extraPoints earned with this coupon for this transaction",
+            "example": 60,
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "description": "name of the coupon",
+            "example": "5x vegetable",
+            "type": "string"
+          }
+        },
+        "title": "RedeemedCoupon",
+        "type": "object"
+      },
+      "StateLevel": {
+        "properties": {
+          "currentStatePoints": { "example": 3250, "type": "number" },
+          "name": { "example": "Gold", "type": "string" },
+          "neededStatePoints": { "example": 1000, "type": "number" },
+          "neededStatePointsNextLevel": { "example": 5000, "type": "number" },
+          "nextLevelId": {
+            "description": "next level id",
+            "example": "c13e470f-8ca7-4feb-a0ec-15492aacf43e",
+            "type": "string"
+          },
+          "requiredPointsToMaintainLevel": {
+            "description": "required points to keep current level",
+            "example": 5000,
+            "type": "number"
+          },
+          "requiredPointsToReachNextLevel": {
+            "example": 5000,
+            "type": "number"
+          },
+          "statusLevelId": {
+            "description": "current level id",
+            "example": "f22e470f-8ca7-4feb-a0ec-15492aacf43e",
+            "type": "string"
+          },
+          "validTo": { "format": "date", "type": "string" }
+        },
+        "title": "StateLevel",
+        "type": "object"
+      },
+      "Store": {
+        "properties": {
+          "name": {
+            "description": "name of the store",
+            "example": "Store 1",
+            "type": "string"
+          },
+          "storeId": {
+            "description": "technical Id of the store",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "Store",
+        "type": "object"
+      },
+      "TenderItem": {
+        "properties": {
+          "amount": { "example": 19.96, "format": "double", "type": "number" },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "description": "sequence number of the item",
+            "example": 2,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "tenderId": {
+            "description": "External tender name in the third party system",
+            "example": "MASTERCARD",
+            "type": "string"
+          },
+          "tenderType": {
+            "description": "Tender type (Loyalty/Coupon/EC-Card...) in the third party system",
+            "example": "Credit Card",
+            "type": "string"
+          }
+        },
+        "title": "TenderItem",
+        "type": "object"
+      },
+      "TenderItemData": {
+        "properties": {
+          "amount": { "example": 19.95, "format": "double", "type": "number" },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "description": "sequence number of the item",
+            "example": 2,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "tenderId": {
+            "description": "External tender name in the third party system",
+            "example": "Bar",
+            "type": "string"
+          },
+          "tenderType": {
+            "description": "Tender type (Loyalty/Coupon/EC-Card...) in the third party system",
+            "example": "Cash",
+            "type": "string"
+          }
+        },
+        "required": ["amount", "sequenceNumber"],
+        "title": "TenderItemData",
+        "type": "object"
+      },
+      "TransactionData": {
+        "properties": {
+          "amount": { "example": 19.95, "format": "double", "type": "number" },
+          "currencyCode": { "example": "EUR", "type": "string" },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "lineItems": {
+            "items": { "$ref": "#/components/schemas/LineItemData" },
+            "type": "array"
+          },
+          "linkedTransaction": {
+            "$ref": "#/components/schemas/LinkedTransaction"
+          },
+          "reason": { "example": "This is a  ShopName", "type": "string" },
+          "receiptImageData": {
+            "description": "The image resource encoded as Base64 string",
+            "example": "iVBORw0KGgoAAAANSUhEUgAAASwAAABeCAYAAACZ4CkLAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAgAElEQVR4nO2deZhX1ZnnP99bZaWaMKSG5vHhsY3DQzuO4xibThCJGqO4LyGyiAgibohL3KB+teDjBCctRS24rxEhuGIJuBujxi2KSHzSts04Ns1jG8M4jA8PQ9OkQsqq+50/7v0ttS9UCdjn84j1+93fueece++573nPe97zHggEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAINAj6k2ihQvN0L/57TCjA7FHI43EHgYUS4qMEQIbC0R6xOCCggzIxjKg5DMgpemcplM2ff5spR9t52qd5F+QJlsITo4nxSAMVkFawP44M+0HT/fnpgUCgT1DcXc/1q/5bYnEafj9mcDRmJFCxXb+xTduKziyQij9LXc4m165/6WCSdhGUlbMdDg3V5bbZtb2Z5OVZYm4zAvBbD3bHIBGIAisQGAfokuB1fDU+gmGettjgCivAqmtpMhJmHbiwyDl9SSpID0FskPZ9MkPymlPBeemGeazcJo3nQgvp/+l+aVHlX43WQ0wEAjsa3QQWA3PvR/xpauMfyoosZQVRlsF6zAbJP4A7DA0C5qBOD8cSz8kUgbktuNO5f9kRUhOmGUFlHMDyJygKcxEbb/ki8NJftmPOXJfRmA/aDokCAQC+wBtBNaSNe/jL+Mq0M+EouSo10u6GftVmab5U47cE/UcEBoa3zooCKpAYN+ljcCy4lNAPwUiQyy4KZIXzT97XMseqt/A4jj5s4erEQgE+kdOYNU/tX6ITT1QAiD5p+WTxv3dHqvZYCAghtywMRAI7FNE2Q+yJiKOSF5mvwWq25MVGxRaIW/jCnpWILCvEQEsWfN+ZHm2kknAGLipfNKRzXu4boOEg7AKBPZRigFiWkeAjk7dEzYK1u7heg0Scd6fIsisQGCfoxhA0hGYYemxV+dPPmrXHqzTINLeCSwQCOxLJEZ3c0T2gNF7e6w2g45zypWCvAoE9jmKAQx/XeD9vWlPVmhwSa8y2LACgX2SrHPoCADZMbBlD9ZncHGcCivj1CcrEAjsOyQ2LDM0metXs8zXw0m0M5zXrhRsWIHAPkfWcbQEwLgF9DUWWHG7dYeBQGBfIrVhpfGsOq4a/nrhbGys9EsgENinSIaEFATG+zobpO1UOO/Za6ytXxK1xj4Y+VBZI5Ei0A6LTSbacEPmuqbdyX/hwkZKy/7fQRaHAQcCJShqQnyG9eGft23eunDhwr7V+b5HhmKXVV4xa3Ph8UX3PBpFRTpY8F2kUaD/YPgT8DnwQZH4MDNneo9ae+2y1cOxospLJm/tU8XasXD56/xF1LQ/0Fw5+8ztvTmn/pFflkF0CGh/cEnyLPRZUVG8af70Uwfc2Fnb+GZJFLO/RCm4qSWKt1SdM6FX5dStfCeKijza6FDgACXrfncIPjHekDnn2J29yaf+yXdLJfaPYm+eN+3ofl1jw+r3hhrKsDdnpo7v1Tm1q94vLopaDzEcjDQSXAzahdmC/IlVtKni7LFdthcBNKxZ9wpwErDT5j9npoz/WhreGx56/qDY+n0qsBozs88696ssv6a2dijoMqM5wGiJkiSKYaLd2oqRtkk8bbRkQfl1H/cl/9rb7yuO7RmIq2QdgVSaj90jgNhoF+ItpNv/vPUPL/VGcC2+++GRingHOMBE11ddMfO+mqUPR1FLNBFUbTEGVJJbn6nkmmy3CH1iUW/pF9WXTuu0IdYtXT3G4hVQBP5x5SVT3u7LdbfJ66Hnp9osF+xAnFBxwVkbO0vX8Nivojj2RJkrEEeDhiQdRzZimpqFtyAaDXdWzDjls96UX7/y12XAEjsqRs5UTJ/wRXL8jaGIGbbPlfRdrFJBhBwbdoBeA92dOfe4Tq+9ftVbQxRHlwGXIA4BSrLPNnXTiQ3bkJ4X1JZPPbrLtlO75t2Soph3gcOQ7iqfMj7Tm2trU581740UvGNzAPL1mcnj7+s2/er1+0tci5mBfICz7aVgUa9xM9ZW0KvAw1Hxl6/Nn9hWmCYCa/W7r4BOMt4J+loLLJvfJ8EC3Vhx4cSvRGAtXryY2NGxyCskjU6OijbCpM1nAO2SuQmpoar82m41lL9bcjfFRdEhNiskxnfINxtBsbCFJJFfn7aYU/2TS7rVamrvefh4xOuJEOLFKNKUGN0rfGGSkQoantLi8i0x1WdfFjqvcs60be3zr1u66jKk+9MY1y9BdGbFxZP63OvXLXsWiqK/JxGgCE/JXHDWmsI0Cxcu5JsHHzXK5kFJE3KBJtu/PW1jru3E3Ch0V/nMk7p9FvUrf/0TW3cKYTFfxLfZ0WTErZIOzGfZ2fJ7xeDK8nN/2JCvr/nmYb8ZL+lh0MFtk7f/kAow0Szzs1aiRZVTx3e4j/Wr3j0wiWkngI+kou/Mn3xkn+53w+r3kjYBYL9YPmX8mZ2lq1+9DhSdLfsBxIg28c3bkQ/6mXU/0gfC81Wk1+b/OAlrVVx4oZ3fxN3n/vvfZ8e3dg41OgQ4AvlAmW8CLeD/A96A+chie8X0CYNm9I/jgmfyFY0KFy68A7vpDMlPgIZmqwJ8Bl4L+oRkCPWXhjHAeMEQoBRRA3y7puGOa6vLr+nyvhQX6XDbr0gamQ8xzVbB27Y/EvwR9B9txgjGI4amisTZwOjFdz94etVVl3zezWVE+Y8qjuFuwYWpObBFYhP2WxD9PgnIqL+yGQ8cLlGS2kdPAR5f/MCTP66ac06blRSW3kgDQZZgHW/iUcAnfbrRgCONER6T3oFthnXt0wwZPe4wzC8lHURyr2LwRqOXZf8TUpNhuMzfIk5B7A8MRbrV9n+pf/SVazMzT+5yna1hmPJ9wrcgKpd8M6jY0AS8ivkN8lZZQ42/I+kMxIGGN7CWFub3zf/29ilYq7NtJwn75M1GazGbhP6E/JegMbbHSRoqKEH8rMjxt5eseveq+VO/36bt2EQF/UmkmIg0jkmv77Uc5eWFoq7SCU3EPIGSiT1gm+FFWe8abwbtEpQhHyw4CjgaPCLtP8aAnnMr3yFtD8XZ21wQrXjAqGt8K1LssTv0xzmYMyQfYIMKY7Onb5ehSbF/V//4r58wNDbtir5YeNEJA1ofmyhvv/pqHLFKSpsOtVkhSISV2QKab1rXLKis6rAEqqb+1tHATYnqTIS4Uvb/Wrzk9ruq5l/bIf/Ft91dZvOUxMj00A7sGqSfV107t4M2s/iOpQcB1YhLgWLBEVgrFt+17EdVP7m45yVZYjypG4zhQ4lK2a9WXD6jzUtx8/2royJ9OQ7rVuTxqSZ2iuBy4LY2WcqbsN7CPglRKmt6Y2PjomnTpvVYnbb5aHbui/Vyxewz2wjhuodeLJP0JHBQaqv9FCkj83Tm/FM7dAj1j/1qmB1dJ1FpGCJxOegP9Y/+elFm5old3J4CzdKcoeSlKza8DFxdce7xHYaoSxrfLLN1MZGXZqb9cEf2eEPjbw7GPIqybcefI6ohasycc0yHZ1X/5DujgRvB54OKkS6N8T8Bt3R737r7sRfndNX3169eXwY8gJwVVmswV2emjOuyc2x46r1hdnQa4mpgPPZOks4MSHvOwRBW9SvfPBjHjyP/BnwpcEASlz0nMEgcOLNhjT0EcSzmTux/+OY3WqvqH3tlaNcl9AcX53yx7EGPRrFo0eJIplbSiPTQp4YTqqsyjy2o6iisAKoz138C0UXgG52N3iVutHM9VBtsbhIcnHz2NmDSru3/d3H1tZd3EFYAVddc+lnRrpIrgCsg53N3ksTFvbkmwbDE0OtXgRMq5854qb2wArhh7pS46rLp6yydarQWcg372toHGssK01ZcPDU2PJzzkBOzPv23om43SGlP/Yrnh4CzEi4Gryj8veHhXyLpRuCwtJiNhhMz55+2qnzWaZ1qr5kZp+5wEf8DOE+JdoThBuQjOkufI9vExVhMMbBK1qTOhBXA/Gk/3F5+7nG3ZM7JC6slT74ZgeuTYRQYPgOdnDnnBw+VdyKsADLnHPMJ8iWGGzAxEAnNb1j97rDO0ucqqoF++7PZ+sJEQxW21gOzy7sRVgDlk47akZl8ZKPQCcLfQxyVmTwuN9ETQdbqYLK71uwOdU+8GdWtfGMG8ruCaTYl6ezcLpu1hlsMV2BmAbMEVxhuw15ne1eyC49HYtfYfr3ukV8dtptVyhPHxYk6F38lAgs8BjjDyU5CLYg5C6oqejSkV5df2wKqEyzDxDKfqhOVffEtdx0kcyGATYw0v/q6K17ryZCeyVxA65e7ltrcVWD/mF971/JuO4i8360/Fcyqunxmp0KxkKo503bInmNoTlcZjJJ0bMeUehHY4mSzkUONejftlBLbp4CyWuanwBvtfh+JuTx9FrsMcypmnd7jsLNy+slA0bPgmqT6HmJcWfv4K12ekyRLb5bYBL4ic97xfZr5taMxRmckn4mx55RPO/ajns4rn3JMbBc1AEuTc/05sTsIuNyz3I0XvidpYTjd+Zn5O8snH9WrGUyA8kljW8onjfswM2ncp4XHc2PPbOVzw7V+cP/97yO8AFiBGZFmugPTIPMdoR9UTD9hfsX0E+7LnDfhkfTffRXnnXg9sX8A/hvZDeAdiWDxWOD1+kdemtDvShUgXOrcU+r4EAcaifPIO+e+BLzW23OrM9e1GF2FOBJ0emeGd8NUYFiyixAf2PEjvc3/hut/AtLNhi8AbEYDx3d/VuL6YqivnDuz9xMzij6SeSlrnzd0GE/t9x9atko8X3Dool7nnzDbdpS+RCsrZp/V5vlKTEMMSecHnpXp9UxkZsYEgHsQm9Oh7WSR05q7x9Rmpk/os6uG8TnC2ei/r7ail3t7bsXU8bHF1djfA04tP+foQemcs8PfrvQzmUPTTy1IGwaizERgpQ6VWU2rv/zrt3ZW2dyU+FYYw1vgIy1lMuedsClz3vFd2o0y55/cUjHj5I1FMRnjI7HfSLuB/W2vrn/4xeP6XbEcLlN+SNgrH53+smjRosgmEbTJE11RXVnRJ7tZdfm1zVXzr/1dVfk1XWkyZybZC8yKBddf1bcJiyjaKrwq9110OtMDaatIXvamCDX2pZjKOeeAeKGgeXXQmucl9qqHBS1Ophmn1i57uouhTFvqVjx7oMSEpH5qBh7uJNnJeZcFVmRmnd6nZ/HHje9sEzyddnalZJ9tO7L3KZmg1TbEs30pB+DWVW9GQsfnjCfW8qppnSil3ZCZcnRz+dSjf5eZenSnbUekI8F+jgZzWmT3aUrTthnZ7tMQvyuyi5+zNeixEl1Rt/KNaeCfgaPUjv4L4NSK6RM2Vkw/vtf5zJt1MhUzT90ot54qvFSOkV1m+4m6h54/pF+Vy2KPNOkCaMf/e7fy6oEoikqBI9K7uQPcYcZqd6i99a6hEoenDa4FeLWveVRfeSFGv4KcGWNs7d3LO21YIjcT/cm3tLPvzp1mQ4Grw/61S5/sUI5jrbP0cZpsGHhyr7I2kw3DkmbsdRS5zbC7ZtkvAcam6t0OzId9rf7ChQvBeicVioCO6iydIGuexfYHihMNti+0tKrM9qg0r1jq+7Ptiay9MK1nv/LIPs9uzt6aCG5Hksb1q5B2JEb37DDJnbpH9Ejd468fInyvTLESofdQRDynYvoJ/R52lc86o7k53m8u+Bd21q7F8rpfPDekv3liH5L1dsfu87R5X4jj+GApNxzcgjSgvm2xdYCtVAPxLiJ3atDtCckbEHGqeI7GKu0sXW4gbbbMnTu3z+UYbUm0DyFInCbbUXnp5GY5a3wHwUU1y1Z3m2/98meLBbPSiwF4sGLmj9qkKSryCJvhiX3MOyK5v89io6xUM3OXnWeiuAihj8pn9H2mW3KZYDiA8eZ0MmVAUVay5gRwH88nOb8HYbcuJ87syvrV7x1yxwv9aqY52hjd8/96T8NjrxcL3449PLUfrJe5onz6ibvtT3XD7JNi21dBvDYxYsZHY19Z++Az/cwx/n4yJIyb7P694L1F0oHZ1U4yWxZUVg6of5nk4ZIT4SK2VF3bx+Fgis12zPa0syxzNs/25ZHrUft5Hd6VfUcMWFGnvjuWGwU7Uy19fER0aLe5RowBjkianndg1rRPIzFCECUKhXaWzzqjv89ip6EltRnu32l9sqbo5H72U9BoOKIkGRlrcyQNkguO2vzpK3lHzy6zfwCSzhDpIElv/nnX9oqGNe+Nanhqfaez3j2RjTia/nGfpa3liYZTkhfTTRYXVcw4cbfWwhVSMfusprpfPDsHeNf2MKAauRHo1VKJLLU/XznK9nFKetmNRn06v6/YHiEp23gHvIfElKWe56jfLwaQ2HyagOFKlqaUAR2GfLvt+pK07h4zqbx4yqd1y9a8AZxFsvxkJnBj19nqPOWdEldVXvijjjNRchko6+g4sv7hX95OgWd7XvMr8KHqYFAWwPBEaxZ57bZdUVnHneSGtXZ/tV1dk8vygsDbomh35+4Hl64eaWbyUesaVr93m2Be0lNppKAWuAnY1PDU+o8xnyD/geR9/hT0+Z//4s9bbzjtB53mmXMczRbcl1tT/9ivS22qJWdtYbdVnHdSj1OvfaU1jj6K1HqPcBVmOPjquqVrMhWX9srEQf29jw+J7VuFh6Tz8o9WXj5jsB1Hh0DWpqEBn6WxyGlCht2Y8XScCq00L3Xa8w2Op07nGC2XfVayrMjTa5etubny4skdrrF2xbPDsCfnu1kt7zw/itPRD0AZcE1bUaQOJyRDJXfho2Rotwlx/pdsbfov4kUyLE9yUfP1UwZgvqkd2f4jq/H2B6nn6xRUGzWB56HknTAqFT4cc3jS6SpblxixreRP3/igYc1vHwZWlU8+so3yk9OwnBNafar+cZK/m/rmbI3M3bc8+kqpCnsujNKbIrUCLblxb85o9+fEdhYDf04fuEVyV9OjOHoAuAw8HHOxI+oXLVu9I0mWF7hIFLe0Fsd2KcQjweNsXyF7bDLm5lOZNssfBolcg7Y8GMuNinMdzG4MGSIRu8DHSwzMbM5uYb9o2CIYaRgNOo7EU7wNMsdbGiWMrQ0iXt9ZdoJiK+8knR5r09Jz+kyBkCoUPYWphZDo1J8uq2F1O1TqmWzoctTvIXj3FFavv1XtcUgIzJ9yVPOSp9b/1DFPIl+FdZrEQU7uYZvgMMaRrBHASYiTMNc3rFk/p3zyuPezaXLxsLI1cJ8q73MwUSo0ygz/s5XUbSD3gLMiPOtOEOV/y9Y26z2DKTIk70/B+UTZtMPS48OJ/c9FOM7r3+TKtYnAEXZJ4suSMw7uAM+suPKCQXVpAJDaaFWDIQSaszYydkPIOLFjpi+zs24Bg4fd4xtSecnkXbUPPrUSuE5SZJhNO4G1+BfP4sTxmLR3e7Tp0991XncTJ463jhAfgX4KhXpBXkvoTNuS2qd2s9AbXdU/eRHdb6FluSXX6Q+QO0CHMsh28PRfxQLybbBr5k8aFwMf3vLU38+N/eUQwwEyhwAHIb4te5StgyUOMwyVc6aOMYYX6tesPzEzedwGyAosF2zd3ocpTttDsucJF2PK2guPtnkWCC/ymlFOmKWf1U4IJTe38FyDGaYOgiq/q7PS78nZjm3Wgq+qunJ2n6e0+0mBKtv5zNtusiv7Ptj0P/9k6UhJtgF4sB1qe/sSy8tB16VP+LTa5U+PrLzo7NzsXoRHGp2Wpm0SrOzaw1/NBW/n5xWzTl/VRcIBIat59F8OaBdktTWX1jzxOtXn9n22sdsSsh9M/1wDKHiUvTx93qS/heS92ETBZje3NL5Da/F+UYyGyBxr+WpSL38lMcpuX/L0e6fOP/uoljY2rDYX0iv8meGDNhpUYX5t9L32Wle7NIXCqF36/LDPw2RGJ8o6W2xvUUFeyi8DaHGyaHIz+B9tvyzrw8qrZn+VO0/k/G9kRixcuJC+Bs3rDllbUbpeTBre33zSuERDAQTNRoOuffYKs8HifcFYYLjx2cB9+Z+Zmq038FoUdz0JY7GDRG2PsPrvFtObahdoVv0dFAq25VQgaXiRivscTaH3hZl4d6Ki27jfV5owb9oxkFzfTuCl+jXrXwKqSKKVADre1qHAhlzE0bz20/vCK2aeUg1U71Zt+0DdA40nAa+kvlRLKy+b3uXs0V7Ap5BVvT3yG9/4Rim7ZRzvwDZME2Io9sjFt91dWnXdVf3JfzjKbaL7hQpWxg8K2SFhD71y5SWT47plTy03jE1moDWr7sGnl1ZccnZL7YrnItmzc9nBivKLJnb5QstsA+LErcEj61a8UFwx+8xBsw3lLrGfKpbt7Uq0rFJg1EBPeESRW/JvvUqcjLT6dj+cauXSgO/xmZk8jvrVv70FPIskyGAEjAM25B1HswrNABc+oDhutmOcLF7ulx/HV0UURZ+SXeEvjUTRAQNbgj4HtqWPrtSdLHfpJWNwzolzk6QuhV5/PaILcsh/7MVbaFgF7EgM4YxzpMMAZB9u+G6Sjze7B0/wL13yhWF7GgZ8JFESC2twyI+T+mvMFtoKbMsFAsAD2nbiWE35AYyHYfc9Koo4IF0MPpBVy5GZcmQz8D65ybfEdaUTx9G9d78+O25OIi3E4HjPz2Z1QxzHzcDvkm8eAgzo3HTVvCubjdcLEETZMX9fWHz3MsBnQq7dra24spth82529UZ9mpKyi74QvJgq/8XCsxa+/jrYs3HiSiNrTeXsid0OYxfMPikG1qVuYENAE3fvSgaXomJ2GDZCdj6BPj/b7ogimhBbE4Go4XI+EmqvsY4hP103KBjtdH4+BChY/NzRDrUXYhcKrL1aw6qurgZ4JREoAnPRopq6PgnZxQ23D1u85Lbpixvu6FR7EjyXZJ3kX3PrPX3rKWMOEpydNogY81x3yXd3aKI+tq+qSyaCWS7l5u6mDfn99jLE9NR9oNnqdKFzx7LFM/mIL8ype+SlfsVaq3/01ZF1j7164MJlr3ebbnfsOtdPOQ6JVyBrD9cldave7DKqZ2c0rFo7tH7Vu9PrV689vP1vghbBR+ni5wj1TSDWr1k3wnJqFB8c6tasB3lUNmQyiX0rP52dlVqDKzN3E8dNidAyOP4K4lntHrYec9ZuJY5FTO3tuTX1t5UaP270OPiFxQ13dFwsjJ51atwXjEZU3n///b3Kv/a25ZHlepOzX613TiPsigFonn0eJ/lt7E1J69RBRvWGA9KqfBiZD3qXDWskbU9LPwx7Xt3yF/pUk7pHXz0F8ffAP36zNB7VVbpeOPT3AjUK7URCYqwczejtmfVr3ikGnpD8uOC5hlVr20w0zJ/y/djWKwXW60saVq0r6yyv9ix55p0Iq1owUtnNRjqrw+r3xtWvfu/2htXvnX1L49reVj2H0CjSUYmhxbAechqWc/8GS2IOBMIb7bgaxw9h37qn69MTkj8RPJR+jYB7a2prj160qKbb826uv7UYXC84I/G2pqUzy2b1vKu2C5bkyrMqtv0pvvRnd97dbf5/d9eDxS5qrZdJInSaFuGbqn5yUfedwG73ZX1vXRUXT2pCrMz1s+jSRFEzmBWZC3/UK2NxcVyy3WZJ3jVaN6o4urLhkRd71FzqH3uluO7RV64EnjKMJPGW73pmdgBsO3EcbTI8lCoQkaw7GxrfPq7hyd90e94tq9cWYy1xTmtS7KjjNKDEY+CmVBccbbhzyZPvdDsCWLLqvcgtxZcJ51cKdHKdaVy8h4FrgNWtxcWrG1avH92wulO/3g40rFk/FPGg0FASN6c35MKY7m3cEfZeDaviigtieohPvTdRXV0d1yxefAP4eNAh4DJbv1ZUVFdTW3+/pC1VFeUxwMJbb6WkxSWg70rcDJqQDN/VgqnsauecmKLbROuPkI4lCaN8/35x9MPFt99Xg7Wx6rq5LQA33/0AUSuloKOxbyKN+pkOtu5p2W+/HgPEeXedDLM+dr2YJWzH40A5SZSHtC7aQWKU7xXXX3gS9Y/88hbHnAmMl1wM3G2iE+sfeakG+LCodb/mebOT2IJ1j/wqQioVTDCuRNGxycstwEuNu9Ts2pld+kXF9GOoe/KtGyM0gSQQXpnFr2TdUt/49r2KtOXbrZtbzj33XO5ofJPmqLgEM6bV3CxxUlqRFqA6M+X7HTqiVvgkgqVC1yR9Iudb0QH1q9/NCDao1c3zpx0NQMPq94otH2x8IzAjFRObkEcjRe2f5dy5Y2lY/d4GJduRRYLJls8SWtWwZv1ywzpEUyZxKM2WERExBHQK1s0iCf5na6fEDeWTjmyB3EaqOWfMvVhc7ZtUV1VtrampnYJ4TjAKUQr670CF4cOa2oZPkXb5S5chDlManx0SvyjMDZKe7ir/Bddf3lxzy91TgBeQx4Ii0PnAdMTHi+/4+ceYJrcyMs0/Z2BNwirzSBSp8oa5s3qcbdlNedXWi7wPb3QU6ePWVtYiT8jtUG5eqrxoYp/CxGTOP72p7uFfngu8AByeuh9MNkwW2tRa1PJx/aMvbwOKbQ4AHU4S6SF74S2In2Our5h5ctduFO084/tLxTnHbWtofOvHwK+QRinZSWmBYB72hs+K/uqThlXv7Go2ZSQv+MHKh+1pAW78dutnnQZbrJwynoZV636KGIs4Oq35BMFvwRtdFH3csHrddstDkrBMHEG6O47ljZjrZT1DIpA6uQm+CGsL0qWYEiXOyTOAGeDtoI8b1qzfjNgJlGAfiHU4Ynjaq2FoQlxRPunInGrWYUi4Vxvd91Gqqys3GE4wejHt9SDxsRmHmAZcIDGxUFgBn2FmFdm3VM6/plthUj3vqi+AU42WKu/rVQwcDkxFXKAkokZeWCXbgM3HvqTyyou69d9yEgM9qYP66UsmtRi3pPJml9x7b8Xy2WfHwINKlteAiYV7Z6xrR8Ws0z9DnGy0Uqg563tocTDSWcAFwAxJxwtyYZAtbzLMUuyru9vmC4hzI0Lv/pR7+bTjNgI/wH4eXNh2xgpNAy5ATOu5j5AAAAVkSURBVMQckvorYfM5aNa3W/+w+Nxzu956s3zq+O3YkzDPOr+LVIR0KMlkzIVC0xBjpDQ8j1gLnIn4xMq2CXeIkFE+efyO8ilHXQX8EPEsKLfyQ6hMMB6Yin0hZgbSceBkmJ1E2fwdcOYf/+F7bcJ+Z6MstKSe5BHEfZqNCPSOBVWVn0box4gzwWtItnJv36B3Gt7HZDBHVmWua8xkrutVo6+6/sptUjwXcYzxPZiNxgXLgxwDW8HrDJWy/6bq6ktuq776kh4Fh8UHiJU2H2Lu7f1VFyBtw7oN8xbmZxWXTu6To6LQGqNlmI+BWyL7jX7VA6g4//QtkTUT+WTQQ8KfyW0dJxMB7S2GF1MHxu9VzDx5Zfn5XWtWALbXyjQh70S9jxvfHeXTjttsRZOwzrRZ5U7ajhNN5X1wJfC35VO+v7I7YZXLe+r3v7A8Regc8MvOhipqqzZtN7xlPBs4MTN5/CbQJ5hliNcosKN2yH/yuHVu3m+S4UhMNfgNw+c2zVnHUzC2d1jaaPMYaBL4mMykI99YuLCtOBJA3UMvPCOYiN0M+uvM7DM3d1L2Hqe2tjaK47iMRNA2V1dX7+jpnL2RRQ0NKKYMPBI0MvEx0nakzw1fLMjM220v7MW33VdqMRyi5H6JJkk7bG2rvubSPvf8ix58AjW3FFdfMXPQNrrtiYXLX2eI/7X4yxa13HDZjwcs3/pHXxrqZMedkbJKLZpkthLxxbB/G7597tyxvc6rsbGR37eOOMiC4qj0s3mpHWigqH3mbaJmypS0m/0lSjDbLX0u/EX51GP6/XwWP/N2VNRSPIJkj8sRqczaBnwe4a3zJn9/tzXG+jXvAPuVAcOQhwgVG++S2Wlp+x+/tXPXwgld7zmTCKwVzz8sOD8dqP/XzOwf9bgV1Z6gpqbmIOBdklhTL1VXV5+3h6sUCAS+QrI2rC1ON6CI44FdBjCQ2I5sl5FMKw9GBIRAILAXk11L+M/JGj0DcQfP2L2IEiBK17Tt9Y6jgUBgYMmuJfxAyUJLZB9Tu/SpPV2vTpFUKuVC+A58nPRAILBXk2pY8ce2t6TW+gkQ9zu+0mBiexRJ/Cds/8uerk8gEPhqiQBa+XIH9st2jPAI4YuXLOvSV3FPUrjFeQ/r3gKBwNeNCGDBxdMQ8b3Yzak/1g0trV8esYfr1oaampoDJU1Lv26XNKA7KQcCgb2fnFeWaV0vvDIJ3eIyHD9X9/OV392TlctSU1NTBjxoe2Q6m/lYHMcd958LBAJfa9r4s9Y+0Lg/9q+Bw5VoWjtNfBf2nZWXn//5V1252tra4tbW1onAzUqWCwB8Yft7CxYs2CudWwOBwODRYd1i7c8fHy3zDPbhufhY9i7st43fBH9I7M8EW5OlH63NuVUCbTaWKIwAURC8rTmNv2WAOBYtLXYcOXYpeH/wQcChto+SdBJJOI80W2+XNAV4LQ2QFwgE/h3R6ULruvseK4O4xvaF2KVZoeOsIEq30coKKBd8d+54ViglvxWJbCz2NJaRseMW7F12XIJd4gJB125ft9j27yRdUV1d/T6BQODfJV3GwFh0z6NEaj1M9lzbZwkfmGz8kBdISbjZQgHlAu0pf1xAUUR7YZX73kaQFQQwsb0tNa6vsP3sggULBnfPvEAgsFfTq6A9i+9aVgrZmDgejf2fhMuwhxgXJ/GCCgRWOy1LcklRFI3oTGDFdguOd2HvsL0NvBn4F+BD2x8vWLDgi+7qFggEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQGBf5P8DQHcml9cWwoMAAAAASUVORK5CYII=",
+            "type": "string"
+          },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "taxRate": { "example": 19, "format": "double", "type": "number" },
+          "tenderItems": {
+            "items": { "$ref": "#/components/schemas/TenderItemData" },
+            "type": "array"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created as ISO-8601. Is set to current date if not passed in the request.",
+            "example": "2019-02-18T12:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "Value date of the transaction as ISO-8601. Is in future for locked transactions.",
+            "example": "2019-02-18T12:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "required": ["amount", "transactionType"],
+        "title": "TransactionData",
+        "type": "object"
+      },
+      "TransactionFields": {
+        "description": "Transaction fields for sorting.",
+        "enum": ["externalId", "transactionTime"],
+        "type": "string"
+      },
+      "TransactionSearchResponse": {
+        "properties": {
+          "count": {
+            "description": "Indicates the number of records returned in the current page.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "data": {
+            "items": { "$ref": "#/components/schemas/AccountTransactionV2" },
+            "type": "array"
+          },
+          "page": {
+            "description": "Indicates the current page number in the paginated response. The first page is represented as 1.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageCount": {
+            "description": "Represents the total number of pages available based on the current page size and the total number of records.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "total": {
+            "description": "Represents the total number of records available across all pages.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "title": "TransactionSearchResponse",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": { "bearerFormat": "JWT", "scheme": "bearer", "type": "http" }
+    }
+  },
+  "info": { "title": "Account API", "version": "2.0.0" },
+  "openapi": "3.0.1",
+  "security": [{ "Bearer": [] }],
+  "paths": {
+    "/accounts": {
+      "post": {
+        "description": "Creates a new account. The created accountId is returned as last part of the location header url.",
+        "operationId": "addAccountUsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            },
+            "description": "Account has been created"
+          },
+          "202": {
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            },
+            "description": "Account accepted but not yet created"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create account",
+        "tags": ["Accounts Legacy"],
+        "deprecated": true
+      }
+    },
+    "/accounts/{accountId}": {
+      "delete": {
+        "description": "Deletes an anonymous account by its ID, marking it as TERMINATED in the system.",
+        "operationId": "deleteAccountUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the account that should be deleted",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "Success" },
+          "204": { "content": {}, "description": "No Content" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Coupon not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Delete account",
+        "tags": ["Accounts"]
+      },
+      "get": {
+        "description": "Retrieves a single account by its ID. The ID can be an accountId (default) or an identifier.",
+        "operationId": "getAccountByIdUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Account" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account by ID",
+        "tags": ["Accounts Legacy"],
+        "deprecated": true
+      }
+    },
+    "/accounts/{accountId}/accountcoupons/redemptions": {
+      "get": {
+        "description": "Retrieves all coupon redemptions for an account.",
+        "operationId": "getAccountCouponRedemptionsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AccountCouponRedemption"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get coupon redemptions",
+        "tags": ["Account Coupons"]
+      }
+    },
+    "/accounts/{accountId}/balance": {
+      "get": {
+        "description": "Retrieves the point balance for an account.",
+        "operationId": "getAccountBalanceUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountBalance" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account balance",
+        "tags": ["Balances"]
+      }
+    },
+    "/accounts/{accountId}/balance/{currencyCode}": {
+      "get": {
+        "description": "Retrieves the balance in a specified currency (e.g., EUR).",
+        "operationId": "getAccountCurrencyBalanceUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "Currency code",
+            "in": "path",
+            "name": "currencyCode",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CurrencyBalance" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account currency balance",
+        "tags": ["Balances"]
+      }
+    },
+    "/accounts/{accountId}/bookings": {
+      "get": {
+        "description": "Retrieves all bookings for an account.",
+        "operationId": "getBookingsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "Expand partner and store info",
+            "in": "query",
+            "name": "expand",
+            "schema": { "default": true, "type": "boolean" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/Booking" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get bookings",
+        "tags": ["Bookings"]
+      },
+      "post": {
+        "deprecated": true,
+        "description": "Deprecated.",
+        "operationId": "addBookingUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BookingData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Created" },
+          "202": { "content": {}, "description": "Booking accepted" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Deprecated",
+        "tags": ["Bookings Legacy"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/customproperties/{customPropertyId}": {
+      "delete": {
+        "description": "Delete custom property value for the account.",
+        "operationId": "deleteAccountCustomPropertyUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the custom property that will be updated",
+            "in": "path",
+            "name": "customPropertyId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "Success" },
+          "204": { "content": {}, "description": "No Content" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Delete custom property value for the account.",
+        "tags": ["Custom Properties"]
+      },
+      "put": {
+        "description": "Update custom property value for the account.",
+        "operationId": "putAccountCustomPropertyUsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the custom property that will be updated",
+            "in": "path",
+            "name": "customPropertyId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomPropertyUpdateDTO"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountV2" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Update custom property value for the account.",
+        "tags": ["Custom Properties"]
+      }
+    },
+    "/accounts/{accountId}/fraud": {
+      "delete": {
+        "description": "Removes the fraud lock entry from an account.",
+        "operationId": "deleteFraudUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "204": { "content": {}, "description": "Success" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Delete fraud lock",
+        "tags": ["Fraud"]
+      },
+      "get": {
+        "description": "Retrieves the fraud reason for an account (if the account is locked due to fraud). The actual fraud status can be identified via Get account.",
+        "operationId": "getFraudInfoUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Fraud" }
+              }
+            },
+            "description": "Success"
+          },
+          "204": { "content": {}, "description": "Empty response" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get fraud reason",
+        "tags": ["Fraud"]
+      },
+      "post": {
+        "description": "Creates a fraud register for an account and locks it. A locked account can still retrieve information and earn points but cannot burn points or redeem coupons.",
+        "operationId": "addFraudUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/FraudData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Fraud created" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create fraud lock",
+        "tags": ["Fraud"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/identifiers": {
+      "get": {
+        "description": "Retrieves all identifiers of an account. Both ACTIVE and LOCKED identifiers are returned.",
+        "operationId": "getAccountIdentifiersUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/Identifier" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account identifiers",
+        "tags": ["Identifiers"]
+      },
+      "post": {
+        "description": "Creates a new identifier and assigns it to an account. If no code is submitted in the body, a code is generated automatically.",
+        "operationId": "addAccountIdentifierUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/IdentifierData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Identifier created" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create account identifier",
+        "tags": ["Identifiers Legacy"],
+        "deprecated": true,
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/identifiers/{code}/lock": {
+      "post": {
+        "description": "Locks an account identifier (e.g., when lost).",
+        "operationId": "lockIdentifierUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "code that shall be locked",
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Created" },
+          "202": { "content": {}, "description": "accepted" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create identifier lock",
+        "tags": ["Identifiers"]
+      }
+    },
+    "/accounts/{accountId}/identifiers/{code}/unlock": {
+      "post": {
+        "description": "Unlocks an account identifier.",
+        "operationId": "unlockIdentifierUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "code that shall be unlocked",
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Created" },
+          "202": { "content": {}, "description": "accepted" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Remove identifier lock",
+        "tags": ["Identifiers"]
+      }
+    },
+    "/accounts/{accountId}/level": {
+      "get": {
+        "description": "Retrieves the status level information for an account.",
+        "operationId": "getAccountLevelUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StateLevel" }
+              }
+            },
+            "description": "Success"
+          },
+          "204": { "content": {}, "description": "Empty response" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get status level",
+        "tags": ["Rating Levels"]
+      }
+    },
+    "/accounts/{accountId}/level/bookings": {
+      "get": {
+        "description": "Retrieves all level bookings for an account.",
+        "operationId": "getLevelBookingsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "Expand partner and store info",
+            "in": "query",
+            "name": "expand",
+            "schema": { "default": true, "type": "boolean" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/LevelBooking" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get level bookings",
+        "tags": ["Bookings"]
+      },
+      "post": {
+        "deprecated": true,
+        "description": "Deprecated.",
+        "operationId": "addLevelBookingUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LevelBookingData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Created" },
+          "202": { "content": {}, "description": "success" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Deprecated",
+        "tags": ["Bookings Legacy"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/memberships": {
+      "get": {
+        "description": "Retrieves all memberships of an account.",
+        "operationId": "getMembershipsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/Membership" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get all account memberships",
+        "tags": ["Memberships"]
+      },
+      "post": {
+        "description": "Assigns a user to an account (process of account registration).",
+        "operationId": "addMembershipUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MembershipData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Membership created" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create account membership",
+        "tags": ["Memberships"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/memberships/{membershipId}": {
+      "delete": {
+        "description": "For multi-membership accounts: Removes co-owners and collectors from the account.",
+        "operationId": "removeMembershipUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the memebership that will be fetched",
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "204": { "content": {}, "description": "Membership removed" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Delete account membership",
+        "tags": ["Memberships"]
+      },
+      "get": {
+        "description": "Retrieves a single account membership by its ID.",
+        "operationId": "getMembershipUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the memebership that will be fetched",
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Membership" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account membership by ID",
+        "tags": ["Memberships"]
+      },
+      "patch": {
+        "deprecated": true,
+        "description": "Deprecated.",
+        "operationId": "updateMembershipOptinsUsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the memebership that will be fetched",
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": { "$ref": "#/components/schemas/Optin" },
+                "type": "array"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "202": { "content": {}, "description": "Optins Patch accepted" },
+          "204": { "content": {}, "description": "No Content" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Deprecated",
+        "tags": ["Memberships Legacy"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/ratinglevels": {
+      "delete": {
+        "description": "Removes the individual rating level from an account and applies the default rating configuration instead. The default configuration is set on program or partner levels in the Program API.",
+        "operationId": "deleteAccountRatingLevelUsingDELETE",
+        "parameters": [
+          {
+            "description": "ID of the account",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "204": { "content": {}, "description": "Success" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Delete rating level",
+        "tags": ["Rating Levels"]
+      },
+      "get": {
+        "description": "Retrieves the rating level for an account. A rating level contains burn and earn factors to be applied for the account.",
+        "operationId": "getAccountRatingLevelUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RatingLevel" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get rating level",
+        "tags": ["Rating Levels"]
+      },
+      "put": {
+        "description": "Changes the rating level applied to an account. Available rating levels are defined in the Program API. If a rating level is defined on the account level, it overwrites the default configuration on partner or program levels.",
+        "operationId": "updateAccountRatingLevelUsingPUT",
+        "parameters": [
+          {
+            "description": "ID of the account",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RatingLevelData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Created" },
+          "202": { "content": {}, "description": "Accepted" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Update rating level",
+        "tags": ["Rating Levels"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/transactions": {
+      "get": {
+        "deprecated": true,
+        "description": "Deprecated.",
+        "operationId": "getTransactionsUsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will receive the transaction",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AccountTransaction"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Transaction created"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Deprecated",
+        "tags": ["Transactions Legacy"]
+      },
+      "post": {
+        "deprecated": true,
+        "description": "Creates a new transaction for an account.",
+        "operationId": "addTransactionUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will receive the transaction",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TransactionData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountTransaction" }
+              }
+            },
+            "description": "Transaction created"
+          },
+          "201": { "content": {}, "description": "Created" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create account transaction",
+        "tags": ["Transactions Legacy"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/transactions/preview": {
+      "post": {
+        "description": "Makes a preview call for an account transaction but does not execute or store the transaction.",
+        "operationId": "createTransactionPreviewUsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will receive the transaction",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TransactionData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountTransaction" }
+              }
+            },
+            "description": "Preview created"
+          },
+          "201": { "content": {}, "description": "Created" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Preview account transaction",
+        "tags": ["Transactions"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/accounts/{accountId}/transactions/{transactionId}": {
+      "patch": {
+        "description": "Attaches an existing anonymous transaction to an account and executes point bookings (no extra point or multiplier points are applied).",
+        "operationId": "incentivateTransactionUsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the account that will receive the transaction",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the original transaction that will be updated with accounting information",
+            "in": "path",
+            "name": "transactionId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountTransaction" }
+              }
+            },
+            "description": "Transaction created"
+          },
+          "204": { "content": {}, "description": "No Content" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Incentivate transaction",
+        "tags": ["Transactions"]
+      }
+    },
+    "/accounts/{primaryAccountId}/merge/{secondaryAccountId}": {
+      "put": {
+        "description": "Merges the secondary account into the primary account. The secondary account becomes INACTIVE.",
+        "operationId": "mergeAccountUsingPUT",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "primary-id-type",
+            "in": "header",
+            "name": "primary-id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the master account",
+            "in": "path",
+            "name": "primaryAccountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "secondary-id-type",
+            "in": "header",
+            "name": "secondary-id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the slave account",
+            "in": "path",
+            "name": "secondaryAccountId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "Created" },
+          "202": {
+            "content": {},
+            "description": "Account merging accepted but not yet completed"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Account not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Merge accounts",
+        "tags": ["Accounts"]
+      }
+    },
+    "/events/memberships/{membershipId}": {
+      "get": {
+        "description": "Search for all events for the specified membership",
+        "operationId": "getMembershipEventsUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the memebrship that will be used to fetch the events",
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/MembershipEvent" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get all events for the specified membership",
+        "tags": ["Events"]
+      }
+    },
+    "/v2/accountdetails/{accountId}": {
+      "get": {
+        "deprecated": true,
+        "description": "Deprecated.",
+        "operationId": "getAccountDetailsV2UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that should be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountDetails" }
+              }
+            },
+            "description": "Success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Account not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Deprecated",
+        "tags": ["Account Details Legacy"]
+      }
+    },
+    "/v2/accounts": {
+      "post": {
+        "description": "Adds an account to the system",
+        "operationId": "addAccountV2UsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AccountCreateDTO" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            },
+            "description": "Account has been created"
+          },
+          "202": {
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            },
+            "description": "Account accepted but not yet created"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Create a new account",
+        "tags": ["Accounts"]
+      }
+    },
+    "/v2/accounts/{accountId}": {
+      "get": {
+        "description": "returns an account specified by the given accountId",
+        "operationId": "getAccountByIdV2UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountV2" }
+              }
+            },
+            "description": "Success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get the specific account",
+        "tags": ["Accounts"]
+      }
+    },
+    "/v2/accounts/{accountId}/bookings": {
+      "post": {
+        "description": "Creates a new booking for an account.",
+        "operationId": "addBookingV2UsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BookingData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Booking" }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Booking" }
+              }
+            },
+            "description": "Created"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Booking" }
+              }
+            },
+            "description": "Booking accepted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create booking",
+        "tags": ["Bookings"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/accounts/{accountId}/identifiers": {
+      "post": {
+        "description": "Creates a new identifier using the v3 flow. The endpoint remains compatible with legacy payloads and also supports configurable generation via format, prefix and length.",
+        "operationId": "/v2/accounts/{accountId}/identifiers",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "account ID type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/IdentifierV2Data" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "201": { "content": {}, "description": "success" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "409": { "content": {}, "description": "Conflict" },
+          "422": { "content": {}, "description": "Unprocessable Entity" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Creates a new identifier",
+        "tags": ["Identifiers"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/accounts/{accountId}/level/bookings": {
+      "post": {
+        "description": "Creates a new level booking for an account.",
+        "operationId": "addLevelBookingV2UsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LevelBookingData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LevelBooking" }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LevelBooking" }
+              }
+            },
+            "description": "Created"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LevelBooking" }
+              }
+            },
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create level booking",
+        "tags": ["Bookings"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/accounts/{accountId}/memberships/{membershipId}": {
+      "patch": {
+        "description": "Changes the opt-in status of an account membership.",
+        "operationId": "updateMembershipOptinsPartnerV2UsingPATCH",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID of the memebership that will be fetched",
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MembershipUpdate" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/Membership" } }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/Membership" } }
+            },
+            "description": "Success"
+          },
+          "202": { "content": {}, "description": "Optins Patch accepted" },
+          "204": { "content": {}, "description": "No Content" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Update membership opt-ins",
+        "tags": ["Memberships"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/accounts/{accountId}/transactions": {
+      "get": {
+        "description": "Retrieves all transactions for an account.",
+        "operationId": "getTransactionsV2UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will receive the transaction",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "External ID to filter by.",
+            "example": "bon-123",
+            "in": "query",
+            "name": "externalId",
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "Transaction types to return.",
+            "in": "query",
+            "name": "transactionType",
+            "schema": {
+              "items": {
+                "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Partner ID to filter by.",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "in": "query",
+            "name": "partnerId",
+            "schema": { "items": { "type": "string" }, "type": "array" }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "fromDate",
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "from this date (e.g. 2018-02-05T09:10:16)",
+            "in": "query",
+            "name": "toDate",
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "The page number to be displayed. Its default value is 1, which means the first page will be displayed. This parameter must be a non-negative integer.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "schema": { "default": 1, "format": "int32", "type": "integer" }
+          },
+          {
+            "description": "The limit is the number of elements displayed per page. Its default value is 10, but it can be adjusted according to user needs. This parameter must be a positive integer and has a range between 1 and a maximum of 200.",
+            "in": "query",
+            "name": "limit",
+            "schema": { "default": 10, "format": "int32", "type": "integer" }
+          },
+          {
+            "description": "Determining the field by which the elements will be sorted. Its default value is transactionTime. This parameter must be a string that matches the name of a field in the Transaction entity.",
+            "example": "transactionTime",
+            "in": "query",
+            "name": "orderBy",
+            "schema": { "$ref": "#/components/schemas/TransactionFields" }
+          },
+          {
+            "description": "Determining the sorting order. Its default value is desc (from highest to lowest). This parameter must be a string that matches one of the following options: asc (from lowest to highest) or desc (from highest to lowest).",
+            "example": "desc",
+            "in": "query",
+            "name": "order",
+            "schema": { "$ref": "#/components/schemas/Order" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionSearchResponse"
+                }
+              }
+            },
+            "description": "Transaction created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get account transactions",
+        "tags": ["Transactions"]
+      },
+      "post": {
+        "description": "Adds a transaction to the account",
+        "operationId": "addTransactionV2UsingPOST",
+        "parameters": [
+          {
+            "description": "ID of the account that will receive the transaction",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountTransactionRequestDto"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountTransactionResponseDto"
+                }
+              }
+            },
+            "description": "Transaction created"
+          },
+          "201": { "content": {}, "description": "Created" },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create a new Transaction",
+        "tags": ["Transactions"]
+      }
+    },
+    "/v2/accounts/{accountid}/accountcoupons": {
+      "get": {
+        "description": "Retrieves all coupons for an account.",
+        "operationId": "getAccountCouponsV2UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that will be fetched",
+            "in": "path",
+            "name": "accountid",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "whether to include product conditions or not",
+            "in": "query",
+            "name": "showProducts",
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/AccountCouponV2" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account coupons",
+        "tags": ["Account Coupons"]
+      }
+    },
+    "/v3/accountdetails/{accountId}": {
+      "get": {
+        "description": "Retrieves details (e.g. identifiers, memberships, users, rating levels, and bookings) of an account.",
+        "operationId": "getAccountDetailsV3UsingGET",
+        "parameters": [
+          {
+            "description": "ID of the account that should be fetched",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "id-type",
+            "in": "header",
+            "name": "id-type",
+            "schema": {
+              "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "ID", "PAYBACK"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountDetailsV2" }
+              }
+            },
+            "description": "Success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Account not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get account details",
+        "tags": ["Account Details"]
+      }
+    }
+  },
+  "servers": [
+    { "url": "https://staging.convercus.io/", "description": "Staging" },
+    { "url": "https://api.convercus.io/", "description": "Production" }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": [
+        "Accounts",
+        "Account Details",
+        "Balances",
+        "Bookings",
+        "Account Coupons",
+        "Custom Properties",
+        "Fraud",
+        "Identifiers",
+        "Memberships",
+        "Rating Levels",
+        "Transactions",
+        "Events"
+      ]
+    },
+    {
+      "name": "Legacy",
+      "tags": [
+        "Accounts Legacy",
+        "Account Details Legacy",
+        "Bookings Legacy",
+        "Identifiers Legacy",
+        "Memberships Legacy",
+        "Transactions Legacy"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Accounts",
+      "description": "Create, retrieve, delete, and merge accounts."
+    },
+    {
+      "name": "Account Details",
+      "description": "Retrieve expanded account detail views with related entities."
+    },
+    {
+      "name": "Balances",
+      "description": "Inspect point and currency balances for accounts."
+    },
+    {
+      "name": "Bookings",
+      "description": "Retrieve and create account and level booking records."
+    },
+    {
+      "name": "Account Coupons",
+      "description": "Retrieve coupon redemptions and assigned coupons for accounts."
+    },
+    {
+      "name": "Custom Properties",
+      "description": "Manage account-level custom property values."
+    },
+    {
+      "name": "Fraud",
+      "description": "Create, inspect, and remove fraud locks for accounts."
+    },
+    {
+      "name": "Identifiers",
+      "description": "Manage account identifiers and identifier locking state."
+    },
+    {
+      "name": "Memberships",
+      "description": "Create, inspect, update, and remove account memberships."
+    },
+    {
+      "name": "Rating Levels",
+      "description": "Retrieve and manage account rating and status levels."
+    },
+    {
+      "name": "Transactions",
+      "description": "Search, create, preview, and attach account transactions."
+    },
+    {
+      "name": "Events",
+      "description": "Retrieve membership event history."
+    },
+    {
+      "name": "Accounts Legacy",
+      "description": "Superseded account operations kept visible for existing integrators."
+    },
+    {
+      "name": "Account Details Legacy",
+      "description": "Superseded account detail operations kept visible for existing integrators."
+    },
+    {
+      "name": "Bookings Legacy",
+      "description": "Superseded booking operations kept visible for existing integrators."
+    },
+    {
+      "name": "Identifiers Legacy",
+      "description": "Superseded identifier operations kept visible for existing integrators."
+    },
+    {
+      "name": "Memberships Legacy",
+      "description": "Superseded membership operations kept visible for existing integrators."
+    },
+    {
+      "name": "Transactions Legacy",
+      "description": "Superseded transaction operations kept visible for existing integrators."
+    }
+  ]
+}
