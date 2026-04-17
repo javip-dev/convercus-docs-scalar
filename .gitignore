@@ -23,3 +23,8 @@ pnpm-debug.log*
 .vscode/settings.json
 .idea
 *.sw?
+
+# Skills
+.agents/skills/convercus-codebase-researcher/
+.claude/skills/convercus-codebase-researcher/
+skills-lock.json
