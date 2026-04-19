@@ -28,6 +28,18 @@
             "title": "Usage",
             "mode": "flat",
             "children": {
+              "/coupon-service": {
+                "type": "page",
+                "filepath": "docs/content/coupon-service.md",
+                "title": "Coupon Service",
+                "icon": "phosphor/regular/ticket"
+              },
+              "/rule-engine": {
+                "type": "page",
+                "filepath": "docs/content/rule-engine.md",
+                "title": "Rule Engine",
+                "icon": "phosphor/regular/funnel"
+              },
               "/development": {
                 "type": "page",
                 "filepath": "docs/content/development.md",

@@ -202,7 +202,7 @@
             "type": "array"
           },
           "reasonNotRedeemable": {
-            "description": "contains a list of codes indicating the invalid conditions when <code>redeemable=false</code>. All possible errors are: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b> The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b> The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE (Redeem limit by code):</b> The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b> The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b> The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b> The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b> The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li><li><b>NO_CONDITIONS_FOUND:</b> The coupon conditions are empty.</li><li><b>CONDITION_EVALUATION_ERROR:</b> An error occurred evaluating coupon conditions.</li></ul>",
+            "description": "Reason codes explaining why the coupon is not currently redeemable when <code>redeemable=false</code>.",
             "items": {
               "enum": [
                 "NO_LONGER_REDEEMABLE",
@@ -218,6 +218,20 @@
                 "NO_CONDITIONS_FOUND",
                 "CONDITION_EVALUATION_ERROR"
               ],
+              "x-enumDescriptions": {
+                "NO_LONGER_REDEEMABLE": "The current date is after the configured redemption window.",
+                "NOT_YET_REDEEMABLE": "The current date is before the configured redemption window.",
+                "NO_MORE_REDEEM_BY_ACCOUNT": "The account has reached the maximum allowed redemptions for this coupon.",
+                "NO_MORE_REDEEM_BY_PROGRAM": "The coupon has reached the maximum allowed redemptions across the program.",
+                "NO_MORE_REDEEM_BY_PROMOCODE": "The promo code has reached the maximum allowed redemptions.",
+                "WRONG_INTERACTION_POINT": "The redemption interaction point is not allowed by the coupon conditions.",
+                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS": "The account balance is lower than the required points.",
+                "ACCOUNT_NOT_HAVE_MEMBERSHIP": "The account is not linked to a registered user.",
+                "ACCOUNT_NOT_HAVE_STATUS_LEVEL": "The account does not have the required status level.",
+                "ACCOUNT_NOT_HAVE_RATING_LEVELS": "The account does not have any of the required rating levels.",
+                "NO_CONDITIONS_FOUND": "No redeemable conditions are defined for the coupon.",
+                "CONDITION_EVALUATION_ERROR": "An error occurred while evaluating the coupon conditions."
+              },
               "type": "string"
             },
             "type": "array"
@@ -1639,7 +1653,7 @@
             "$ref": "#/components/schemas/ProductCondition"
           },
           "reasonNotRedeemable": {
-            "description": "contains a list of codes indicating the invalid conditions when <code>redeemable=false</code>. All possible errors are: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b> The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b> The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE (Redeem limit by code):</b> The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b> The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b> The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b> The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b> The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li><li><b>NO_CONDITIONS_FOUND:</b> The coupon conditions are empty.</li><li><b>CONDITION_EVALUATION_ERROR:</b> An error occurred evaluating coupon conditions.</li></ul>",
+            "description": "Reason codes explaining why the coupon is not currently redeemable when <code>redeemable=false</code>.",
             "items": {
               "enum": [
                 "NO_LONGER_REDEEMABLE",
@@ -1655,6 +1669,20 @@
                 "NO_CONDITIONS_FOUND",
                 "CONDITION_EVALUATION_ERROR"
               ],
+              "x-enumDescriptions": {
+                "NO_LONGER_REDEEMABLE": "The current date is after the configured redemption window.",
+                "NOT_YET_REDEEMABLE": "The current date is before the configured redemption window.",
+                "NO_MORE_REDEEM_BY_ACCOUNT": "The account has reached the maximum allowed redemptions for this coupon.",
+                "NO_MORE_REDEEM_BY_PROGRAM": "The coupon has reached the maximum allowed redemptions across the program.",
+                "NO_MORE_REDEEM_BY_PROMOCODE": "The promo code has reached the maximum allowed redemptions.",
+                "WRONG_INTERACTION_POINT": "The redemption interaction point is not allowed by the coupon conditions.",
+                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS": "The account balance is lower than the required points.",
+                "ACCOUNT_NOT_HAVE_MEMBERSHIP": "The account is not linked to a registered user.",
+                "ACCOUNT_NOT_HAVE_STATUS_LEVEL": "The account does not have the required status level.",
+                "ACCOUNT_NOT_HAVE_RATING_LEVELS": "The account does not have any of the required rating levels.",
+                "NO_CONDITIONS_FOUND": "No redeemable conditions are defined for the coupon.",
+                "CONDITION_EVALUATION_ERROR": "An error occurred while evaluating the coupon conditions."
+              },
               "type": "string"
             },
             "type": "array"
@@ -1910,6 +1938,7 @@
     }
   },
   "info": {
+    "description": "Manage coupon catalog and lifecycle operations, account assignments, batch distribution, promo-code generation, coupon images, and redemption flows across Convercus programs. The service supports both administrative coupon management and account-facing redeemable flows, including asynchronous batch processing for assignments and unique-code generation.",
     "title": "Coupon API",
     "version": "2.0.0"
   },
@@ -2281,7 +2310,7 @@
     },
     "/coupons/accounts/count": {
       "post": {
-        "description": "By passing an array of Coupon Ids, it most be returned the amount of unique Ids of the Accounts related to those Coupons",
+        "description": "Return the unique account count across the provided coupon IDs.",
         "operationId": "getAmountOfRelatedAccountsUsingPOST",
         "requestBody": {
           "content": {
@@ -2333,14 +2362,14 @@
             "description": "Internal Error"
           }
         },
-        "summary": "Get amount of Accounts related to an array of Coupons",
+        "summary": "Count accounts across coupons",
         "tags": ["Coupon Assignments"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/coupons/external-references/{externalReference}/verify": {
       "get": {
-        "description": "Check if the external reference is assigned to a coupon",
+        "description": "Verify whether the external reference is already linked to a coupon in the current program.",
         "operationId": "checkCouponExternalReferenceUsingGET",
         "parameters": [
           {
@@ -2382,7 +2411,7 @@
             "description": "Error"
           }
         },
-        "summary": "Verifies external reference",
+        "summary": "Check external reference availability",
         "tags": ["Coupons"]
       }
     },
@@ -2445,7 +2474,7 @@
         "deprecated": true
       },
       "get": {
-        "description": "returns the coupon with the specified id",
+        "description": "Return coupon details for the provided coupon identifier. Supports `coupon-id-type`, including external-reference lookup.",
         "operationId": "getCouponUsingGET",
         "parameters": [
           {
@@ -2495,7 +2524,7 @@
             "description": "Error"
           }
         },
-        "summary": "Get coupon by id",
+        "summary": "Get coupon details",
         "tags": ["Coupons"]
       },
       "put": {
@@ -2574,7 +2603,7 @@
     },
     "/coupons/{couponId}/accounts": {
       "get": {
-        "description": "Returns a list of accounts assigned to this coupon",
+        "description": "Return the accounts currently assigned to the coupon.",
         "operationId": "getAssignedCouponAccountsUsingGET",
         "parameters": [
           {
@@ -2640,7 +2669,7 @@
             "description": "Error"
           }
         },
-        "summary": "Get accounts assigned to this coupon",
+        "summary": "List assigned accounts",
         "tags": ["Coupon Assignments"]
       }
     },
@@ -2716,7 +2745,7 @@
         "deprecated": true
       },
       "patch": {
-        "description": "Allows setting a custom redemption limit for a coupon to a list of accounts",
+        "description": "Update redemption limits for multiple assigned accounts for the coupon.",
         "operationId": "patchAccountsToCouponUsingPOST",
         "parameters": [
           {
@@ -2817,7 +2846,7 @@
             "description": "Error"
           }
         },
-        "summary": "Update accounts redemption limit",
+        "summary": "Update batch redemption limits",
         "tags": ["Assignment Batches"],
         "x-codegen-request-body-name": "body"
       },
@@ -3134,7 +3163,8 @@
             "description": "Error"
           }
         },
-        "summary": "Abort batch assignation",
+        "description": "Stop the specified assignment batch before completion.",
+        "summary": "Abort assignment batch",
         "tags": ["Assignment Batches"]
       }
     },
@@ -3218,7 +3248,8 @@
             "description": "Error"
           }
         },
-        "summary": "Unassign account from coupon",
+        "description": "Remove the coupon assignment for the specified account.",
+        "summary": "Unassign coupon from account",
         "tags": ["Coupon Assignments"]
       },
       "get": {
@@ -3302,11 +3333,12 @@
             "description": "Error"
           }
         },
-        "summary": "Get details about account assignation for this coupon",
+        "description": "Return assignment details for the specified coupon-account pair.",
+        "summary": "Get assignment details",
         "tags": ["Coupon Assignments"]
       },
       "patch": {
-        "description": "Allows setting a custom account redemption limit for a coupon",
+        "description": "Update the custom redemption limit for the specified assigned account.",
         "operationId": "patchAccountToCouponUsingPOST",
         "parameters": [
           {
@@ -3400,12 +3432,12 @@
             "description": "Error"
           }
         },
-        "summary": "Update account redemption limit",
+        "summary": "Update assignment redemption limit",
         "tags": ["Coupon Assignments"],
         "x-codegen-request-body-name": "body"
       },
       "post": {
-        "description": "Valid for campaign coupons, assigns an account to a coupon to make the coupon visible and optionally pass visibility and/or validity date conditions",
+        "description": "Assign a campaign coupon to an account and optionally set visibility or validity conditions. Use `forceAssignment` to allow assignment for inactive coupons.",
         "operationId": "assignAccountToCouponUsingPOST",
         "parameters": [
           {
@@ -3507,7 +3539,7 @@
             "description": "Error"
           }
         },
-        "summary": "Assigns an account to this coupon",
+        "summary": "Assign coupon to account",
         "tags": ["Coupon Assignments"],
         "x-codegen-request-body-name": "body"
       }
@@ -3571,7 +3603,8 @@
             "description": "Internal Error"
           }
         },
-        "summary": "Get number of accounts assigned to a coupon",
+        "description": "Return the number of accounts currently assigned to the coupon.",
+        "summary": "Count assigned accounts",
         "tags": ["Coupons"],
         "x-codegen-request-body-name": "body"
       }
@@ -3654,7 +3687,7 @@
     },
     "/coupons/{couponId}/images/{imageId}": {
       "delete": {
-        "description": "delete an specified Image for the specified coupon",
+        "description": "Remove the image from the coupon and delete the backing resource-store asset.",
         "operationId": "deleteImageUsingDELETE",
         "parameters": [
           {
@@ -3715,13 +3748,13 @@
             "description": "Error"
           }
         },
-        "summary": "Deletes an specific image which is related to the specified coupon",
+        "summary": "Delete coupon image",
         "tags": ["Images"]
       }
     },
     "/coupons/{couponId}/promocodes": {
       "get": {
-        "description": "Get all generics code created for promocodes",
+        "description": "List generic promo codes for a coupon configured for generic-code distribution.",
         "operationId": "genericCodeV1UsingGET",
         "parameters": [
           {
@@ -3778,11 +3811,11 @@
             "description": "Error"
           }
         },
-        "summary": "Get all generics codes created for promocodes",
+        "summary": "List generic promo codes",
         "tags": ["Promo Codes"]
       },
       "post": {
-        "description": "create a new generic promo code",
+        "description": "Create a generic promo code for an active promo-code coupon in generic-code mode.",
         "operationId": "genericCodeV1UsingPOST",
         "parameters": [
           {
@@ -3854,7 +3887,7 @@
     },
     "/coupons/{couponId}/promocodes/batches": {
       "get": {
-        "description": "Get all unique individual code created for promocodes",
+        "description": "List generated or uploaded unique-code batches for a coupon in unique-code mode.",
         "operationId": "uniqueIndividualCodeV1UsingGET",
         "parameters": [
           {
@@ -3911,11 +3944,11 @@
             "description": "Error"
           }
         },
-        "summary": "Get all unique individual codes created for promocodes",
+        "summary": "List unique-code batches",
         "tags": ["Promo Codes"]
       },
       "post": {
-        "description": "create a new unique individual codes of promo codes",
+        "description": "Start asynchronous generation of a unique-code batch. The coupon must be active, use unique-code mode, and stay within the configured quantity limits.",
         "operationId": "uniqueIndividualCodeV1UsingPOST",
         "parameters": [
           {
@@ -3980,14 +4013,14 @@
             "description": "Error"
           }
         },
-        "summary": "Create an unique individual codes of promo codes",
+        "summary": "Create unique-code batch",
         "tags": ["Promo Codes"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/coupons/{couponId}/promocodes/batches/upload": {
       "post": {
-        "description": "create a new promocodes",
+        "description": "Start asynchronous upload of a unique-code batch from the provided code list. Duplicate entries are deduplicated and oversized requests are rejected.",
         "operationId": "uniqueIndividualUploadCodeV1UsingPOST",
         "parameters": [
           {
@@ -4052,14 +4085,14 @@
             "description": "Error"
           }
         },
-        "summary": "Create an unique individual of promo codes",
+        "summary": "Upload unique-code batch",
         "tags": ["Promo Codes"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/coupons/{couponId}/promocodes/batches/{batchId}": {
       "delete": {
-        "description": "delete a unique promo code with the specified id, this means that delete all the promo codes related",
+        "description": "Terminate the specified promo-code batch. This operation does not hard-delete the batch.",
         "operationId": "uniqueIndividualCodeV1UsingDELETE",
         "parameters": [
           {
@@ -4116,13 +4149,13 @@
             "description": "Error"
           }
         },
-        "summary": "Deletes a unique promo code of a coupon",
+        "summary": "Terminate promo-code batch",
         "tags": ["Promo Codes"]
       }
     },
     "/coupons/{couponId}/promocodes/{promoCodeId}": {
       "delete": {
-        "description": "delete a generic code with the specified id",
+        "description": "Delete a generic promo code. Removing the last generic code can reset the coupon's code-assignment mode.",
         "operationId": "genericCodeV1UsingDELETE",
         "parameters": [
           {
@@ -4179,13 +4212,13 @@
             "description": "Error"
           }
         },
-        "summary": "Deletes a generic code of a coupon",
+        "summary": "Delete generic promo code",
         "tags": ["Promo Codes"]
       }
     },
     "/coupons/{couponId}/status": {
       "patch": {
-        "description": "update the coupon status",
+        "description": "Update the coupon status. Status changes depend on the approval flow, and terminated coupons cannot be changed.",
         "operationId": "updateCouponStatusUsingPATCH",
         "parameters": [
           {
@@ -4258,7 +4291,7 @@
             "description": "Error"
           }
         },
-        "summary": "Update existing coupon status",
+        "summary": "Change coupon status",
         "tags": ["Coupons"],
         "x-codegen-request-body-name": "body"
       }
@@ -4448,7 +4481,7 @@
     },
     "/v2/accountcoupons/{accountcouponid}/activation": {
       "patch": {
-        "description": "activate or deactivate the specified AccountCoupon.",
+        "description": "Activate or deactivate an account coupon. This operation only applies to activatable coupons.",
         "operationId": "changeActivationStatusUsingPATCH",
         "parameters": [
           {
@@ -4507,14 +4540,14 @@
             "description": "Error"
           }
         },
-        "summary": "activate or deactivate the AccountCoupon",
+        "summary": "Set account coupon activation",
         "tags": ["Redemptions"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/v2/accountcoupons/{accountcouponid}/code": {
       "get": {
-        "description": "get the CouponCode for the specified user id and coupon id",
+        "description": "Return the code resolved from the coupon's external-code configuration.",
         "operationId": "getCouponCodeV2UsingGET",
         "parameters": [
           {
@@ -4568,7 +4601,7 @@
             "description": "Error"
           }
         },
-        "summary": "Get the couponcode for the specified AccountCoupon",
+        "summary": "Get account coupon code",
         "tags": ["Redemptions"]
       }
     },
@@ -4698,7 +4731,7 @@
     },
     "/v2/coupons": {
       "get": {
-        "description": "By passing in the appropriate options, you can search for coupons in the system with pagination",
+        "description": "List coupons with filtering, pagination, and sorting. By default, the API uses page `0`, size `10`, sort `createDateTime`, and order `desc`.",
         "operationId": "searchCouponsPaginationUsingGET",
         "parameters": [
           {
@@ -4796,7 +4829,7 @@
             "description": "Error"
           }
         },
-        "summary": "Get all coupons for the specified query params",
+        "summary": "List coupons with pagination",
         "tags": ["Coupons"]
       }
     },
@@ -4872,7 +4905,6 @@
         "deprecated": true
       },
       "post": {
-        "description": "Valid for campaign coupons, assigns a list of accounts to a coupon to make it visible and optionally pass visibility and/or validity date conditions",
         "operationId": "assignAccountsToCouponUsingV2POST",
         "parameters": [
           {
@@ -5029,14 +5061,15 @@
             "description": "Error"
           }
         },
-        "summary": "Assigns a list of accounts to a coupon",
+        "description": "Create an asynchronous account-assignment batch for a campaign coupon. Supports validity and visibility windows, optional notifications, selection criteria, and per-account redemption limits.",
+        "summary": "Create account assignment batch",
         "tags": ["Assignment Batches"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/v2/coupons/{couponId}/accounts/batch/scores": {
       "post": {
-        "description": "Gets the list of accounts from matching the score defined in the request and created the assignment.",
+        "description": "Create an asynchronous assignment batch from an Analytics score query. The request fails if no accounts match the score criteria.",
         "operationId": "assignAccountsToCouponUsingPOSTV2",
         "parameters": [
           {
@@ -5190,7 +5223,7 @@
             "description": "Error"
           }
         },
-        "summary": "Assigns a list of accounts to a coupon",
+        "summary": "Create score-based assignment batch",
         "tags": ["Assignment Batches"],
         "x-codegen-request-body-name": "body"
       }
@@ -5276,7 +5309,8 @@
             "description": "Error"
           }
         },
-        "summary": "Get details of coupon batch assignation, allows limiting the number of error messages to include",
+        "description": "Return batch status and summary details. Embedded messages are limited by `messageCount`.",
+        "summary": "Get assignment batch details",
         "tags": ["Assignment Batches"]
       }
     },
@@ -5369,13 +5403,14 @@
             "description": "Error"
           }
         },
-        "summary": "Paginate error messages within a batch",
+        "description": "Return the paginated error messages for a batch.",
+        "summary": "List assignment batch errors",
         "tags": ["Assignment Batches"]
       }
     },
     "/v2/coupons/{couponId}/images": {
       "post": {
-        "description": "add an Image to specified coupon",
+        "description": "Upload an image for the coupon, store it in resource storage, and return the async upload result.",
         "operationId": "addImageUsingPOSTV2",
         "parameters": [
           {
@@ -5460,13 +5495,13 @@
             "description": "Error"
           }
         },
-        "summary": "Upload an image for the specified coupon",
+        "summary": "Upload coupon image",
         "tags": ["Images"]
       }
     },
     "/v3/accountcoupons/{redeemableId}": {
       "get": {
-        "description": "Get AccountCoupon/PromoCode details depending on the request",
+        "description": "Resolve and return details for an account coupon, external reference, or promo code based on `id-type`. Use `account-id` for external-reference lookups and `showProducts` to include product conditions.",
         "operationId": "redeemAccountCouponGetV3UsingGET",
         "parameters": [
           {
@@ -5555,11 +5590,11 @@
             "description": "Error"
           }
         },
-        "summary": "Get AccountCoupon/PromoCode details depending on the request",
+        "summary": "Get redeemable details",
         "tags": ["Redemptions"]
       },
       "patch": {
-        "description": "Redeem the specified AccountCoupon/Promo-code. List of possible error codes: <ul><li><b>INTERNAL_SERVER_ERROR:</b> Uncontrolled error during coupon redemption.</li><li><b>CONDITION_NOT_FULFILLED:</b>One or more conditions are not meet. An additional <code>detail</code> field contains invalid conditions.</li><li><b>CONDITION_NOT_DEFINED:</b>Coupon has no valid conditions and cannot redeem.</li><li><b>ACCOUNT_LOCKED:</b>The account trying to redeem the coupon is not ACTIVE.</li><li><b>COUPON_NOT_FOUND:</b>The coupon does not exist.</li><li><b> PROMOCODE_NOT_FOUND:</b>The promo code does not exist.</li><li><b>COUPON_NOT_PROMOCODE:</b>The coupon assignation type is not PROMOCODE.</li><li><b> COUPON_NOT_ACTIVATABLE:</b>The coupon has not been activated by the account.</li><li><b> COUPON_PREVIEW_NOT_AVAILABLE:</b>The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.</li><li><b> COUPON_NOT_ASSIGNED_ACCOUNT:</b>The coupon has not been assigned to the account.</li><li><b> COUPON_NOT_MANUAL_REDEEMABLE:</b>The coupon cannot be redeemed manually.</li><li><b>COUPON_NOT_ACTIVATED:</b>The coupon status is not ACTIVE.</li><li><b>COUPON_REDEMPTION_IN_PROGRESS:</b>There is another redemption in progress for the account.</li></ul> <hr> When the error code is <b>CONDITION_NOT_FULFILLED</b>, the <code>detail</code> field will contain one or more codes indicating which conditions are not fulfilled: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b>The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b>The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE:</b>The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b>The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b>The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b>The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b>The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li></ul>",
+        "description": "Redeem a coupon or promo code by resolving the redeemable from `id-type` and the provided identifier. If redemption fails with `CONDITION_NOT_FULFILLED`, the `detail` field contains one or more condition codes describing why redemption is blocked.",
         "operationId": "redeemAccountCouponPatchV3UsingPATCH",
         "parameters": [
           {
@@ -5640,13 +5675,13 @@
             "description": "Error"
           }
         },
-        "summary": "Redeem for the AccountCoupon or Promo-codes depending on id-type value.",
+        "summary": "Redeem coupon or promo code",
         "tags": ["Redemptions"]
       }
     },
     "/v3/accountcoupons/{redeemableId}/preview": {
       "patch": {
-        "description": "Previews the redeem for the specified AccountCoupon/Promo-code. List of possible error codes: <ul><li><b>INTERNAL_SERVER_ERROR:</b> Uncontrolled error during coupon redemption.</li><li><b>CONDITION_NOT_FULFILLED:</b>One or more conditions are not meet. An additional <code>detail</code> field contains invalid conditions.</li><li><b>CONDITION_NOT_DEFINED:</b>Coupon has no valid conditions and cannot redeem.</li><li><b>ACCOUNT_LOCKED:</b>The account trying to redeem the coupon is not ACTIVE.</li><li><b>COUPON_NOT_FOUND:</b>The coupon does not exist.</li><li><b> PROMOCODE_NOT_FOUND:</b>The promo code does not exist.</li><li><b>COUPON_NOT_PROMOCODE:</b>The coupon assignation type is not PROMOCODE.</li><li><b> COUPON_NOT_ACTIVATABLE:</b>The coupon has not been activated by the account.</li><li><b> COUPON_PREVIEW_NOT_AVAILABLE:</b>The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.</li><li><b> COUPON_NOT_ASSIGNED_ACCOUNT:</b>The coupon has not been assigned to the account.</li><li><b> COUPON_NOT_MANUAL_REDEEMABLE:</b>The coupon cannot be redeemed manually.</li><li><b>COUPON_NOT_ACTIVATED:</b>The coupon status is not ACTIVE.</li><li><b>COUPON_REDEMPTION_IN_PROGRESS:</b>There is another redemption in progress for the account.</li></ul> <hr> When the error code is <b>CONDITION_NOT_FULFILLED</b>, the <code>detail</code> field will contain one or more codes indicating which conditions are not fulfilled: <ul><li><b>NOT_YET_REDEEMABLE (Time range):</b> The current date is before the defined time range. Redemption will be possible in the future.</li><li><b>NO_LONGER_REDEEMABLE (Time range):</b> The current date is after the defined time range. Coupon redemption will be no longer possible.</li><li><b>NO_MORE_REDEEM_BY_PROGRAM (Redeem limit by program condition):</b>The coupon has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_ACCOUNT (Redemption per account condition):</b>The account has reached the maximum allowed redemptions.</li><li><b>NO_MORE_REDEEM_BY_PROMOCODE:</b>The promo code has reached the maximum allowed redemptions.</li><li><b>WRONG_INTERACTION_POINT (Partner, Store & Program Interaction Points condition):</b>The interaction from where the redemption takes place does not belong to the selected ones.</li><li><b>ACCOUNT_NOT_HAVE_ENOUGH_POINTS (Points balance condition):</b>The account balance is lower than required.</li><li><b>ACCOUNT_NOT_HAVE_MEMBERSHIP (Only registered accounts condition):</b>The account is not linked to an user.</li><li><b>ACCOUNT_NOT_HAVE_STATUS_LEVEL (Status level condition):</b>The account does not have the required status level.</li><li><b>ACCOUNT_NOT_HAVE_RATING_LEVELS (Rating level condition):</b> The account does not have any of the required rating level.</li></ul>",
+        "description": "Preview coupon redemption by resolving the same redeemable and validations without executing the final redemption. If preview fails with `CONDITION_NOT_FULFILLED`, the `detail` field contains one or more condition codes describing why redemption is blocked.",
         "operationId": "redeemAccountCouponPatchV3PreviewUsingPATCH",
         "parameters": [
           {
@@ -5727,13 +5762,13 @@
             "description": "Error"
           }
         },
-        "summary": "Previews the redeem for the AccountCoupon or Promo-codes depending on id-type value.",
+        "summary": "Preview coupon redemption",
         "tags": ["Redemptions"]
       }
     },
     "/v3/accountcoupons/{redemptionId}": {
       "delete": {
-        "description": "Cancels a coupon redemption using the redemptionId",
+        "description": "Cancel a redemption by `redemptionId`. Use `redemption-type` to select the redemption flow and apply the program-scoped cancellation rules.",
         "operationId": "deleteRedeemCouponGetV3UsingGET",
         "parameters": [
           {
@@ -5797,13 +5832,13 @@
             "description": "Error"
           }
         },
-        "summary": "Cancels a coupon redemption using the redemptionId",
+        "summary": "Cancel coupon redemption",
         "tags": ["Redemptions"]
       }
     },
     "/v3/coupons": {
       "post": {
-        "description": "Adds an coupon to the system",
+        "description": "Create a coupon and validate coupon configuration, i18n fields, custom properties, and inline images before saving.",
         "operationId": "addCouponV2UsingPOST",
         "parameters": [
           {
@@ -5893,14 +5928,14 @@
             "description": "Error"
           }
         },
-        "summary": "Create a new coupon",
+        "summary": "Create coupon",
         "tags": ["Coupons"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/v3/coupons/{couponId}": {
       "delete": {
-        "description": "delete the coupon with the specified id",
+        "description": "Terminate an inactive coupon. Use `revokeAssignmentsAndActivations` to include related assignment and activation cleanup in the termination flow.",
         "operationId": "deleteCouponV3UsingDELETE",
         "parameters": [
           {
@@ -5957,11 +5992,11 @@
             "description": "Error"
           }
         },
-        "summary": "Deletes a coupon",
+        "summary": "Delete inactive coupon",
         "tags": ["Coupons"]
       },
       "put": {
-        "description": "update the coupon with the specified id to the new values",
+        "description": "Update an existing coupon using the same validation rules as creation, including image changes.",
         "operationId": "updateCouponV2UsingPUT",
         "parameters": [
           {
@@ -6064,7 +6099,7 @@
             "description": "Error"
           }
         },
-        "summary": "Update existing coupon",
+        "summary": "Update coupon",
         "tags": ["Coupons"],
         "x-codegen-request-body-name": "body"
       }
@@ -6172,7 +6207,8 @@
             "description": "Error"
           }
         },
-        "summary": "Returns a list of batch assignation operations",
+        "description": "List assignment batches for the coupon with paging and sorting.",
+        "summary": "List assignment batches",
         "tags": ["Assignment Batches"]
       }
     }
@@ -6190,27 +6226,27 @@
   "tags": [
     {
       "name": "Coupons",
-      "description": "Coupon catalog, lifecycle, verification, and status operations."
+      "description": "Create, list, retrieve, update, verify, and change coupon status across the coupon catalog."
     },
     {
       "name": "Coupon Assignments",
-      "description": "Assign coupons to accounts and inspect assignment-level details."
+      "description": "Assign campaign coupons to accounts, inspect individual assignments, adjust per-account redemption limits, and remove assignments."
     },
     {
       "name": "Assignment Batches",
-      "description": "Run and inspect bulk coupon assignment operations."
+      "description": "Create and monitor asynchronous coupon assignment batches, including score-driven batches and batch error pagination."
     },
     {
       "name": "Promo Codes",
-      "description": "Manage generic and batch-generated promo codes for coupons."
+      "description": "Create, list, upload, and terminate generic or unique promo-code distributions for promo-code coupons."
     },
     {
       "name": "Images",
-      "description": "Upload and remove coupon images."
+      "description": "Upload coupon images to resource storage and remove images from coupons."
     },
     {
       "name": "Redemptions",
-      "description": "Retrieve, preview, activate, redeem, and cancel account coupon redemptions."
+      "description": "Resolve redeemables, retrieve details or codes, activate account coupons, preview redemption outcomes, redeem coupons or promo codes, and cancel redemptions."
     },
     {
       "name": "Coupons Legacy",
