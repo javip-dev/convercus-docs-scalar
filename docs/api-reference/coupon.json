@@ -790,40 +790,40 @@
               "ratinglevel"
             ],
             "type": "string",
-            "x-enum-descriptions": [
-              "Transaction revenue check. Use with transaction.revenue or transaction.loyaltyRevenue. Only valid on TRANSACTION-triggered coupons.",
-              "Binary account attribute check. Use with account.anonymous to require or exclude anonymous accounts.",
-              "Time window check. Use with system.currentDateTime or transaction.transactionTime and >= / <= operators to define a validity period.",
-              "Redemption count ceiling check. Use with account.maxRedeem, coupon.maxRedeem, or promocode.maxRedeem.",
-              "Account point balance check. Use with account.points.",
-              "Product presence check. Use with product.itemId, product.groupCode, product.brandCode, or product.subGroupCode and the in operator. Only valid on TRANSACTION-triggered coupons.",
-              "Interaction point restriction. Use with coupon.programUnit. Supports == or in.",
-              "Account status level check. Use with account.stateLevel and the == operator.",
-              "Account rating level check. Use with account.ratingLevel. Supports == (single value) or in (comma-separated set)."
-            ]
+            "x-enum-descriptions": {
+              "amount": "Transaction revenue check. Use with transaction.revenue or transaction.loyaltyRevenue. Only valid on TRANSACTION-triggered coupons.",
+              "boolean": "Binary account attribute check. Use with account.anonymous to require or exclude anonymous accounts.",
+              "effectiveness": "Time window check. Use with system.currentDateTime or transaction.transactionTime and >= / <= operators to define a validity period.",
+              "maxRedeem": "Redemption count ceiling check. Use with account.maxRedeem, coupon.maxRedeem, or promocode.maxRedeem.",
+              "points": "Account point balance check. Use with account.points.",
+              "product": "Product presence check. Use with product.itemId, product.groupCode, product.brandCode, or product.subGroupCode and the in operator. Only valid on TRANSACTION-triggered coupons.",
+              "programUnit": "Interaction point restriction. Use with coupon.programUnit. Supports == or in.",
+              "statelevel": "Account status level check. Use with account.stateLevel and the == operator.",
+              "ratinglevel": "Account rating level check. Use with account.ratingLevel. Supports == (single value) or in (comma-separated set)."
+            }
           },
           "conditionUsage": {
             "description": "Controls at which evaluation point this condition is active. The rule engine filters by conditionUsage before evaluating — only conditions matching the current call type are processed.",
             "enum": ["REDEEM", "REDEEM_VISIBILITY", "VISIBILITY"],
             "type": "string",
-            "x-enum-descriptions": [
-              "Evaluated only at redemption check. Has no effect at visibility time.",
-              "Evaluated at both visibility check and redemption check.",
-              "Evaluated only at visibility check (when listing account coupons). Has no effect at redemption time."
-            ]
+            "x-enum-descriptions": {
+              "REDEEM": "Evaluated only at redemption check. Has no effect at visibility time.",
+              "REDEEM_VISIBILITY": "Evaluated at both visibility check and redemption check.",
+              "VISIBILITY": "Evaluated only at visibility check (when listing account coupons). Has no effect at redemption time."
+            }
           },
           "operator": {
             "description": "Comparison operator applied between the resolved propertyPath value and value. Use in with a comma-separated value string to express set membership (e.g. \"GOLD,PLATINUM\").",
             "enum": ["<", "<=", "==", ">", ">=", "in"],
             "type": "string",
-            "x-enum-descriptions": [
-              "Resolved value is less than value. For numeric paths.",
-              "Resolved value is less than or equal to value. For numeric paths.",
-              "Resolved value equals value. For string and boolean paths.",
-              "Resolved value is greater than value. For numeric paths.",
-              "Resolved value is greater than or equal to value. For numeric and date paths.",
-              "Resolved value is a member of the set defined in value as a comma-separated string. For product paths, ratingLevel, and programUnit."
-            ],
+            "x-enum-descriptions": {
+              "<": "Resolved value is less than value. For numeric paths.",
+              "<=": "Resolved value is less than or equal to value. For numeric paths.",
+              "==": "Resolved value equals value. For string and boolean paths.",
+              ">": "Resolved value is greater than value. For numeric paths.",
+              ">=": "Resolved value is greater than or equal to value. For numeric and date paths.",
+              "in": "Resolved value is a member of the set defined in value as a comma-separated string. For product paths, ratingLevel, and programUnit."
+            },
             "x-enum-varnames": [
               "LessThan",
               "LessThanOrEqualTo",
@@ -854,24 +854,24 @@
               "account.ratingLevel"
             ],
             "type": "string",
-            "x-enum-descriptions": [
-              "True if the account is not linked to a registered user. Use with boolean conditionType.",
-              "Per-account redemption ceiling for this coupon. Use with maxRedeem conditionType.",
-              "Current point balance of the account. Use with points conditionType.",
-              "Status level (tier) name of the account. Use with statelevel conditionType.",
-              "Redemption ceiling for the specific promo code. Use with maxRedeem conditionType.",
-              "Global redemption count ceiling for this coupon. Use with maxRedeem conditionType.",
-              "Program unit(s) where redemption is allowed. Use with programUnit conditionType.",
-              "Product group codes in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
-              "Item IDs of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
-              "Brand codes of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
-              "Sub-group codes of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
-              "Wall-clock time at the moment of evaluation. Use with effectiveness conditionType.",
-              "Loyalty-eligible revenue portion of the current transaction. Use with amount conditionType. TRANSACTION trigger only.",
-              "Total monetary revenue of the current transaction. Use with amount conditionType. TRANSACTION trigger only.",
-              "Timestamp of the transaction being processed. Use with effectiveness conditionType. TRANSACTION trigger only.",
-              "Rating level name(s) held by the account. Use with ratinglevel conditionType."
-            ]
+            "x-enum-descriptions": {
+              "account.anonymous": "True if the account is not linked to a registered user. Use with boolean conditionType.",
+              "account.maxRedeem": "Per-account redemption ceiling for this coupon. Use with maxRedeem conditionType.",
+              "account.points": "Current point balance of the account. Use with points conditionType.",
+              "account.stateLevel": "Status level (tier) name of the account. Use with statelevel conditionType.",
+              "promocode.maxRedeem": "Redemption ceiling for the specific promo code. Use with maxRedeem conditionType.",
+              "coupon.maxRedeem": "Global redemption count ceiling for this coupon. Use with maxRedeem conditionType.",
+              "coupon.programUnit": "Program unit(s) where redemption is allowed. Use with programUnit conditionType.",
+              "product.groupCode": "Product group codes in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "product.itemId": "Item IDs of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "product.brandCode": "Brand codes of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "product.subGroupCode": "Sub-group codes of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "system.currentDateTime": "Wall-clock time at the moment of evaluation. Use with effectiveness conditionType.",
+              "transaction.loyaltyRevenue": "Loyalty-eligible revenue portion of the current transaction. Use with amount conditionType. TRANSACTION trigger only.",
+              "transaction.revenue": "Total monetary revenue of the current transaction. Use with amount conditionType. TRANSACTION trigger only.",
+              "transaction.transactionTime": "Timestamp of the transaction being processed. Use with effectiveness conditionType. TRANSACTION trigger only.",
+              "account.ratingLevel": "Rating level name(s) held by the account. Use with ratinglevel conditionType."
+            }
           },
           "value": {
             "description": "The target value to compare against the resolved propertyPath. Always a string. For numeric paths provide the number as a string (e.g. \"5000\"). For date paths use ISO 8601 format. For the in operator provide a comma-separated list (e.g. \"GOLD,PLATINUM\").",
@@ -1364,22 +1364,22 @@
         "example": "ACCOUNT_LOCKED",
         "title": "RedemptionErrorCode",
         "type": "string",
-        "x-enum-descriptions": [
-          "Uncontrolled error during coupon redemption.",
-          "One or more redemption conditions are not met. The `details` field contains one or more condition codes.",
-          "The coupon has no valid conditions and cannot be redeemed.",
-          "The account trying to redeem the coupon is not ACTIVE.",
-          "The coupon does not exist.",
-          "The promo code does not exist.",
-          "The coupon assignation type is not PROMOCODE.",
-          "The coupon has not been activated by the account.",
-          "The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.",
-          "The coupon has not been assigned to the account.",
-          "The coupon is not valid for redemption.",
-          "The coupon cannot be redeemed manually.",
-          "The coupon status is not ACTIVE.",
-          "There is another redemption in progress for the account."
-        ]
+        "x-enum-descriptions": {
+          "INTERNAL_SERVER_ERROR": "Uncontrolled error during coupon redemption.",
+          "CONDITION_NOT_FULFILLED": "One or more redemption conditions are not met. The `details` field contains one or more condition codes.",
+          "CONDITION_NOT_DEFINED": "The coupon has no valid conditions and cannot be redeemed.",
+          "ACCOUNT_LOCKED": "The account trying to redeem the coupon is not ACTIVE.",
+          "COUPON_NOT_FOUND": "The coupon does not exist.",
+          "PROMOCODE_NOT_FOUND": "The promo code does not exist.",
+          "COUPON_NOT_PROMOCODE": "The coupon assignation type is not PROMOCODE.",
+          "COUPON_NOT_ACTIVATABLE": "The coupon has not been activated by the account.",
+          "COUPON_PREVIEW_NOT_AVAILABLE": "The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.",
+          "COUPON_NOT_ASSIGNED_ACCOUNT": "The coupon has not been assigned to the account.",
+          "COUPON_NOT_VALID": "The coupon is not valid for redemption.",
+          "COUPON_NOT_MANUAL_REDEEMABLE": "The coupon cannot be redeemed manually.",
+          "COUPON_NOT_ACTIVATED": "The coupon status is not ACTIVE.",
+          "COUPON_REDEMPTION_IN_PROGRESS": "There is another redemption in progress for the account."
+        }
       },
       "RedemptionErrorInfo": {
         "properties": {
@@ -1673,20 +1673,20 @@
         ],
         "title": "ReasonNotRedeemableCode",
         "type": "string",
-        "x-enum-descriptions": [
-          "The current date is after the configured redemption window.",
-          "The current date is before the configured redemption window.",
-          "The account has reached the maximum allowed redemptions for this coupon.",
-          "The coupon has reached the maximum allowed redemptions across the program.",
-          "The promo code has reached the maximum allowed redemptions.",
-          "The redemption interaction point is not allowed by the coupon conditions.",
-          "The account balance is lower than the required points.",
-          "The account is not linked to a registered user.",
-          "The account does not have the required status level.",
-          "The account does not have any of the required rating levels.",
-          "No redeemable conditions are defined for the coupon.",
-          "An error occurred while evaluating the coupon conditions."
-        ]
+        "x-enum-descriptions": {
+          "NO_LONGER_REDEEMABLE": "The current date is after the configured redemption window.",
+          "NOT_YET_REDEEMABLE": "The current date is before the configured redemption window.",
+          "NO_MORE_REDEEM_BY_ACCOUNT": "The account has reached the maximum allowed redemptions for this coupon.",
+          "NO_MORE_REDEEM_BY_PROGRAM": "The coupon has reached the maximum allowed redemptions across the program.",
+          "NO_MORE_REDEEM_BY_PROMOCODE": "The promo code has reached the maximum allowed redemptions.",
+          "WRONG_INTERACTION_POINT": "The redemption interaction point is not allowed by the coupon conditions.",
+          "ACCOUNT_NOT_HAVE_ENOUGH_POINTS": "The account balance is lower than the required points.",
+          "ACCOUNT_NOT_HAVE_MEMBERSHIP": "The account is not linked to a registered user.",
+          "ACCOUNT_NOT_HAVE_STATUS_LEVEL": "The account does not have the required status level.",
+          "ACCOUNT_NOT_HAVE_RATING_LEVELS": "The account does not have any of the required rating levels.",
+          "NO_CONDITIONS_FOUND": "No redeemable conditions are defined for the coupon.",
+          "CONDITION_EVALUATION_ERROR": "An error occurred while evaluating the coupon conditions."
+        }
       },
       "RedeemableDetailsDTO": {
         "properties": {
