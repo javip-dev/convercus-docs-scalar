@@ -5,8 +5,11 @@ description: Create or improve internal and external Convercus service guides fr
 
 # Convercus Service Docs
 
-Use this skill to create or improve internal and external Markdown guides under
-`docs/content/`.
+Use this skill to create or improve Convercus Markdown guides in the canonical
+docs tree:
+
+- external guides under `docs/content/`
+- internal guides under `docs/content/internal/`
 
 This skill must use the local `convercus-codebase-researcher` skill whenever
 repo evidence is needed.
@@ -15,7 +18,7 @@ repo evidence is needed.
 
 This MVP supports:
 
-- guides under `docs/content/` only
+- guides under `docs/content/` and `docs/content/internal/`
 - internal and external documentation modes
 - create and improve workflows
 - spec-backed and repo-backed synthesis
@@ -34,7 +37,7 @@ Resolve one or more of:
 
 - service or domain name such as `coupon`, `account`, or `rule engine`
 - spec path under `docs/api-reference/`
-- target page under `docs/content/`
+- target page under `docs/content/` or `docs/content/internal/`
 - target audience intent: `internal` or `external`
 
 ## Load Order
@@ -45,7 +48,7 @@ Resolve one or more of:
 - `references/internal-guide-template.md` for internal mode
 - `references/external-guide-template.md` for external mode
 4. Inspect the matching spec under `docs/api-reference/` when available
-5. Inspect any existing page under `docs/content/`
+5. Inspect any existing page under `docs/content/` or `docs/content/internal/`
 6. Use `.agents/skills/convercus-codebase-researcher/SKILL.md` and its workflow
    to gather only the relevant repos
 
@@ -84,12 +87,15 @@ Use the classification to shape emphasis, not to force a rigid structure.
 
 ## File Rules
 
-Only write under `docs/content/`.
+Only write under:
+
+- `docs/content/` for external docs
+- `docs/content/internal/` for internal docs
 
 Existing migration-safe mappings for current pilots:
 
 - `coupon` external -> `docs/content/coupon-service.md`
-- `account` internal -> `docs/content/account-service.md`
+- `account` internal legacy -> `docs/content/account-service.md`
 - `rule engine` existing guide -> `docs/content/rule-engine.md`
 
 If the user explicitly targets an existing page, improve that page in place.
@@ -97,7 +103,14 @@ If the user explicitly targets an existing page, improve that page in place.
 If creating a new pair for a domain with no explicit page target:
 
 - external -> `docs/content/<slug>.md`
-- internal -> `docs/content/<slug>-internal.md`
+- internal -> `docs/content/internal/<slug>.md`
+
+When resolving an internal guide without an explicit target:
+
+1. prefer an existing page under `docs/content/internal/`
+2. otherwise, if a legacy internal page exists under `docs/content/`, improve
+   it in place unless the user asked to migrate
+3. otherwise create `docs/content/internal/<slug>.md`
 
 Do not rename existing pages unless the user explicitly asks for migration.
 
@@ -137,10 +150,20 @@ Internal guides should:
 - lead with the domain or surface purpose
 - explain who owns what
 - explain service and repository boundaries directly
+- explain the architecture shape, not just the endpoint list
 - call out multi-repo composition
+- explain how requests, events, and projections move through the system
 - highlight sync versus async flows
 - note important read-after-write caveats or failure modes
+- include diagrams when they make multi-service behavior easier to understand
+- include technical detail when it materially improves understanding of system
+  behavior, boundaries, or debugging
 - avoid dumping raw implementation trivia without saying why it matters
+
+Internal guides should feel architecture-backed. Prefer showing how the system
+actually works over restating OpenAPI operations. When a flow spans services,
+versions, queues, or read models, explain that explicitly and connect it back
+to why the behavior matters.
 
 ## External Guide Rules
 
@@ -180,8 +203,17 @@ expectations, for example:
 4. Build or improve the internal guide when requested, or when required as a
    prerequisite for external generation
 5. Build or improve the external guide from the spec plus the internal guide
-6. Keep edits within `docs/content/`
+6. Keep edits within the canonical docs tree for the chosen mode
 7. Summarize what changed and why
+
+For internal guides, strongly prefer:
+
+- at least one architecture-oriented section such as architecture overview,
+  ownership map, or composition model when repo evidence supports it
+- at least one mermaid diagram when there is meaningful multi-step flow,
+  multi-service coordination, or versioned/gateway routing worth clarifying
+- prose that interprets technical details instead of listing raw implementation
+  facts
 
 ## Output Expectations
 
@@ -191,6 +223,8 @@ For internal guides:
 - participating services or repos are explicit where relevant
 - composite or federated behavior is explained when relevant
 - async and consistency caveats are surfaced
+- architecture and flow explanations make the service easier to reason about
+- diagrams are used when they materially improve understanding
 
 For external guides:
 

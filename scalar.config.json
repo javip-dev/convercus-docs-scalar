@@ -66,6 +66,19 @@
               }
             }
           },
+          "/internal": {
+            "type": "group",
+            "title": "Internal",
+            "mode": "flat",
+            "children": {
+              "/user-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/user-service.md",
+                "title": "User Service",
+                "icon": "phosphor/regular/users-three"
+              }
+            }
+          },
           "/examples": {
             "type": "group",
             "title": "Examples",
