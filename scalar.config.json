@@ -28,6 +28,12 @@
             "title": "Usage",
             "mode": "flat",
             "children": {
+              "/account-service": {
+                "type": "page",
+                "filepath": "docs/content/account-service.md",
+                "title": "Account Service",
+                "icon": "phosphor/regular/user"
+              },
               "/coupon-service": {
                 "type": "page",
                 "filepath": "docs/content/coupon-service.md",

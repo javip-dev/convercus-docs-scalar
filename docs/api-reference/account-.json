@@ -2062,7 +2062,6 @@
     },
     "/accounts/{accountId}/accountcoupons/redemptions": {
       "get": {
-        "description": "Retrieves all coupon redemptions for an account.",
         "operationId": "getAccountCouponRedemptionsUsingGET",
         "parameters": [
           {
@@ -2108,13 +2107,12 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get coupon redemptions",
+        "summary": "Get redemptions",
         "tags": ["Account Coupons"]
       }
     },
     "/accounts/{accountId}/balance": {
       "get": {
-        "description": "Retrieves the point balance for an account.",
         "operationId": "getAccountBalanceUsingGET",
         "parameters": [
           {
@@ -2155,13 +2153,13 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get account balance",
+        "summary": "Get balance",
         "tags": ["Balances"]
       }
     },
     "/accounts/{accountId}/balance/{currencyCode}": {
       "get": {
-        "description": "Retrieves the balance in a specified currency (e.g., EUR).",
+        "description": "Returns the balance converted to the requested currency.",
         "operationId": "getAccountCurrencyBalanceUsingGET",
         "parameters": [
           {
@@ -2209,13 +2207,12 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get account currency balance",
+        "summary": "Get currency balance",
         "tags": ["Balances"]
       }
     },
     "/accounts/{accountId}/bookings": {
       "get": {
-        "description": "Retrieves all bookings for an account.",
         "operationId": "getBookingsUsingGET",
         "parameters": [
           {
@@ -2323,7 +2320,6 @@
     },
     "/accounts/{accountId}/customproperties/{customPropertyId}": {
       "delete": {
-        "description": "Delete custom property value for the account.",
         "operationId": "deleteAccountCustomPropertyUsingDELETE",
         "parameters": [
           {
@@ -2365,11 +2361,11 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Delete custom property value for the account.",
+        "summary": "Delete custom property",
         "tags": ["Custom Properties"]
       },
       "put": {
-        "description": "Update custom property value for the account.",
+        "description": "Sets or replaces the value for a single account custom property.",
         "operationId": "putAccountCustomPropertyUsingPUT",
         "parameters": [
           {
@@ -2428,13 +2424,12 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Update custom property value for the account.",
+        "summary": "Update custom property",
         "tags": ["Custom Properties"]
       }
     },
     "/accounts/{accountId}/fraud": {
       "delete": {
-        "description": "Removes the fraud lock entry from an account.",
         "operationId": "deleteFraudUsingDELETE",
         "parameters": [
           {
@@ -2474,7 +2469,7 @@
         "tags": ["Fraud"]
       },
       "get": {
-        "description": "Retrieves the fraud reason for an account (if the account is locked due to fraud). The actual fraud status can be identified via Get account.",
+        "description": "Returns fraud details when the account is locked for fraud. Use the account status to determine whether the lock is active.",
         "operationId": "getFraudInfoUsingGET",
         "parameters": [
           {
@@ -2516,7 +2511,7 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get fraud reason",
+        "summary": "Get fraud details",
         "tags": ["Fraud"]
       },
       "post": {
@@ -2673,7 +2668,7 @@
     },
     "/accounts/{accountId}/identifiers/{code}/lock": {
       "post": {
-        "description": "Locks an account identifier (e.g., when lost).",
+        "description": "Locks one identifier without changing the account itself.",
         "operationId": "lockIdentifierUsingPOST",
         "parameters": [
           {
@@ -2717,13 +2712,13 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Create identifier lock",
+        "summary": "Lock identifier",
         "tags": ["Identifiers"]
       }
     },
     "/accounts/{accountId}/identifiers/{code}/unlock": {
       "post": {
-        "description": "Unlocks an account identifier.",
+        "description": "Unlocks one identifier without changing the account itself.",
         "operationId": "unlockIdentifierUsingPOST",
         "parameters": [
           {
@@ -2767,13 +2762,12 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Remove identifier lock",
+        "summary": "Unlock identifier",
         "tags": ["Identifiers"]
       }
     },
     "/accounts/{accountId}/level": {
       "get": {
-        "description": "Retrieves the status level information for an account.",
         "operationId": "getAccountLevelUsingGET",
         "parameters": [
           {
@@ -2821,7 +2815,6 @@
     },
     "/accounts/{accountId}/level/bookings": {
       "get": {
-        "description": "Retrieves all level bookings for an account.",
         "operationId": "getLevelBookingsUsingGET",
         "parameters": [
           {
@@ -2929,7 +2922,6 @@
     },
     "/accounts/{accountId}/memberships": {
       "get": {
-        "description": "Retrieves all memberships of an account.",
         "operationId": "getMembershipsUsingGET",
         "parameters": [
           {
@@ -2973,7 +2965,7 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get all account memberships",
+        "summary": "Get memberships",
         "tags": ["Memberships"]
       },
       "post": {
@@ -3022,14 +3014,14 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Create account membership",
+        "summary": "Create membership",
         "tags": ["Memberships"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/accounts/{accountId}/memberships/{membershipId}": {
       "delete": {
-        "description": "For multi-membership accounts: Removes co-owners and collectors from the account.",
+        "description": "For multi-membership accounts, removes a co-owner or collector membership.",
         "operationId": "removeMembershipUsingDELETE",
         "parameters": [
           {
@@ -3071,11 +3063,10 @@
           "403": { "content": {}, "description": "Forbidden" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Delete account membership",
+        "summary": "Delete membership",
         "tags": ["Memberships"]
       },
       "get": {
-        "description": "Retrieves a single account membership by its ID.",
         "operationId": "getMembershipUsingGET",
         "parameters": [
           {
@@ -3123,7 +3114,7 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get account membership by ID",
+        "summary": "Get membership",
         "tags": ["Memberships"]
       },
       "patch": {
@@ -3229,7 +3220,7 @@
         "tags": ["Rating Levels"]
       },
       "get": {
-        "description": "Retrieves the rating level for an account. A rating level contains burn and earn factors to be applied for the account.",
+        "description": "Returns the effective rating level, including the burn and earn factors applied to the account.",
         "operationId": "getAccountRatingLevelUsingGET",
         "parameters": [
           {
@@ -3490,7 +3481,7 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Preview account transaction",
+        "summary": "Preview transaction",
         "tags": ["Transactions"],
         "x-codegen-request-body-name": "body"
       }
@@ -3546,7 +3537,7 @@
           "403": { "content": {}, "description": "Forbidden" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Incentivate transaction",
+        "summary": "Attach transaction",
         "tags": ["Transactions"]
       }
     },
@@ -3614,7 +3605,6 @@
     },
     "/events/memberships/{membershipId}": {
       "get": {
-        "description": "Search for all events for the specified membership",
         "operationId": "getMembershipEventsUsingGET",
         "parameters": [
           {
@@ -3650,7 +3640,7 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get all events for the specified membership",
+        "summary": "Get membership events",
         "tags": ["Events"]
       }
     },
@@ -3705,7 +3695,7 @@
     },
     "/v2/accounts": {
       "post": {
-        "description": "Adds an account to the system",
+        "description": "Creates an account and may return `202` when the request is accepted asynchronously.",
         "operationId": "addAccountV2UsingPOST",
         "parameters": [
           {
@@ -3750,13 +3740,13 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Create a new account",
+        "summary": "Create account",
         "tags": ["Accounts"]
       }
     },
     "/v2/accounts/{accountId}": {
       "get": {
-        "description": "returns an account specified by the given accountId",
+        "description": "Returns one account resolved from the provided account identifier.",
         "operationId": "getAccountByIdV2UsingGET",
         "parameters": [
           {
@@ -3797,13 +3787,12 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Get the specific account",
+        "summary": "Get account",
         "tags": ["Accounts"]
       }
     },
     "/v2/accounts/{accountId}/bookings": {
       "post": {
-        "description": "Creates a new booking for an account.",
         "operationId": "addBookingV2UsingPOST",
         "parameters": [
           {
@@ -3912,7 +3901,6 @@
     },
     "/v2/accounts/{accountId}/identifiers": {
       "post": {
-        "description": "Creates a new identifier using the v3 flow. The endpoint remains compatible with legacy payloads and also supports configurable generation via format, prefix and length.",
         "operationId": "/v2/accounts/{accountId}/identifiers",
         "parameters": [
           {
@@ -3956,14 +3944,13 @@
           "422": { "content": {}, "description": "Unprocessable Entity" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Creates a new identifier",
+        "summary": "Create identifier",
         "tags": ["Identifiers"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/v2/accounts/{accountId}/level/bookings": {
       "post": {
-        "description": "Creates a new level booking for an account.",
         "operationId": "addLevelBookingV2UsingPOST",
         "parameters": [
           {
@@ -4072,7 +4059,7 @@
     },
     "/v2/accounts/{accountId}/memberships/{membershipId}": {
       "patch": {
-        "description": "Changes the opt-in status of an account membership.",
+        "description": "Updates only the opt-in fields for the selected membership.",
         "operationId": "updateMembershipOptinsPartnerV2UsingPATCH",
         "parameters": [
           {
@@ -4135,14 +4122,13 @@
           "403": { "content": {}, "description": "Forbidden" },
           "500": { "content": {}, "description": "Error" }
         },
-        "summary": "Update membership opt-ins",
+        "summary": "Update opt-ins",
         "tags": ["Memberships"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/v2/accounts/{accountId}/transactions": {
       "get": {
-        "description": "Retrieves all transactions for an account.",
         "operationId": "getTransactionsV2UsingGET",
         "parameters": [
           {
@@ -4286,11 +4272,10 @@
             "description": "Error"
           }
         },
-        "summary": "Get account transactions",
+        "summary": "Get transactions",
         "tags": ["Transactions"]
       },
       "post": {
-        "description": "Adds a transaction to the account",
         "operationId": "addTransactionV2UsingPOST",
         "parameters": [
           {
@@ -4381,13 +4366,13 @@
             "description": "Error"
           }
         },
-        "summary": "Create a new Transaction",
+        "summary": "Create transaction",
         "tags": ["Transactions"]
       }
     },
     "/v2/accounts/{accountid}/accountcoupons": {
       "get": {
-        "description": "Retrieves all coupons for an account.",
+        "description": "Set `showProducts=true` to include product conditions in the response.",
         "operationId": "getAccountCouponsV2UsingGET",
         "parameters": [
           {
@@ -4444,7 +4429,7 @@
     },
     "/v3/accountdetails/{accountId}": {
       "get": {
-        "description": "Retrieves details (e.g. identifiers, memberships, users, rating levels, and bookings) of an account.",
+        "description": "Composite account view built from account details, memberships, users, and rating-level data.",
         "operationId": "getAccountDetailsV3UsingGET",
         "parameters": [
           {
@@ -4528,75 +4513,75 @@
   "tags": [
     {
       "name": "Accounts",
-      "description": "Create, retrieve, delete, and merge accounts."
+      "description": "Account lifecycle operations, including creation, lookup, deletion, and merges."
     },
     {
       "name": "Account Details",
-      "description": "Retrieve expanded account detail views with related entities."
+      "description": "Composite account views that combine account data with related memberships, users, and levels."
     },
     {
       "name": "Balances",
-      "description": "Inspect point and currency balances for accounts."
+      "description": "Account point balances and currency-converted balance views."
     },
     {
       "name": "Bookings",
-      "description": "Retrieve and create account and level booking records."
+      "description": "Account and level booking reads plus booking creation."
     },
     {
       "name": "Account Coupons",
-      "description": "Retrieve coupon redemptions and assigned coupons for accounts."
+      "description": "Assigned account coupons and coupon redemption history."
     },
     {
       "name": "Custom Properties",
-      "description": "Manage account-level custom property values."
+      "description": "Set and remove account-level custom property values."
     },
     {
       "name": "Fraud",
-      "description": "Create, inspect, and remove fraud locks for accounts."
+      "description": "Fraud lock management and fraud metadata for accounts."
     },
     {
       "name": "Identifiers",
-      "description": "Manage account identifiers and identifier locking state."
+      "description": "Account identifier reads, creation, and identifier lock management."
     },
     {
       "name": "Memberships",
-      "description": "Create, inspect, update, and remove account memberships."
+      "description": "Account membership reads, creation, opt-in updates, and removal."
     },
     {
       "name": "Rating Levels",
-      "description": "Retrieve and manage account rating and status levels."
+      "description": "Account status-level views and rating-level overrides."
     },
     {
       "name": "Transactions",
-      "description": "Search, create, preview, and attach account transactions."
+      "description": "Transaction search, creation, preview, and attachment to accounts."
     },
     {
       "name": "Events",
-      "description": "Retrieve membership event history."
+      "description": "Membership event history."
     },
     {
       "name": "Accounts Legacy",
-      "description": "Superseded account operations kept visible for existing integrators."
+      "description": "Legacy account operations retained for existing integrations."
     },
     {
       "name": "Account Details Legacy",
-      "description": "Superseded account detail operations kept visible for existing integrators."
+      "description": "Legacy account-detail operations retained for existing integrations."
     },
     {
       "name": "Bookings Legacy",
-      "description": "Superseded booking operations kept visible for existing integrators."
+      "description": "Legacy booking operations retained for existing integrations."
     },
     {
       "name": "Identifiers Legacy",
-      "description": "Superseded identifier operations kept visible for existing integrators."
+      "description": "Legacy identifier operations retained for existing integrations."
     },
     {
       "name": "Memberships Legacy",
-      "description": "Superseded membership operations kept visible for existing integrators."
+      "description": "Legacy membership operations retained for existing integrations."
     },
     {
       "name": "Transactions Legacy",
-      "description": "Superseded transaction operations kept visible for existing integrators."
+      "description": "Legacy transaction operations retained for existing integrations."
     }
   ]
 }
