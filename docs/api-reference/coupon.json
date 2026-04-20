@@ -204,35 +204,7 @@
           "reasonNotRedeemable": {
             "description": "Reason codes explaining why the coupon is not currently redeemable when <code>redeemable=false</code>.",
             "items": {
-              "enum": [
-                "NO_LONGER_REDEEMABLE",
-                "NOT_YET_REDEEMABLE",
-                "NO_MORE_REDEEM_BY_ACCOUNT",
-                "NO_MORE_REDEEM_BY_PROGRAM",
-                "NO_MORE_REDEEM_BY_PROMOCODE",
-                "WRONG_INTERACTION_POINT",
-                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS",
-                "ACCOUNT_NOT_HAVE_MEMBERSHIP",
-                "ACCOUNT_NOT_HAVE_STATUS_LEVEL",
-                "ACCOUNT_NOT_HAVE_RATING_LEVELS",
-                "NO_CONDITIONS_FOUND",
-                "CONDITION_EVALUATION_ERROR"
-              ],
-              "x-enumDescriptions": {
-                "NO_LONGER_REDEEMABLE": "The current date is after the configured redemption window.",
-                "NOT_YET_REDEEMABLE": "The current date is before the configured redemption window.",
-                "NO_MORE_REDEEM_BY_ACCOUNT": "The account has reached the maximum allowed redemptions for this coupon.",
-                "NO_MORE_REDEEM_BY_PROGRAM": "The coupon has reached the maximum allowed redemptions across the program.",
-                "NO_MORE_REDEEM_BY_PROMOCODE": "The promo code has reached the maximum allowed redemptions.",
-                "WRONG_INTERACTION_POINT": "The redemption interaction point is not allowed by the coupon conditions.",
-                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS": "The account balance is lower than the required points.",
-                "ACCOUNT_NOT_HAVE_MEMBERSHIP": "The account is not linked to a registered user.",
-                "ACCOUNT_NOT_HAVE_STATUS_LEVEL": "The account does not have the required status level.",
-                "ACCOUNT_NOT_HAVE_RATING_LEVELS": "The account does not have any of the required rating levels.",
-                "NO_CONDITIONS_FOUND": "No redeemable conditions are defined for the coupon.",
-                "CONDITION_EVALUATION_ERROR": "An error occurred while evaluating the coupon conditions."
-              },
-              "type": "string"
+              "$ref": "#/components/schemas/ReasonNotRedeemableCode"
             },
             "type": "array"
           },
@@ -1328,6 +1300,75 @@
         "title": "ErrorInfo",
         "type": "object"
       },
+      "RedemptionErrorCode": {
+        "enum": [
+          "INTERNAL_SERVER_ERROR",
+          "CONDITION_NOT_FULFILLED",
+          "CONDITION_NOT_DEFINED",
+          "ACCOUNT_LOCKED",
+          "COUPON_NOT_FOUND",
+          "PROMOCODE_NOT_FOUND",
+          "COUPON_NOT_PROMOCODE",
+          "COUPON_NOT_ACTIVATABLE",
+          "COUPON_PREVIEW_NOT_AVAILABLE",
+          "COUPON_NOT_ASSIGNED_ACCOUNT",
+          "COUPON_NOT_VALID",
+          "COUPON_NOT_MANUAL_REDEEMABLE",
+          "COUPON_NOT_ACTIVATED",
+          "COUPON_REDEMPTION_IN_PROGRESS"
+        ],
+        "example": "ACCOUNT_LOCKED",
+        "title": "RedemptionErrorCode",
+        "type": "string",
+        "x-enum-descriptions": [
+          "Uncontrolled error during coupon redemption.",
+          "One or more redemption conditions are not met. The `details` field contains one or more condition codes.",
+          "The coupon has no valid conditions and cannot be redeemed.",
+          "The account trying to redeem the coupon is not ACTIVE.",
+          "The coupon does not exist.",
+          "The promo code does not exist.",
+          "The coupon assignation type is not PROMOCODE.",
+          "The coupon has not been activated by the account.",
+          "The coupon does not allow redemption preview. Only applies if coupon usage is REWARD.",
+          "The coupon has not been assigned to the account.",
+          "The coupon is not valid for redemption.",
+          "The coupon cannot be redeemed manually.",
+          "The coupon status is not ACTIVE.",
+          "There is another redemption in progress for the account."
+        ]
+      },
+      "RedemptionErrorInfo": {
+        "properties": {
+          "code": {
+            "description": "Code representing the redemption error.",
+            "$ref": "#/components/schemas/RedemptionErrorCode"
+          },
+          "details": {
+            "description": "Additional error details. When `code=CONDITION_NOT_FULFILLED`, this field contains one or more condition codes explaining why redemption is blocked.",
+            "items": {
+              "$ref": "#/components/schemas/ReasonNotRedeemableCode"
+            },
+            "type": "array"
+          },
+          "errorType": {
+            "description": "name of the exception",
+            "example": "RedemptionDeclined",
+            "type": "string"
+          },
+          "message": {
+            "description": "error description",
+            "example": "redeem conditions not fulfilled",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "name of the service returning the error",
+            "example": "coupon-core",
+            "type": "string"
+          }
+        },
+        "title": "RedemptionErrorInfo",
+        "type": "object"
+      },
       "ExternalCode": {
         "description": "external Code readable by POS",
         "properties": {
@@ -1564,6 +1605,38 @@
         "title": "ProgramUnit",
         "type": "object"
       },
+      "ReasonNotRedeemableCode": {
+        "enum": [
+          "NO_LONGER_REDEEMABLE",
+          "NOT_YET_REDEEMABLE",
+          "NO_MORE_REDEEM_BY_ACCOUNT",
+          "NO_MORE_REDEEM_BY_PROGRAM",
+          "NO_MORE_REDEEM_BY_PROMOCODE",
+          "WRONG_INTERACTION_POINT",
+          "ACCOUNT_NOT_HAVE_ENOUGH_POINTS",
+          "ACCOUNT_NOT_HAVE_MEMBERSHIP",
+          "ACCOUNT_NOT_HAVE_STATUS_LEVEL",
+          "ACCOUNT_NOT_HAVE_RATING_LEVELS",
+          "NO_CONDITIONS_FOUND",
+          "CONDITION_EVALUATION_ERROR"
+        ],
+        "title": "ReasonNotRedeemableCode",
+        "type": "string",
+        "x-enum-descriptions": [
+          "The current date is after the configured redemption window.",
+          "The current date is before the configured redemption window.",
+          "The account has reached the maximum allowed redemptions for this coupon.",
+          "The coupon has reached the maximum allowed redemptions across the program.",
+          "The promo code has reached the maximum allowed redemptions.",
+          "The redemption interaction point is not allowed by the coupon conditions.",
+          "The account balance is lower than the required points.",
+          "The account is not linked to a registered user.",
+          "The account does not have the required status level.",
+          "The account does not have any of the required rating levels.",
+          "No redeemable conditions are defined for the coupon.",
+          "An error occurred while evaluating the coupon conditions."
+        ]
+      },
       "RedeemableDetailsDTO": {
         "properties": {
           "accountId": {
@@ -1655,35 +1728,7 @@
           "reasonNotRedeemable": {
             "description": "Reason codes explaining why the coupon is not currently redeemable when <code>redeemable=false</code>.",
             "items": {
-              "enum": [
-                "NO_LONGER_REDEEMABLE",
-                "NOT_YET_REDEEMABLE",
-                "NO_MORE_REDEEM_BY_ACCOUNT",
-                "NO_MORE_REDEEM_BY_PROGRAM",
-                "NO_MORE_REDEEM_BY_PROMOCODE",
-                "WRONG_INTERACTION_POINT",
-                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS",
-                "ACCOUNT_NOT_HAVE_MEMBERSHIP",
-                "ACCOUNT_NOT_HAVE_STATUS_LEVEL",
-                "ACCOUNT_NOT_HAVE_RATING_LEVELS",
-                "NO_CONDITIONS_FOUND",
-                "CONDITION_EVALUATION_ERROR"
-              ],
-              "x-enumDescriptions": {
-                "NO_LONGER_REDEEMABLE": "The current date is after the configured redemption window.",
-                "NOT_YET_REDEEMABLE": "The current date is before the configured redemption window.",
-                "NO_MORE_REDEEM_BY_ACCOUNT": "The account has reached the maximum allowed redemptions for this coupon.",
-                "NO_MORE_REDEEM_BY_PROGRAM": "The coupon has reached the maximum allowed redemptions across the program.",
-                "NO_MORE_REDEEM_BY_PROMOCODE": "The promo code has reached the maximum allowed redemptions.",
-                "WRONG_INTERACTION_POINT": "The redemption interaction point is not allowed by the coupon conditions.",
-                "ACCOUNT_NOT_HAVE_ENOUGH_POINTS": "The account balance is lower than the required points.",
-                "ACCOUNT_NOT_HAVE_MEMBERSHIP": "The account is not linked to a registered user.",
-                "ACCOUNT_NOT_HAVE_STATUS_LEVEL": "The account does not have the required status level.",
-                "ACCOUNT_NOT_HAVE_RATING_LEVELS": "The account does not have any of the required rating levels.",
-                "NO_CONDITIONS_FOUND": "No redeemable conditions are defined for the coupon.",
-                "CONDITION_EVALUATION_ERROR": "An error occurred while evaluating the coupon conditions."
-              },
-              "type": "string"
+              "$ref": "#/components/schemas/ReasonNotRedeemableCode"
             },
             "type": "array"
           },
@@ -1942,7 +1987,7 @@
     "title": "Coupon API",
     "version": "2.0.0"
   },
-  "openapi": "3.0.1",
+  "openapi": "3.1.1",
   "paths": {
     "/accountcoupons/{accountcouponid}": {
       "get": {
@@ -5594,7 +5639,7 @@
         "tags": ["Redemptions"]
       },
       "patch": {
-        "description": "Redeem a coupon or promo code by resolving the redeemable from `id-type` and the provided identifier. If redemption fails with `CONDITION_NOT_FULFILLED`, the `detail` field contains one or more condition codes describing why redemption is blocked.",
+        "description": "Redeem a coupon or promo code by resolving the redeemable from `id-type` and the provided identifier. If redemption fails with `CONDITION_NOT_FULFILLED`, the `details` field contains one or more condition codes describing why redemption is blocked.",
         "operationId": "redeemAccountCouponPatchV3UsingPATCH",
         "parameters": [
           {
@@ -5652,7 +5697,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorInfo"
+                  "$ref": "#/components/schemas/RedemptionErrorInfo"
                 }
               }
             },
@@ -5681,7 +5726,7 @@
     },
     "/v3/accountcoupons/{redeemableId}/preview": {
       "patch": {
-        "description": "Preview coupon redemption by resolving the same redeemable and validations without executing the final redemption. If preview fails with `CONDITION_NOT_FULFILLED`, the `detail` field contains one or more condition codes describing why redemption is blocked.",
+        "description": "Preview coupon redemption by resolving the same redeemable and validations without executing the final redemption. If preview fails with `CONDITION_NOT_FULFILLED`, the `details` field contains one or more condition codes describing why redemption is blocked.",
         "operationId": "redeemAccountCouponPatchV3PreviewUsingPATCH",
         "parameters": [
           {
@@ -5739,7 +5784,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorInfo"
+                  "$ref": "#/components/schemas/RedemptionErrorInfo"
                 }
               }
             },
