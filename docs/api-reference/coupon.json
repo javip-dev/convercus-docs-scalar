@@ -777,6 +777,7 @@
       "Condition": {
         "properties": {
           "conditionType": {
+            "description": "The category of eligibility check. Determines which propertyPath values are valid and how value is interpreted. conditionType and propertyPath are coupled — using a mismatched pair produces CONDITION_EVALUATION_ERROR at runtime.",
             "enum": [
               "amount",
               "boolean",
@@ -788,16 +789,41 @@
               "statelevel",
               "ratinglevel"
             ],
-            "type": "string"
+            "type": "string",
+            "x-enum-descriptions": [
+              "Transaction revenue check. Use with transaction.revenue or transaction.loyaltyRevenue. Only valid on TRANSACTION-triggered coupons.",
+              "Binary account attribute check. Use with account.anonymous to require or exclude anonymous accounts.",
+              "Time window check. Use with system.currentDateTime or transaction.transactionTime and >= / <= operators to define a validity period.",
+              "Redemption count ceiling check. Use with account.maxRedeem, coupon.maxRedeem, or promocode.maxRedeem.",
+              "Account point balance check. Use with account.points.",
+              "Product presence check. Use with product.itemId, product.groupCode, product.brandCode, or product.subGroupCode and the in operator. Only valid on TRANSACTION-triggered coupons.",
+              "Interaction point restriction. Use with coupon.programUnit. Supports == or in.",
+              "Account status level check. Use with account.stateLevel and the == operator.",
+              "Account rating level check. Use with account.ratingLevel. Supports == (single value) or in (comma-separated set)."
+            ]
           },
           "conditionUsage": {
+            "description": "Controls at which evaluation point this condition is active. The rule engine filters by conditionUsage before evaluating — only conditions matching the current call type are processed.",
             "enum": ["REDEEM", "REDEEM_VISIBILITY", "VISIBILITY"],
-            "type": "string"
+            "type": "string",
+            "x-enum-descriptions": [
+              "Evaluated only at redemption check. Has no effect at visibility time.",
+              "Evaluated at both visibility check and redemption check.",
+              "Evaluated only at visibility check (when listing account coupons). Has no effect at redemption time."
+            ]
           },
           "operator": {
-            "description": "operator",
+            "description": "Comparison operator applied between the resolved propertyPath value and value. Use in with a comma-separated value string to express set membership (e.g. \"GOLD,PLATINUM\").",
             "enum": ["<", "<=", "==", ">", ">=", "in"],
             "type": "string",
+            "x-enum-descriptions": [
+              "Resolved value is less than value. For numeric paths.",
+              "Resolved value is less than or equal to value. For numeric paths.",
+              "Resolved value equals value. For string and boolean paths.",
+              "Resolved value is greater than value. For numeric paths.",
+              "Resolved value is greater than or equal to value. For numeric and date paths.",
+              "Resolved value is a member of the set defined in value as a comma-separated string. For product paths, ratingLevel, and programUnit."
+            ],
             "x-enum-varnames": [
               "LessThan",
               "LessThanOrEqualTo",
@@ -808,7 +834,7 @@
             ]
           },
           "propertyPath": {
-            "description": "property",
+            "description": "The runtime value to resolve and compare. Each path is sourced from a specific system: account.* from Account Core, coupon.* and promocode.* from Coupon Core, transaction.* and product.* from the transaction event payload (TRANSACTION-triggered coupons only), system.currentDateTime from the system clock.",
             "enum": [
               "account.anonymous",
               "account.maxRedeem",
@@ -827,10 +853,28 @@
               "transaction.transactionTime",
               "account.ratingLevel"
             ],
-            "type": "string"
+            "type": "string",
+            "x-enum-descriptions": [
+              "True if the account is not linked to a registered user. Use with boolean conditionType.",
+              "Per-account redemption ceiling for this coupon. Use with maxRedeem conditionType.",
+              "Current point balance of the account. Use with points conditionType.",
+              "Status level (tier) name of the account. Use with statelevel conditionType.",
+              "Redemption ceiling for the specific promo code. Use with maxRedeem conditionType.",
+              "Global redemption count ceiling for this coupon. Use with maxRedeem conditionType.",
+              "Program unit(s) where redemption is allowed. Use with programUnit conditionType.",
+              "Product group codes in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "Item IDs of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "Brand codes of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "Sub-group codes of products in the transaction. Use with product conditionType and in operator. TRANSACTION trigger only.",
+              "Wall-clock time at the moment of evaluation. Use with effectiveness conditionType.",
+              "Loyalty-eligible revenue portion of the current transaction. Use with amount conditionType. TRANSACTION trigger only.",
+              "Total monetary revenue of the current transaction. Use with amount conditionType. TRANSACTION trigger only.",
+              "Timestamp of the transaction being processed. Use with effectiveness conditionType. TRANSACTION trigger only.",
+              "Rating level name(s) held by the account. Use with ratinglevel conditionType."
+            ]
           },
           "value": {
-            "description": "value",
+            "description": "The target value to compare against the resolved propertyPath. Always a string. For numeric paths provide the number as a string (e.g. \"5000\"). For date paths use ISO 8601 format. For the in operator provide a comma-separated list (e.g. \"GOLD,PLATINUM\").",
             "type": "string"
           }
         },
@@ -1556,32 +1600,39 @@
         "type": "string"
       },
       "ProductCondition": {
+        "description": "A product-scoped eligibility gate evaluated alongside the conditions array. All specified lists are matched against products in the transaction. If both ProductCondition and conditions are defined on a coupon, both must pass (AND). Only valid on TRANSACTION-triggered coupons.",
         "properties": {
           "brandCodes": {
+            "description": "List of brand codes. At least one matching product must be present in the transaction.",
             "items": {
               "type": "string"
             },
             "type": "array"
           },
           "maxTransactionRevenue": {
+            "description": "Maximum transaction revenue (within the qualifying product scope) allowed for the condition to pass.",
             "type": "number"
           },
           "minTransactionRevenue": {
+            "description": "Minimum transaction revenue (within the qualifying product scope) required for the condition to pass.",
             "type": "number"
           },
           "productGroupIds": {
+            "description": "List of product group codes. At least one matching product must be present in the transaction.",
             "items": {
               "type": "string"
             },
             "type": "array"
           },
           "productIds": {
+            "description": "List of specific product item IDs that must be present in the transaction.",
             "items": {
               "type": "string"
             },
             "type": "array"
           },
           "productSubGroupIds": {
+            "description": "List of product sub-group codes. At least one matching product must be present in the transaction.",
             "items": {
               "type": "string"
             },
