@@ -1,0 +1,818 @@
+{
+  "components": {
+    "schemas": {
+      "CoalitionProgramOperationDto": {
+        "properties": {
+          "basePoints": { "type": "number" },
+          "error": {
+            "$ref": "#/components/schemas/CoalitionProgramOperationErrorDto"
+          },
+          "points": { "type": "number" },
+          "success": { "type": "boolean" },
+          "transactionReference": { "type": "string" },
+          "type": { "enum": ["SALE", "RETURN"], "type": "string" }
+        },
+        "required": ["success"],
+        "type": "object"
+      },
+      "CoalitionProgramOperationErrorDto": {
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "type": "object"
+      },
+      "CoalitionProgramResponseDto": {
+        "properties": {
+          "country": { "type": "string" },
+          "identifierCode": { "type": "string" },
+          "name": { "type": "string" },
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/CoalitionProgramOperationDto"
+            },
+            "type": "array"
+          },
+          "success": { "type": "boolean" }
+        },
+        "required": ["name", "success", "identifierCode"],
+        "type": "object"
+      },
+      "ErrorInfo": {
+        "properties": {
+          "code": {
+            "description": "code representing an specific exception",
+            "enum": ["IMAGE_LIMIT_EXCEEDED", "IMAGE_PROCESSING_ERROR"],
+            "example": "IMAGE_LIMIT_EXCEEDED",
+            "type": "string"
+          },
+          "details": {
+            "description": "error details",
+            "example": [{ "limit": 10000 }],
+            "items": { "properties": {}, "type": "object" },
+            "type": "array"
+          },
+          "errorType": {
+            "description": "name of the exception",
+            "example": "TransactionNotFount",
+            "type": "string"
+          },
+          "message": {
+            "description": "error description",
+            "example": "requested coupon does not exist",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "name of the service returning the error",
+            "example": "transaction-core",
+            "type": "string"
+          }
+        },
+        "title": "ErrorInfo",
+        "type": "object"
+      },
+      "LineItem": {
+        "properties": {
+          "actualSalesUnitPrice": {
+            "example": 4.99,
+            "format": "double",
+            "type": "number"
+          },
+          "brandCode": {
+            "description": "Article code in the external system for a brand",
+            "example": "0001",
+            "type": "string"
+          },
+          "brandName": {
+            "description": "Article name in the external system for a brand",
+            "example": "Nike",
+            "type": "string"
+          },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "description": {
+            "description": "Descriptiohn of the article",
+            "example": "Gelbwurst 100g.",
+            "type": "string"
+          },
+          "discountAmount": {
+            "description": "Calculated discount amount for the line item",
+            "example": 4,
+            "format": "double",
+            "type": "number"
+          },
+          "discountReason": {
+            "description": "Printable discount reason shown to end customers",
+            "example": "Employee discount 2026",
+            "type": "string"
+          },
+          "discountType": {
+            "description": "Machine-readable discount classification",
+            "example": "EMPLOYEE",
+            "type": "string"
+          },
+          "extendedAmount": {
+            "example": 19.96,
+            "format": "double",
+            "type": "number"
+          },
+          "itemID": {
+            "description": "Article code in the external system",
+            "example": "10543280-CODE 123",
+            "type": "string"
+          },
+          "listPrice": {
+            "description": "Single item price before discount",
+            "example": 5.99,
+            "format": "double",
+            "type": "number"
+          },
+          "merchandiseGroupCode": {
+            "description": "Merchandise group code, used for blacklist",
+            "example": "123-ABC-GROUP",
+            "type": "string"
+          },
+          "merchandiseGroupName": {
+            "description": "Description of merchandise group code",
+            "example": "Pants",
+            "type": "string"
+          },
+          "merchandiseSubGroupCode": {
+            "description": "Merchandise subgroup code, used for blacklist",
+            "example": "123-ABC-SUBGROUP",
+            "type": "string"
+          },
+          "merchandiseSubGroupName": {
+            "description": "Description of merchandise subgroup code",
+            "example": "Jeans",
+            "type": "string"
+          },
+          "originalAmount": {
+            "description": "Total amount before discount",
+            "example": 23.96,
+            "format": "double",
+            "type": "number"
+          },
+          "pointRelevant": { "example": true, "type": "boolean" },
+          "points": {
+            "description": "Amount (of points) that has been booked by this transaction. For Earn transactions, this amount only includes basic points directly generated from revenue. This does not include any extra points.",
+            "example": 20,
+            "type": "number"
+          },
+          "quantity": { "example": 4, "format": "int32", "type": "integer" },
+          "sequenceNumber": {
+            "description": "Sequence number of the item",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "type": {
+            "description": "Return or sale item",
+            "enum": ["RETURN", "SALE"],
+            "example": "SALE",
+            "type": "string"
+          }
+        },
+        "title": "LineItem",
+        "type": "object"
+      },
+      "LineItemData": {
+        "properties": {
+          "actualSalesUnitPrice": {
+            "example": 4.99,
+            "format": "double",
+            "type": "number"
+          },
+          "brandCode": {
+            "description": "Article code in the external system for a brand",
+            "example": "0001",
+            "type": "string"
+          },
+          "brandName": {
+            "description": "Article name in the external system for a brand",
+            "example": "Nike",
+            "type": "string"
+          },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "description": {
+            "description": "Descriptiohn of the article",
+            "example": "Gelbwurst 100g.",
+            "type": "string"
+          },
+          "discountReason": {
+            "description": "Printable discount reason shown to end customers",
+            "example": "Employee discount 2026",
+            "type": "string"
+          },
+          "discountType": {
+            "description": "Machine-readable discount classification",
+            "example": "EMPLOYEE",
+            "type": "string"
+          },
+          "extendedAmount": {
+            "example": 19.96,
+            "format": "double",
+            "type": "number"
+          },
+          "itemID": {
+            "description": "Article code in the external system",
+            "example": "10543280-CODE 123",
+            "type": "string"
+          },
+          "listPrice": {
+            "description": "Single item price before discount",
+            "example": 5.99,
+            "format": "double",
+            "type": "number"
+          },
+          "merchandiseGroupCode": {
+            "description": "Merchandise group code, used for blacklist",
+            "example": "123-ABC-GROUP",
+            "type": "string"
+          },
+          "merchandiseGroupName": {
+            "description": "Description of merchandise group code",
+            "example": "Pants",
+            "type": "string"
+          },
+          "merchandiseSubGroupCode": {
+            "description": "Merchandise subgroup code, used for blacklist",
+            "example": "123-ABC-SUBGROUP",
+            "type": "string"
+          },
+          "merchandiseSubGroupName": {
+            "description": "Description of merchandise subgroup code",
+            "example": "Jeans",
+            "type": "string"
+          },
+          "originalAmount": {
+            "description": "Total amount before discount",
+            "example": 23.96,
+            "format": "double",
+            "type": "number"
+          },
+          "quantity": { "example": 4, "format": "int32", "type": "integer" },
+          "sequenceNumber": {
+            "description": "Sequence number of the item",
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "type": {
+            "description": "Return or sale item",
+            "enum": ["RETURN", "SALE"],
+            "example": "SALE",
+            "type": "string"
+          }
+        },
+        "required": ["extendedAmount", "itemID", "sequenceNumber", "type"],
+        "title": "LineItemData",
+        "type": "object"
+      },
+      "LinkedTransaction": {
+        "properties": {
+          "linkType": {
+            "enum": ["EXTERNALID", "TRANSACTIONID"],
+            "example": "EXTERNALID",
+            "type": "string"
+          },
+          "linkValue": {
+            "description": "Link to an existing transaction, type of reference is defined by linkType.",
+            "example": "bon_id_123456",
+            "type": "string"
+          }
+        },
+        "required": ["linkType", "linkValue"],
+        "title": "LinkedTransaction",
+        "type": "object"
+      },
+      "Partner": {
+        "properties": {
+          "name": {
+            "description": "name of the partner",
+            "example": "Partner 1",
+            "type": "string"
+          },
+          "partnerId": {
+            "description": "technical Id of the partner",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "Partner",
+        "type": "object"
+      },
+      "Store": {
+        "properties": {
+          "name": {
+            "description": "name of the store",
+            "example": "Store 1",
+            "type": "string"
+          },
+          "storeId": {
+            "description": "technical Id of the store",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "title": "Store",
+        "type": "object"
+      },
+      "TenderItem": {
+        "properties": {
+          "amount": { "example": 19.96, "format": "double", "type": "number" },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "description": "sequence number of the item",
+            "example": 2,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "tenderId": {
+            "description": "External tender name in the third party system",
+            "example": "MASTERCARD",
+            "type": "string"
+          },
+          "tenderType": {
+            "description": "Tender type (Loyalty/Coupon/EC-Card...) in the third party system",
+            "example": "Credit Card",
+            "type": "string"
+          }
+        },
+        "title": "TenderItem",
+        "type": "object"
+      },
+      "TenderItemData": {
+        "properties": {
+          "amount": { "example": 19.96, "format": "double", "type": "number" },
+          "currencyCode": {
+            "description": "Currency code of the line item",
+            "example": "EUR",
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "description": "sequence number of the item",
+            "example": 2,
+            "format": "int32",
+            "type": "integer"
+          },
+          "taxRate": {
+            "description": "Tax rate of the line item",
+            "example": 19,
+            "format": "double",
+            "type": "number"
+          },
+          "tenderId": {
+            "description": "External tender name in the third party system",
+            "example": "Bar",
+            "type": "string"
+          },
+          "tenderType": {
+            "description": "Tender type (Loyalty/Coupon/EC-Card...) in the third party system",
+            "example": "Cash",
+            "type": "string"
+          }
+        },
+        "required": ["amount", "sequenceNumber"],
+        "title": "TenderItemData",
+        "type": "object"
+      },
+      "Transaction": {
+        "properties": {
+          "accountId": {
+            "description": "If transaction is incentivated this will contain the accountId, in case of a merged transaction, this value would correspond the original accountId. Defaults to null if transaction is not incentivated.",
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "amount": {
+            "description": "Amount (of currency) that has been passed to this transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "coalitionPrograms": {
+            "items": {
+              "$ref": "#/components/schemas/CoalitionProgramResponseDto"
+            },
+            "type": "array"
+          },
+          "currencyCode": { "example": "EUR", "type": "string" },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "interactionId": { "example": "ETOS-20001-52-01", "type": "string" },
+          "lineItems": {
+            "items": { "$ref": "#/components/schemas/LineItem" },
+            "type": "array"
+          },
+          "linkedTransaction": {
+            "$ref": "#/components/schemas/LinkedTransaction"
+          },
+          "locked": {
+            "description": "True if valuetime is in the future, otherwise false",
+            "example": false,
+            "type": "boolean"
+          },
+          "partner": { "$ref": "#/components/schemas/Partner" },
+          "pointRelevantAmount": {
+            "description": "Amount (of currency) that has been passed to this transaction",
+            "example": 19.95,
+            "format": "double",
+            "type": "number"
+          },
+          "points": {
+            "description": "Amount (of points) that has been booked by this transaction. For Earn transactions, this amount only includes basic points directly generated from revenue. This does not include any extra points.",
+            "example": 20,
+            "type": "number"
+          },
+          "reason": { "example": "summer action", "type": "string" },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "store": { "$ref": "#/components/schemas/Store" },
+          "taxRate": { "example": 19, "format": "double", "type": "number" },
+          "tenderItems": {
+            "items": { "$ref": "#/components/schemas/TenderItem" },
+            "type": "array"
+          },
+          "transactionId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "description": "Transaction processing mode.",
+            "x-enum-descriptions": {
+              "EARNTRANSACTION": "Create a standard earn transaction.",
+              "PAYWITHPOINTSTRANSACTION": "Create a pay-with-points transaction that reserves account points before publication."
+            },
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "Value date of the transaction. Is in future for locked transactions.",
+            "example": "2019-02-18T13:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "title": "Transaction",
+        "type": "object"
+      },
+      "TransactionData": {
+        "properties": {
+          "amount": { "example": 19.95, "format": "double", "type": "number" },
+          "currencyCode": { "example": "EUR", "type": "string" },
+          "externalId": {
+            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "example": "bon_id_123456",
+            "type": "string"
+          },
+          "lineItems": {
+            "items": { "$ref": "#/components/schemas/LineItemData" },
+            "type": "array"
+          },
+          "linkedTransaction": {
+            "$ref": "#/components/schemas/LinkedTransaction"
+          },
+          "reason": { "example": "This is a ShopName", "type": "string" },
+          "receiptImageData": {
+            "description": "The image resource encoded as Base64 string",
+            "example": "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",
+            "type": "string"
+          },
+          "receiptImageUrl": {
+            "description": "The URI containing the image resource",
+            "example": "https://www.convercus.com/wp-content/uploads/2020/03/convercus-logo-transparent-300x94-02.png",
+            "type": "string"
+          },
+          "taxRate": { "example": 19, "format": "double", "type": "number" },
+          "tenderItems": {
+            "items": { "$ref": "#/components/schemas/TenderItemData" },
+            "type": "array"
+          },
+          "transactionTime": {
+            "description": "Date and time when the transaction is created as ISO-8601.",
+            "example": "2019-02-18T12:45:23.000Z",
+            "type": "string"
+          },
+          "transactionType": {
+            "description": "Transaction processing mode.",
+            "x-enum-descriptions": {
+              "EARNTRANSACTION": "Create a standard earn transaction.",
+              "PAYWITHPOINTSTRANSACTION": "Create a pay-with-points transaction that reserves account points before publication."
+            },
+            "enum": ["EARNTRANSACTION", "PAYWITHPOINTSTRANSACTION"],
+            "example": "EARNTRANSACTION",
+            "type": "string"
+          },
+          "valueTime": {
+            "description": "Value date of the transaction. Is in future for locked transactions as ISO-8601.",
+            "example": "2019-02-18T12:45:23.000Z",
+            "type": "string"
+          }
+        },
+        "required": ["amount", "transactionType"],
+        "title": "TransactionData",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": { "bearerFormat": "JWT", "scheme": "bearer", "type": "http" }
+    }
+  },
+  "info": {
+    "title": "Convercus API",
+    "description": "Manage retail transaction creation, preview, lookup, and filtered reads for Convercus programs. The service validates and rates transactions, enriches responses with cached program context, and publishes transaction events so persistence and downstream projections can converge asynchronously.",
+    "version": "2.0.0"
+  },
+  "security": [{ "Bearer": [] }],
+  "openapi": "3.0.1",
+  "paths": {
+    "/transactions": {
+      "get": {
+        "description": "Return retail transactions for the current program filtered by `externalId`. Partner and store references are hydrated from cached program data before the response is returned.",
+        "operationId": "getTransactions",
+        "parameters": [
+          {
+            "description": "Filter by transaction identifier with EXTERNALID format",
+            "in": "query",
+            "name": "externalId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/Transaction" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Retail transaction response"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "List transactions",
+        "tags": ["Transactions"]
+      },
+      "post": {
+        "description": "Create and rate a retail transaction. When `customTransactionId` is omitted, the service generates one before routing the transaction through rating and publication. If `receiptImageData` is provided, the service uploads it first and rejects decoded payloads larger than 10 MB.",
+        "operationId": "createTransaction",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TransactionData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Transaction" }
+              }
+            },
+            "description": "Retail transaction OK"
+          },
+          "201": { "content": {}, "description": "Created" },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create transaction",
+        "tags": ["Transactions"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/transactions/preview": {
+      "post": {
+        "description": "Validate and rate a retail transaction without publishing the resulting event or persisting the write.",
+        "operationId": "previewTransaction",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TransactionData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Transaction" }
+              }
+            },
+            "description": "Preview ok"
+          },
+          "201": { "content": {}, "description": "Created" },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorInfo" }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Preview transaction",
+        "tags": ["Transactions"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/transactions/{transactionId}": {
+      "get": {
+        "description": "Return a transaction by id and hydrate partner and store references when those ids are present.",
+        "operationId": "getTransaction",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "ID transactionId",
+            "in": "path",
+            "name": "transactionId",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Transaction" }
+              }
+            },
+            "description": "Retail transaction response"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "summary": "Get transaction",
+        "tags": ["Transactions"]
+      }
+    }
+  },
+  "servers": [{ "url": "https://staging.convercus.io/" }],
+  "tags": [
+    {
+      "description": "Create, list, preview, and retrieve retail transactions.",
+      "name": "Transactions"
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": ["Transactions"]
+    }
+  ]
+}

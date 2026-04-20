@@ -1,0 +1,3669 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/newsfeed-service/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "summary": "Health check",
+        "description": "Returns the status of the server and database connection.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "info": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "info": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "tags": [
+          "Service Health"
+        ]
+      }
+    },
+    "/newsfeed-service/posts": {
+      "get": {
+        "operationId": "PostsController_getMany",
+        "summary": "List posts",
+        "description": "Retrieves a paginated list of posts with optional filters for status and search term.",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "orderBy",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "default": "updatedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "DRAFT",
+                "SCHEDULED",
+                "PUBLISHED",
+                "DELETED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPostsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      },
+      "post": {
+        "operationId": "PostsController_createOne",
+        "summary": "Create post",
+        "deprecated": true,
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts Legacy"
+        ],
+        "description": "Legacy post creation endpoint retained for existing clients."
+      }
+    },
+    "/newsfeed-service/posts/{postId}": {
+      "get": {
+        "operationId": "PostsController_getOne",
+        "summary": "Get post",
+        "description": "Retrieves a single post by its ID, including assignment details when available.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      },
+      "patch": {
+        "operationId": "PostsController_updateOne",
+        "summary": "Update post",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts Legacy"
+        ],
+        "description": "Legacy post update endpoint retained for existing clients."
+      },
+      "delete": {
+        "operationId": "PostsController_unpublishOne",
+        "summary": "Delete post",
+        "description": "Marks a post as deleted and cancels linked push notifications when present.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/posts/{postId}/schedule": {
+      "post": {
+        "operationId": "PostsController_scheduleOne",
+        "summary": "Schedule post",
+        "description": "Schedules a post for future publication, rejecting already scheduled, published, deleted, or campaign posts.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchedulePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/posts/{postId}/schedule/delete": {
+      "patch": {
+        "operationId": "PostsController_scheduleOneDeletion",
+        "summary": "Schedule post deletion",
+        "description": "Schedules a post for future deletion when the request is at least five minutes in the future.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchedulePostDeletionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/posts/{postId}/publish": {
+      "post": {
+        "operationId": "PostsController_publishOne",
+        "summary": "Publish post",
+        "description": "Publishes a post immediately and can schedule its expiry at the same time.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-app-timezone",
+            "required": false,
+            "in": "header",
+            "description": "Defaults to 'Europe/Berlin'",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishPostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/posts/{postId}/clone": {
+      "post": {
+        "operationId": "PostsController_cloneOne",
+        "summary": "Clone post",
+        "description": "Creates a new post by duplicating the details of an existing post.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/v2/posts": {
+      "post": {
+        "operationId": "PostsV2Controller_createOne",
+        "summary": "Create post",
+        "description": "Creates a new post with localized content, audience validation, and image upload.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/v2/posts/{postId}": {
+      "patch": {
+        "operationId": "PostsV2Controller_updateOne",
+        "summary": "Update post",
+        "description": "Updates an existing post with new localized content, image, audience, or display details.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Posts"
+        ]
+      }
+    },
+    "/newsfeed-service/posts/{postId}/accounts/batch": {
+      "put": {
+        "operationId": "PostsAssignController_assignMany",
+        "summary": "Assign accounts (batch)",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "pushDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibleFrom",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibleUntil",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "pushNotification",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "pushNotificationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Post Assignments Legacy"
+        ],
+        "description": "Legacy batch assignment endpoint retained for existing clients."
+      },
+      "delete": {
+        "operationId": "PostsAssignController_unassignMany",
+        "summary": "Unassign accounts (batch)",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Post Assignments Legacy"
+        ],
+        "description": "Legacy batch unassignment endpoint retained for existing clients."
+      }
+    },
+    "/newsfeed-service/posts/{postId}/accounts/{accountId}": {
+      "put": {
+        "operationId": "PostsAssignController_assignOne",
+        "summary": "Assign account",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewsAssign"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsAssign"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Post Assignments Legacy"
+        ],
+        "description": "Legacy single-account assignment endpoint retained for existing clients."
+      },
+      "delete": {
+        "operationId": "PostsAssignController_unassignOne",
+        "summary": "Unassign account",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Post Assignments Legacy"
+        ],
+        "description": "Legacy single-account unassignment endpoint retained for existing clients."
+      }
+    },
+    "/newsfeed-service/newsfeeds": {
+      "get": {
+        "operationId": "NewsfeedController_getNewsfeed",
+        "summary": "List newsfeed items",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "lang",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "Filter newsfeed items to receive only the 'type' ones",
+            "schema": {
+              "enum": [
+                "BURN_TRANSACTION",
+                "CHECKOUT",
+                "EARN_TRANSACTION",
+                "POST"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNewsfeedItemDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Newsfeeds Legacy"
+        ],
+        "description": "Legacy newsfeed listing retained for older clients."
+      }
+    },
+    "/newsfeed-service/v2/newsfeeds": {
+      "get": {
+        "operationId": "NewsFeedV2Controller_getNewsFeed",
+        "summary": "List newsfeed items",
+        "description": "Returns a paginated feed that merges published posts with booking-driven messages.",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "lang",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "without_transaction",
+            "required": false,
+            "in": "query",
+            "description": "Include bookings without a transactionId",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "group_by_transaction",
+            "required": false,
+            "in": "query",
+            "description": "Group bookings by transactionId",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "only_earn_transactions",
+            "required": false,
+            "in": "query",
+            "description": "Only include earn bookings",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withPinnedPosts",
+            "required": false,
+            "in": "query",
+            "description": "Show pinned posts at the top",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "Filter newsfeed items to receive only the 'type' ones",
+            "schema": {
+              "enum": [
+                "BURN_TRANSACTION",
+                "CHECKOUT",
+                "EARN_TRANSACTION",
+                "POST"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "custom_properties",
+            "required": false,
+            "in": "query",
+            "description": "Filter newsfeed items by custom properties. Usage: ?custom_properties={name}|{value}|{operator}&custom_properties={name2}|{value2}|{operator2}. Operator can be \"exact\" or \"contains\". Multiple filters use AND logic.",
+            "schema": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNewsfeedItemDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Newsfeeds"
+        ]
+      }
+    },
+    "/newsfeed-service/v2/newsfeeds/{newsFeedItemId}": {
+      "get": {
+        "operationId": "NewsFeedV2Controller_getNewsFeedItem",
+        "summary": "Get newsfeed item",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "newsFeedItemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsfeedItemDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Newsfeeds Legacy"
+        ],
+        "description": "Legacy single-item endpoint retained for older clients."
+      }
+    },
+    "/newsfeed-service/v2/posts/{postId}/accounts/batch": {
+      "post": {
+        "operationId": "PostsAssignV2Controller_assignMany",
+        "summary": "Assign accounts (batch)",
+        "description": "Assigns multiple accounts to a post in a single request.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostAssignBatchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostsAssignV2BatchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2BadRequestBatchError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2NotFoundError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Post Assignments"
+        ]
+      },
+      "delete": {
+        "operationId": "PostsAssignV2Controller_unassignMany",
+        "summary": "Unassign accounts (batch)",
+        "description": "Removes multiple account assignments from a post in one request.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostsAssignV2BatchDeleteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2BadRequestBatchDeleteError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2NotFoundError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Post Assignments"
+        ]
+      }
+    },
+    "/newsfeed-service/v2/posts/{postId}/accounts/{accountId}": {
+      "post": {
+        "operationId": "PostsAssignV2Controller_assignOne",
+        "summary": "Assign account",
+        "description": "Assigns one account to a post.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostAssignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsAssign"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2BadRequestOneError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2NotFoundError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Post Assignments"
+        ]
+      },
+      "put": {
+        "operationId": "PostsAssignV2Controller_assignOneUpdate",
+        "summary": "Update assignment",
+        "description": "Updates an assignment for one account on a post.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostAssignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsAssign"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2BadRequestOneError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2NotFoundError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Post Assignments"
+        ]
+      },
+      "delete": {
+        "operationId": "PostsAssignV2Controller_unassignOne",
+        "summary": "Unassign account",
+        "description": "Removes one account assignment from a post.",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2BadRequestOneDeleteError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostAssignV2NotFoundError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Post Assignments"
+        ]
+      }
+    },
+    "/newsfeed-service/v3/newsfeeds/{newsFeedItemId}": {
+      "get": {
+        "operationId": "NewsFeedV3Controller_getNewsFeedItem",
+        "summary": "Get newsfeed item",
+        "description": "Resolves a single newsfeed item with localized content and account-specific context.",
+        "parameters": [
+          {
+            "name": "newsFeedItemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsfeedItemDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Newsfeeds"
+        ]
+      }
+    },
+    "/newsfeed-service/v1/newsfeed-messages": {
+      "post": {
+        "operationId": "NewsfeedMessageController_createNewsfeedMessage",
+        "summary": "Create newsfeed message",
+        "description": "Creates a booking-driven newsfeed message. CHECKOUT messages require a transactionId.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateNewsFeedMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsFeedMessage"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsFeedMessage"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Newsfeeds"
+        ]
+      }
+    },
+    "/newsfeed-service/target-audiences": {
+      "get": {
+        "operationId": "TargetAudienceController_getMany",
+        "summary": "List audiences",
+        "description": "Retrieves a paginated list of target audiences.",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedTargetAudiencesDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      },
+      "post": {
+        "operationId": "TargetAudienceController_createOne",
+        "summary": "Create audience",
+        "description": "Creates a new target audience definition.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTargetAudienceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAudience"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      }
+    },
+    "/newsfeed-service/target-audiences/{targetAudienceId}": {
+      "get": {
+        "operationId": "TargetAudienceController_getOne",
+        "summary": "Get audience",
+        "description": "Retrieves a target audience by its ID.",
+        "parameters": [
+          {
+            "name": "targetAudienceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAudience"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      },
+      "patch": {
+        "operationId": "TargetAudienceController_updateOne",
+        "summary": "Update audience",
+        "description": "Updates an existing target audience by its ID.",
+        "parameters": [
+          {
+            "name": "targetAudienceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTargetAudienceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAudience"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      },
+      "delete": {
+        "operationId": "TargetAudienceController_deleteOne",
+        "summary": "Delete audience",
+        "description": "Deletes a target audience by its ID.",
+        "parameters": [
+          {
+            "name": "targetAudienceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAudience"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      }
+    },
+    "/newsfeed-service/target-audiences/accounts": {
+      "post": {
+        "operationId": "TargetAudienceController_getTargetAudienceAccounts",
+        "summary": "Resolve audience accounts",
+        "description": "Returns account IDs associated with a coupon-backed audience definition. Fully coupon-less and partner-only definitions are not implemented.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTargetAudienceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      }
+    },
+    "/newsfeed-service/target-audiences/validate": {
+      "post": {
+        "operationId": "TargetAudienceController_validateTargetAudience",
+        "summary": "Validate audience",
+        "description": "Checks whether the supplied target audience references valid coupons and partners.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTargetAudienceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Target Audiences"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Newsfeed Service",
+    "description": "Manage editorial posts, campaign assignments, target audiences, and newsfeed content for the Convercus user app. The service combines MongoDB writes and reads with Redis caching, BullMQ scheduling, Kafka-fed booking projections, and optional push-notification side effects for published posts and assignments.",
+    "version": "1.0.31504",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Posts",
+      "description": "Create, retrieve, update, publish, schedule, clone, and delete editorial posts."
+    },
+    {
+      "name": "Post Assignments",
+      "description": "Assign and unassign posts to individual accounts or batches, including assignment payloads and push-notification side effects."
+    },
+    {
+      "name": "Newsfeeds",
+      "description": "Read end-user newsfeed items and create booking-driven feed messages."
+    },
+    {
+      "name": "Target Audiences",
+      "description": "Create, validate, inspect, update, and delete target audience definitions used by campaign posts."
+    },
+    {
+      "name": "Service Health",
+      "description": "Check the service and database health status."
+    },
+    {
+      "name": "Posts Legacy",
+      "description": "Superseded post operations kept visible for existing integrators."
+    },
+    {
+      "name": "Post Assignments Legacy",
+      "description": "Superseded post assignment operations kept visible for existing integrators."
+    },
+    {
+      "name": "Newsfeeds Legacy",
+      "description": "Superseded newsfeed operations kept visible for existing integrators."
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "I18nFieldDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "content"
+        ]
+      },
+      "CustomPropertyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Property name",
+            "example": "category"
+          },
+          "value": {
+            "type": "string",
+            "description": "Property value",
+            "example": "announcement"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      },
+      "NestedAudienceDto": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string"
+          },
+          "partnerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "program"
+        ]
+      },
+      "PostDto": {
+        "type": "object",
+        "properties": {
+          "i18nFields": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/I18nFieldDto"
+            }
+          },
+          "audience": {
+            "$ref": "#/components/schemas/NestedAudienceDto"
+          },
+          "type": {
+            "enum": [
+              "PUBLIC",
+              "CAMPAIGN"
+            ],
+            "type": "string"
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customProperties": {
+            "description": "Array of custom properties with name-value pairs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomPropertyDto"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "imagePath": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "PUBLIC",
+              "CAMPAIGN"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "DRAFT",
+              "SCHEDULED",
+              "PUBLISHED",
+              "DELETED"
+            ],
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          },
+          "pushNotificationId": {
+            "type": "string"
+          },
+          "visibleFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "title"
+        ]
+      },
+      "PaginatedPostsDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostDto"
+            }
+          },
+          "count": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "data",
+          "count",
+          "total",
+          "page",
+          "pageCount"
+        ]
+      },
+      "UpdatePostDto": {
+        "type": "object",
+        "properties": {
+          "i18nFields": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/I18nFieldDto"
+            }
+          },
+          "audience": {
+            "$ref": "#/components/schemas/NestedAudienceDto"
+          },
+          "type": {
+            "enum": [
+              "PUBLIC",
+              "CAMPAIGN"
+            ],
+            "type": "string"
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "customProperties": {
+            "description": "Array of custom properties with name-value pairs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomPropertyDto"
+            }
+          },
+          "base64Image": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "i18nFields",
+          "audience",
+          "type"
+        ]
+      },
+      "CreatePostDto": {
+        "type": "object",
+        "properties": {
+          "i18nFields": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/I18nFieldDto"
+            }
+          },
+          "audience": {
+            "$ref": "#/components/schemas/NestedAudienceDto"
+          },
+          "type": {
+            "enum": [
+              "PUBLIC",
+              "CAMPAIGN"
+            ],
+            "type": "string"
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "customProperties": {
+            "description": "Array of custom properties with name-value pairs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomPropertyDto"
+            }
+          },
+          "base64Image": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "i18nFields",
+          "audience",
+          "type",
+          "base64Image"
+        ]
+      },
+      "SchedulePostDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "PUBLIC",
+              "CAMPAIGN"
+            ],
+            "type": "string"
+          },
+          "publishDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiryDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "timezone": {
+            "enum": [
+              "Africa/Abidjan",
+              "Africa/Accra",
+              "Africa/Algiers",
+              "Africa/Bissau",
+              "Africa/Cairo",
+              "Africa/Casablanca",
+              "Africa/Ceuta",
+              "Africa/El_Aaiun",
+              "Africa/Johannesburg",
+              "Africa/Juba",
+              "Africa/Khartoum",
+              "Africa/Lagos",
+              "Africa/Maputo",
+              "Africa/Monrovia",
+              "Africa/Nairobi",
+              "Africa/Ndjamena",
+              "Africa/Sao_Tome",
+              "Africa/Tripoli",
+              "Africa/Tunis",
+              "Africa/Windhoek",
+              "America/Adak",
+              "America/Anchorage",
+              "America/Araguaina",
+              "America/Argentina/Buenos_Aires",
+              "America/Argentina/Catamarca",
+              "America/Argentina/Cordoba",
+              "America/Argentina/Jujuy",
+              "America/Argentina/La_Rioja",
+              "America/Argentina/Mendoza",
+              "America/Argentina/Rio_Gallegos",
+              "America/Argentina/Salta",
+              "America/Argentina/San_Juan",
+              "America/Argentina/San_Luis",
+              "America/Argentina/Tucuman",
+              "America/Argentina/Ushuaia",
+              "America/Asuncion",
+              "America/Atikokan",
+              "America/Bahia_Banderas",
+              "America/Bahia",
+              "America/Barbados",
+              "America/Belem",
+              "America/Belize",
+              "America/Blanc-Sablon",
+              "America/Boa_Vista",
+              "America/Bogota",
+              "America/Boise",
+              "America/Cambridge_Bay",
+              "America/Campo_Grande",
+              "America/Cancun",
+              "America/Caracas",
+              "America/Cayenne",
+              "America/Chicago",
+              "America/Chihuahua",
+              "America/Costa_Rica",
+              "America/Creston",
+              "America/Cuiaba",
+              "America/Curacao",
+              "America/Danmarkshavn",
+              "America/Dawson_Creek",
+              "America/Dawson",
+              "America/Denver",
+              "America/Detroit",
+              "America/Edmonton",
+              "America/Eirunepe",
+              "America/El_Salvador",
+              "America/Fort_Nelson",
+              "America/Fortaleza",
+              "America/Glace_Bay",
+              "America/Godthab",
+              "America/Goose_Bay",
+              "America/Grand_Turk",
+              "America/Guatemala",
+              "America/Guayaquil",
+              "America/Guyana",
+              "America/Halifax",
+              "America/Havana",
+              "America/Hermosillo",
+              "America/Indiana/Indianapolis",
+              "America/Indiana/Knox",
+              "America/Indiana/Marengo",
+              "America/Indiana/Petersburg",
+              "America/Indiana/Tell_City",
+              "America/Indiana/Vevay",
+              "America/Indiana/Vincennes",
+              "America/Indiana/Winamac",
+              "America/Inuvik",
+              "America/Iqaluit",
+              "America/Jamaica",
+              "America/Juneau",
+              "America/Kentucky/Louisville",
+              "America/Kentucky/Monticello",
+              "America/La_Paz",
+              "America/Lima",
+              "America/Los_Angeles",
+              "America/Maceio",
+              "America/Managua",
+              "America/Manaus",
+              "America/Martinique",
+              "America/Matamoros",
+              "America/Mazatlan",
+              "America/Menominee",
+              "America/Merida",
+              "America/Metlakatla",
+              "America/Mexico_City",
+              "America/Miquelon",
+              "America/Moncton",
+              "America/Monterrey",
+              "America/Montevideo",
+              "America/Nassau",
+              "America/New_York",
+              "America/Nipigon",
+              "America/Nome",
+              "America/Noronha",
+              "America/North_Dakota/Beulah",
+              "America/North_Dakota/Center",
+              "America/North_Dakota/New_Salem",
+              "America/Ojinaga",
+              "America/Panama",
+              "America/Pangnirtung",
+              "America/Paramaribo",
+              "America/Phoenix",
+              "America/Port_of_Spain",
+              "America/Port-au-Prince",
+              "America/Porto_Velho",
+              "America/Puerto_Rico",
+              "America/Punta_Arenas",
+              "America/Rainy_River",
+              "America/Rankin_Inlet",
+              "America/Recife",
+              "America/Regina",
+              "America/Resolute",
+              "America/Rio_Branco",
+              "America/Santarem",
+              "America/Santiago",
+              "America/Santo_Domingo",
+              "America/Sao_Paulo",
+              "America/Scoresbysund",
+              "America/Sitka",
+              "America/St_Johns",
+              "America/Swift_Current",
+              "America/Tegucigalpa",
+              "America/Thule",
+              "America/Thunder_Bay",
+              "America/Tijuana",
+              "America/Toronto",
+              "America/Vancouver",
+              "America/Whitehorse",
+              "America/Winnipeg",
+              "America/Yakutat",
+              "America/Yellowknife",
+              "Antarctica/Casey",
+              "Antarctica/Davis",
+              "Antarctica/DumontDUrville",
+              "Antarctica/Macquarie",
+              "Antarctica/Mawson",
+              "Antarctica/Palmer",
+              "Antarctica/Rothera",
+              "Antarctica/Syowa",
+              "Antarctica/Troll",
+              "Antarctica/Vostok",
+              "Asia/Almaty",
+              "Asia/Amman",
+              "Asia/Anadyr",
+              "Asia/Aqtau",
+              "Asia/Aqtobe",
+              "Asia/Ashgabat",
+              "Asia/Atyrau",
+              "Asia/Baghdad",
+              "Asia/Baku",
+              "Asia/Bangkok",
+              "Asia/Barnaul",
+              "Asia/Beirut",
+              "Asia/Bishkek",
+              "Asia/Brunei",
+              "Asia/Chita",
+              "Asia/Choibalsan",
+              "Asia/Colombo",
+              "Asia/Damascus",
+              "Asia/Dhaka",
+              "Asia/Dili",
+              "Asia/Dubai",
+              "Asia/Dushanbe",
+              "Asia/Famagusta",
+              "Asia/Gaza",
+              "Asia/Hebron",
+              "Asia/Ho_Chi_Minh",
+              "Asia/Hong_Kong",
+              "Asia/Hovd",
+              "Asia/Irkutsk",
+              "Asia/Jakarta",
+              "Asia/Jayapura",
+              "Asia/Jerusalem",
+              "Asia/Kabul",
+              "Asia/Kamchatka",
+              "Asia/Karachi",
+              "Asia/Kathmandu",
+              "Asia/Khandyga",
+              "Asia/Kolkata",
+              "Asia/Krasnoyarsk",
+              "Asia/Kuala_Lumpur",
+              "Asia/Kuching",
+              "Asia/Macau",
+              "Asia/Magadan",
+              "Asia/Makassar",
+              "Asia/Manila",
+              "Asia/Nicosia",
+              "Asia/Novokuznetsk",
+              "Asia/Novosibirsk",
+              "Asia/Omsk",
+              "Asia/Oral",
+              "Asia/Pontianak",
+              "Asia/Pyongyang",
+              "Asia/Qatar",
+              "Asia/Qostanay",
+              "Asia/Qyzylorda",
+              "Asia/Riyadh",
+              "Asia/Sakhalin",
+              "Asia/Samarkand",
+              "Asia/Seoul",
+              "Asia/Shanghai",
+              "Asia/Singapore",
+              "Asia/Srednekolymsk",
+              "Asia/Taipei",
+              "Asia/Tashkent",
+              "Asia/Tbilisi",
+              "Asia/Tehran",
+              "Asia/Thimphu",
+              "Asia/Tokyo",
+              "Asia/Tomsk",
+              "Asia/Ulaanbaatar",
+              "Asia/Urumqi",
+              "Asia/Ust-Nera",
+              "Asia/Vladivostok",
+              "Asia/Yakutsk",
+              "Asia/Yangon",
+              "Asia/Yekaterinburg",
+              "Asia/Yerevan",
+              "Atlantic/Azores",
+              "Atlantic/Bermuda",
+              "Atlantic/Canary",
+              "Atlantic/Cape_Verde",
+              "Atlantic/Faroe",
+              "Atlantic/Madeira",
+              "Atlantic/Reykjavik",
+              "Atlantic/South_Georgia",
+              "Atlantic/Stanley",
+              "Australia/Adelaide",
+              "Australia/Brisbane",
+              "Australia/Broken_Hill",
+              "Australia/Currie",
+              "Australia/Darwin",
+              "Australia/Eucla",
+              "Australia/Hobart",
+              "Australia/Lindeman",
+              "Australia/Lord_Howe",
+              "Australia/Melbourne",
+              "Australia/Perth",
+              "Australia/Sydney",
+              "Europe/Amsterdam",
+              "Europe/Andorra",
+              "Europe/Astrakhan",
+              "Europe/Athens",
+              "Europe/Belgrade",
+              "Europe/Berlin",
+              "Europe/Brussels",
+              "Europe/Bucharest",
+              "Europe/Budapest",
+              "Europe/Chisinau",
+              "Europe/Copenhagen",
+              "Europe/Dublin",
+              "Europe/Gibraltar",
+              "Europe/Helsinki",
+              "Europe/Istanbul",
+              "Europe/Kaliningrad",
+              "Europe/Kiev",
+              "Europe/Kirov",
+              "Europe/Lisbon",
+              "Europe/London",
+              "Europe/Luxembourg",
+              "Europe/Madrid",
+              "Europe/Malta",
+              "Europe/Minsk",
+              "Europe/Monaco",
+              "Europe/Moscow",
+              "Europe/Oslo",
+              "Europe/Paris",
+              "Europe/Prague",
+              "Europe/Riga",
+              "Europe/Rome",
+              "Europe/Samara",
+              "Europe/Saratov",
+              "Europe/Simferopol",
+              "Europe/Sofia",
+              "Europe/Stockholm",
+              "Europe/Tallinn",
+              "Europe/Tirane",
+              "Europe/Ulyanovsk",
+              "Europe/Uzhgorod",
+              "Europe/Vienna",
+              "Europe/Vilnius",
+              "Europe/Volgograd",
+              "Europe/Warsaw",
+              "Europe/Zaporozhye",
+              "Europe/Zurich",
+              "Indian/Chagos",
+              "Indian/Christmas",
+              "Indian/Cocos",
+              "Indian/Kerguelen",
+              "Indian/Mahe",
+              "Indian/Maldives",
+              "Indian/Mauritius",
+              "Indian/Reunion",
+              "Pacific/Apia",
+              "Pacific/Auckland",
+              "Pacific/Bougainville",
+              "Pacific/Chatham",
+              "Pacific/Chuuk",
+              "Pacific/Easter",
+              "Pacific/Efate",
+              "Pacific/Enderbury",
+              "Pacific/Fakaofo",
+              "Pacific/Fiji",
+              "Pacific/Funafuti",
+              "Pacific/Galapagos",
+              "Pacific/Gambier",
+              "Pacific/Guadalcanal",
+              "Pacific/Guam",
+              "Pacific/Honolulu",
+              "Pacific/Kiritimati",
+              "Pacific/Kosrae",
+              "Pacific/Kwajalein",
+              "Pacific/Majuro",
+              "Pacific/Marquesas",
+              "Pacific/Nauru",
+              "Pacific/Niue",
+              "Pacific/Norfolk",
+              "Pacific/Noumea",
+              "Pacific/Pago_Pago",
+              "Pacific/Palau",
+              "Pacific/Pitcairn",
+              "Pacific/Pohnpei",
+              "Pacific/Port_Moresby",
+              "Pacific/Rarotonga",
+              "Pacific/Tahiti",
+              "Pacific/Tarawa",
+              "Pacific/Tongatapu",
+              "Pacific/Wake",
+              "Pacific/Wallis",
+              "utc"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomPropertyDto"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "publishDate",
+          "timezone"
+        ]
+      },
+      "SchedulePostDeletionDto": {
+        "type": "object",
+        "properties": {
+          "deletionDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "timezone": {
+            "enum": [
+              "Africa/Abidjan",
+              "Africa/Accra",
+              "Africa/Algiers",
+              "Africa/Bissau",
+              "Africa/Cairo",
+              "Africa/Casablanca",
+              "Africa/Ceuta",
+              "Africa/El_Aaiun",
+              "Africa/Johannesburg",
+              "Africa/Juba",
+              "Africa/Khartoum",
+              "Africa/Lagos",
+              "Africa/Maputo",
+              "Africa/Monrovia",
+              "Africa/Nairobi",
+              "Africa/Ndjamena",
+              "Africa/Sao_Tome",
+              "Africa/Tripoli",
+              "Africa/Tunis",
+              "Africa/Windhoek",
+              "America/Adak",
+              "America/Anchorage",
+              "America/Araguaina",
+              "America/Argentina/Buenos_Aires",
+              "America/Argentina/Catamarca",
+              "America/Argentina/Cordoba",
+              "America/Argentina/Jujuy",
+              "America/Argentina/La_Rioja",
+              "America/Argentina/Mendoza",
+              "America/Argentina/Rio_Gallegos",
+              "America/Argentina/Salta",
+              "America/Argentina/San_Juan",
+              "America/Argentina/San_Luis",
+              "America/Argentina/Tucuman",
+              "America/Argentina/Ushuaia",
+              "America/Asuncion",
+              "America/Atikokan",
+              "America/Bahia_Banderas",
+              "America/Bahia",
+              "America/Barbados",
+              "America/Belem",
+              "America/Belize",
+              "America/Blanc-Sablon",
+              "America/Boa_Vista",
+              "America/Bogota",
+              "America/Boise",
+              "America/Cambridge_Bay",
+              "America/Campo_Grande",
+              "America/Cancun",
+              "America/Caracas",
+              "America/Cayenne",
+              "America/Chicago",
+              "America/Chihuahua",
+              "America/Costa_Rica",
+              "America/Creston",
+              "America/Cuiaba",
+              "America/Curacao",
+              "America/Danmarkshavn",
+              "America/Dawson_Creek",
+              "America/Dawson",
+              "America/Denver",
+              "America/Detroit",
+              "America/Edmonton",
+              "America/Eirunepe",
+              "America/El_Salvador",
+              "America/Fort_Nelson",
+              "America/Fortaleza",
+              "America/Glace_Bay",
+              "America/Godthab",
+              "America/Goose_Bay",
+              "America/Grand_Turk",
+              "America/Guatemala",
+              "America/Guayaquil",
+              "America/Guyana",
+              "America/Halifax",
+              "America/Havana",
+              "America/Hermosillo",
+              "America/Indiana/Indianapolis",
+              "America/Indiana/Knox",
+              "America/Indiana/Marengo",
+              "America/Indiana/Petersburg",
+              "America/Indiana/Tell_City",
+              "America/Indiana/Vevay",
+              "America/Indiana/Vincennes",
+              "America/Indiana/Winamac",
+              "America/Inuvik",
+              "America/Iqaluit",
+              "America/Jamaica",
+              "America/Juneau",
+              "America/Kentucky/Louisville",
+              "America/Kentucky/Monticello",
+              "America/La_Paz",
+              "America/Lima",
+              "America/Los_Angeles",
+              "America/Maceio",
+              "America/Managua",
+              "America/Manaus",
+              "America/Martinique",
+              "America/Matamoros",
+              "America/Mazatlan",
+              "America/Menominee",
+              "America/Merida",
+              "America/Metlakatla",
+              "America/Mexico_City",
+              "America/Miquelon",
+              "America/Moncton",
+              "America/Monterrey",
+              "America/Montevideo",
+              "America/Nassau",
+              "America/New_York",
+              "America/Nipigon",
+              "America/Nome",
+              "America/Noronha",
+              "America/North_Dakota/Beulah",
+              "America/North_Dakota/Center",
+              "America/North_Dakota/New_Salem",
+              "America/Ojinaga",
+              "America/Panama",
+              "America/Pangnirtung",
+              "America/Paramaribo",
+              "America/Phoenix",
+              "America/Port_of_Spain",
+              "America/Port-au-Prince",
+              "America/Porto_Velho",
+              "America/Puerto_Rico",
+              "America/Punta_Arenas",
+              "America/Rainy_River",
+              "America/Rankin_Inlet",
+              "America/Recife",
+              "America/Regina",
+              "America/Resolute",
+              "America/Rio_Branco",
+              "America/Santarem",
+              "America/Santiago",
+              "America/Santo_Domingo",
+              "America/Sao_Paulo",
+              "America/Scoresbysund",
+              "America/Sitka",
+              "America/St_Johns",
+              "America/Swift_Current",
+              "America/Tegucigalpa",
+              "America/Thule",
+              "America/Thunder_Bay",
+              "America/Tijuana",
+              "America/Toronto",
+              "America/Vancouver",
+              "America/Whitehorse",
+              "America/Winnipeg",
+              "America/Yakutat",
+              "America/Yellowknife",
+              "Antarctica/Casey",
+              "Antarctica/Davis",
+              "Antarctica/DumontDUrville",
+              "Antarctica/Macquarie",
+              "Antarctica/Mawson",
+              "Antarctica/Palmer",
+              "Antarctica/Rothera",
+              "Antarctica/Syowa",
+              "Antarctica/Troll",
+              "Antarctica/Vostok",
+              "Asia/Almaty",
+              "Asia/Amman",
+              "Asia/Anadyr",
+              "Asia/Aqtau",
+              "Asia/Aqtobe",
+              "Asia/Ashgabat",
+              "Asia/Atyrau",
+              "Asia/Baghdad",
+              "Asia/Baku",
+              "Asia/Bangkok",
+              "Asia/Barnaul",
+              "Asia/Beirut",
+              "Asia/Bishkek",
+              "Asia/Brunei",
+              "Asia/Chita",
+              "Asia/Choibalsan",
+              "Asia/Colombo",
+              "Asia/Damascus",
+              "Asia/Dhaka",
+              "Asia/Dili",
+              "Asia/Dubai",
+              "Asia/Dushanbe",
+              "Asia/Famagusta",
+              "Asia/Gaza",
+              "Asia/Hebron",
+              "Asia/Ho_Chi_Minh",
+              "Asia/Hong_Kong",
+              "Asia/Hovd",
+              "Asia/Irkutsk",
+              "Asia/Jakarta",
+              "Asia/Jayapura",
+              "Asia/Jerusalem",
+              "Asia/Kabul",
+              "Asia/Kamchatka",
+              "Asia/Karachi",
+              "Asia/Kathmandu",
+              "Asia/Khandyga",
+              "Asia/Kolkata",
+              "Asia/Krasnoyarsk",
+              "Asia/Kuala_Lumpur",
+              "Asia/Kuching",
+              "Asia/Macau",
+              "Asia/Magadan",
+              "Asia/Makassar",
+              "Asia/Manila",
+              "Asia/Nicosia",
+              "Asia/Novokuznetsk",
+              "Asia/Novosibirsk",
+              "Asia/Omsk",
+              "Asia/Oral",
+              "Asia/Pontianak",
+              "Asia/Pyongyang",
+              "Asia/Qatar",
+              "Asia/Qostanay",
+              "Asia/Qyzylorda",
+              "Asia/Riyadh",
+              "Asia/Sakhalin",
+              "Asia/Samarkand",
+              "Asia/Seoul",
+              "Asia/Shanghai",
+              "Asia/Singapore",
+              "Asia/Srednekolymsk",
+              "Asia/Taipei",
+              "Asia/Tashkent",
+              "Asia/Tbilisi",
+              "Asia/Tehran",
+              "Asia/Thimphu",
+              "Asia/Tokyo",
+              "Asia/Tomsk",
+              "Asia/Ulaanbaatar",
+              "Asia/Urumqi",
+              "Asia/Ust-Nera",
+              "Asia/Vladivostok",
+              "Asia/Yakutsk",
+              "Asia/Yangon",
+              "Asia/Yekaterinburg",
+              "Asia/Yerevan",
+              "Atlantic/Azores",
+              "Atlantic/Bermuda",
+              "Atlantic/Canary",
+              "Atlantic/Cape_Verde",
+              "Atlantic/Faroe",
+              "Atlantic/Madeira",
+              "Atlantic/Reykjavik",
+              "Atlantic/South_Georgia",
+              "Atlantic/Stanley",
+              "Australia/Adelaide",
+              "Australia/Brisbane",
+              "Australia/Broken_Hill",
+              "Australia/Currie",
+              "Australia/Darwin",
+              "Australia/Eucla",
+              "Australia/Hobart",
+              "Australia/Lindeman",
+              "Australia/Lord_Howe",
+              "Australia/Melbourne",
+              "Australia/Perth",
+              "Australia/Sydney",
+              "Europe/Amsterdam",
+              "Europe/Andorra",
+              "Europe/Astrakhan",
+              "Europe/Athens",
+              "Europe/Belgrade",
+              "Europe/Berlin",
+              "Europe/Brussels",
+              "Europe/Bucharest",
+              "Europe/Budapest",
+              "Europe/Chisinau",
+              "Europe/Copenhagen",
+              "Europe/Dublin",
+              "Europe/Gibraltar",
+              "Europe/Helsinki",
+              "Europe/Istanbul",
+              "Europe/Kaliningrad",
+              "Europe/Kiev",
+              "Europe/Kirov",
+              "Europe/Lisbon",
+              "Europe/London",
+              "Europe/Luxembourg",
+              "Europe/Madrid",
+              "Europe/Malta",
+              "Europe/Minsk",
+              "Europe/Monaco",
+              "Europe/Moscow",
+              "Europe/Oslo",
+              "Europe/Paris",
+              "Europe/Prague",
+              "Europe/Riga",
+              "Europe/Rome",
+              "Europe/Samara",
+              "Europe/Saratov",
+              "Europe/Simferopol",
+              "Europe/Sofia",
+              "Europe/Stockholm",
+              "Europe/Tallinn",
+              "Europe/Tirane",
+              "Europe/Ulyanovsk",
+              "Europe/Uzhgorod",
+              "Europe/Vienna",
+              "Europe/Vilnius",
+              "Europe/Volgograd",
+              "Europe/Warsaw",
+              "Europe/Zaporozhye",
+              "Europe/Zurich",
+              "Indian/Chagos",
+              "Indian/Christmas",
+              "Indian/Cocos",
+              "Indian/Kerguelen",
+              "Indian/Mahe",
+              "Indian/Maldives",
+              "Indian/Mauritius",
+              "Indian/Reunion",
+              "Pacific/Apia",
+              "Pacific/Auckland",
+              "Pacific/Bougainville",
+              "Pacific/Chatham",
+              "Pacific/Chuuk",
+              "Pacific/Easter",
+              "Pacific/Efate",
+              "Pacific/Enderbury",
+              "Pacific/Fakaofo",
+              "Pacific/Fiji",
+              "Pacific/Funafuti",
+              "Pacific/Galapagos",
+              "Pacific/Gambier",
+              "Pacific/Guadalcanal",
+              "Pacific/Guam",
+              "Pacific/Honolulu",
+              "Pacific/Kiritimati",
+              "Pacific/Kosrae",
+              "Pacific/Kwajalein",
+              "Pacific/Majuro",
+              "Pacific/Marquesas",
+              "Pacific/Nauru",
+              "Pacific/Niue",
+              "Pacific/Norfolk",
+              "Pacific/Noumea",
+              "Pacific/Pago_Pago",
+              "Pacific/Palau",
+              "Pacific/Pitcairn",
+              "Pacific/Pohnpei",
+              "Pacific/Port_Moresby",
+              "Pacific/Rarotonga",
+              "Pacific/Tahiti",
+              "Pacific/Tarawa",
+              "Pacific/Tongatapu",
+              "Pacific/Wake",
+              "Pacific/Wallis",
+              "utc"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "timezone"
+        ]
+      },
+      "PublishPostDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "PUBLIC",
+              "CAMPAIGN"
+            ],
+            "type": "string"
+          },
+          "expiryDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomPropertyDto"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "NewsAssign": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "object",
+            "example": {
+              "de": {
+                "var1": "var1_de_value",
+                "var2": "var2_de_value",
+                "var3": "var3_de_value"
+              },
+              "en": {
+                "var1": "var1_en_value",
+                "var2": "var2_en_value",
+                "var3": "var3_en_value"
+              },
+              "fr": {
+                "var1": "var1_fr_value",
+                "var2": "var2_fr_value",
+                "var3": "var3_fr_value"
+              }
+            }
+          },
+          "pushDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          },
+          "pushNotificationId": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountCouponV2I18nFieldsDto": {
+        "type": "object",
+        "properties": {
+          "bookingText": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "subTitle": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bookingText",
+          "description",
+          "subTitle",
+          "title"
+        ]
+      },
+      "ImageDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "path",
+          "tags"
+        ]
+      },
+      "AccountCouponDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "usageType": {
+            "type": "string",
+            "enum": [
+              "CAMPAIGN",
+              "DISCOUNT",
+              "EXTRAPOINT",
+              "INCENTIVE",
+              "MULTIPLIER",
+              "REWARD"
+            ]
+          },
+          "couponValue": {
+            "type": "number"
+          },
+          "accountCouponId": {
+            "type": "string"
+          },
+          "redeemable": {
+            "type": "boolean"
+          },
+          "activation": {
+            "type": "object"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImageDto"
+            }
+          },
+          "i18nFields": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AccountCouponV2I18nFieldsDto"
+            }
+          },
+          "date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "complete": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "_id",
+          "couponId",
+          "usageType",
+          "couponValue",
+          "images",
+          "i18nFields",
+          "date",
+          "complete"
+        ]
+      },
+      "NewsfeedItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "BURN_TRANSACTION",
+              "CHECKOUT",
+              "EARN_TRANSACTION",
+              "POST"
+            ],
+            "type": "string"
+          },
+          "coupons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountCouponDto"
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "additionalProperties": {
+            "type": "object"
+          },
+          "customProperties": {
+            "description": "Array of custom properties with name-value pairs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomPropertyDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "coupons",
+          "title",
+          "description",
+          "date",
+          "imageUrl"
+        ]
+      },
+      "PaginatedNewsfeedItemDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewsfeedItemDto"
+            }
+          },
+          "count": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "data",
+          "count",
+          "total",
+          "page",
+          "pageCount"
+        ]
+      },
+      "PostAssignBatchListDto": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "accountId"
+        ]
+      },
+      "PostAssignBatchDto": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostAssignBatchListDto"
+            }
+          },
+          "pushDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "list"
+        ]
+      },
+      "PostsAssignV2BatchResponse": {
+        "type": "object",
+        "properties": {
+          "inserted": {
+            "type": "number"
+          },
+          "errors": {
+            "example": [
+              "Account <accountId> already assigned"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "inserted",
+          "errors"
+        ]
+      },
+      "PostAssignV2BadRequestBatchError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "Bad Request"
+            ]
+          },
+          "statusCode": {
+            "type": "number",
+            "enum": [
+              400
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "Cannot process more than one million accounts in the same batch",
+              "PushDate must be greater than visibleFrom",
+              "PushDate must be smaller than visibleUntil",
+              "VisibleUntil must be greater than visibleFrom",
+              "The requested news is not CAMPAIGN",
+              "News with status 'Draft' or 'Deleted' cannot be assigned"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "statusCode",
+          "message"
+        ]
+      },
+      "PostAssignV2NotFoundError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "Not Found"
+            ]
+          },
+          "statusCode": {
+            "type": "number",
+            "enum": [
+              404
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "News with id <postId> does not exist for program <program>"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "statusCode",
+          "message"
+        ]
+      },
+      "PostsAssignV2BatchDeleteResponse": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "deleted"
+        ]
+      },
+      "PostAssignV2BadRequestBatchDeleteError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "Bad Request"
+            ]
+          },
+          "statusCode": {
+            "type": "number",
+            "enum": [
+              400
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "Cannot process more than one million accounts in the same batch"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "statusCode",
+          "message"
+        ]
+      },
+      "PostAssignDto": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "object",
+            "example": {
+              "de": {
+                "var1": "var1_de_value",
+                "var2": "var2_de_value",
+                "var3": "var3_de_value"
+              },
+              "en": {
+                "var1": "var1_en_value",
+                "var2": "var2_en_value",
+                "var3": "var3_en_value"
+              },
+              "fr": {
+                "var1": "var1_fr_value",
+                "var2": "var2_fr_value",
+                "var3": "var3_fr_value"
+              }
+            }
+          },
+          "pushDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PostAssignV2BadRequestOneError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "Bad Request"
+            ]
+          },
+          "statusCode": {
+            "type": "number",
+            "enum": [
+              400
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "PushDate must be greater than visibleFrom",
+              "PushDate must be smaller than visibleUntil",
+              "VisibleUntil must be greater than visibleFrom",
+              "The requested news is not CAMPAIGN",
+              "News with status 'Draft' or 'Deleted' cannot be assigned"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "statusCode",
+          "message"
+        ]
+      },
+      "PostAssignV2BadRequestOneDeleteError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "Bad Request"
+            ]
+          },
+          "statusCode": {
+            "type": "number",
+            "enum": [
+              400
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "The requested news is not CAMPAIGN",
+              "News with status 'Draft' or 'Deleted' cannot be assigned"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "statusCode",
+          "message"
+        ]
+      },
+      "CreateNewsFeedMessageDto": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "BURN_TRANSACTION",
+              "CHECKOUT",
+              "EARN_TRANSACTION",
+              "POST"
+            ],
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "title": {
+            "type": "number"
+          },
+          "content": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "accountId",
+          "date",
+          "program",
+          "type",
+          "title",
+          "content"
+        ]
+      },
+      "NewsFeedMessage": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "BURN_TRANSACTION",
+              "CHECKOUT",
+              "EARN_TRANSACTION",
+              "POST"
+            ]
+          },
+          "i18nFields": {
+            "type": "object"
+          },
+          "coupons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountCouponDto"
+            }
+          },
+          "additionalProperties": {
+            "type": "object"
+          },
+          "date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_id",
+          "accountId",
+          "program",
+          "type",
+          "i18nFields",
+          "coupons",
+          "additionalProperties",
+          "date",
+          "image"
+        ]
+      },
+      "TargetAudience": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "partnerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "program"
+        ]
+      },
+      "PaginatedTargetAudiencesDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TargetAudience"
+            }
+          },
+          "count": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "data",
+          "count",
+          "total",
+          "page",
+          "pageCount"
+        ]
+      },
+      "CreateTargetAudienceDto": {
+        "type": "object",
+        "properties": {
+          "partnerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "UpdateTargetAudienceDto": {
+        "type": "object",
+        "properties": {
+          "partnerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "couponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": [
+        "Posts",
+        "Post Assignments",
+        "Newsfeeds",
+        "Target Audiences",
+        "Service Health"
+      ]
+    },
+    {
+      "name": "Legacy",
+      "tags": [
+        "Posts Legacy",
+        "Post Assignments Legacy",
+        "Newsfeeds Legacy"
+      ]
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ]
+}

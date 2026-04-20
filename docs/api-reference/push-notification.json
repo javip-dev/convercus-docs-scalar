@@ -1,0 +1,920 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/push-notification-service/health": {
+      "get": {
+        "description": "Checks database readiness for the service.",
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "error" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": { "status": "up" },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Check service health",
+        "tags": ["Service Health"],
+        "security": []
+      }
+    },
+    "/push-notification-service/notification": {
+      "get": {
+        "description": "Retrieves a paginated notification read model, optionally filtered by status or resource ID.",
+        "operationId": "NotificationController_getMany",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
+          },
+          {
+            "name": "orderBy",
+            "required": false,
+            "in": "query",
+            "schema": { "default": "createdAt", "type": "string" }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/QueryOrder" }
+          },
+          {
+            "name": "searchTerm",
+            "required": false,
+            "in": "query",
+            "description": "Search term for resource ID. Supports single resource ID or comma-separated list of resource IDs.",
+            "schema": {
+              "example": "resource-123 or resource-123,resource-456,resource-789",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/NotificationStatus" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPaginatedResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List notifications",
+        "tags": ["Notifications"]
+      }
+    },
+    "/push-notification-service/notification/devices": {
+      "get": {
+        "description": "Returns device and push-open counts for one or more resource IDs.",
+        "operationId": "NotificationController_getInfoByResourceIds",
+        "parameters": [
+          {
+            "name": "resourceIds",
+            "required": true,
+            "in": "query",
+            "description": "Resource IDs to inspect.",
+            "schema": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InfoByResourceIdsCountResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get resource counts",
+        "tags": ["Notifications"]
+      }
+    },
+    "/push-notification-service/notification/devices/{resourceId}": {
+      "get": {
+        "description": "Returns device and push-open counts for a resource ID.",
+        "operationId": "NotificationController_getDevicesCountByResourceId",
+        "parameters": [
+          {
+            "name": "resourceId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InfoByResourceIdsCountResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get resource counts",
+        "tags": ["Notifications"]
+      }
+    },
+    "/push-notification-service/notification/{notificationId}": {
+      "get": {
+        "description": "Retrieves a single notification read model by ID.",
+        "operationId": "NotificationController_getOne",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Notification" }
+              }
+            }
+          },
+          "404": { "description": "Resource not found" }
+        },
+        "summary": "Get notification",
+        "tags": ["Notifications"]
+      }
+    },
+    "/push-notification-service/notification/{notificationId}/targets": {
+      "get": {
+        "description": "Retrieves the delivery targets generated for a notification.",
+        "operationId": "NotificationController_getManyMessagesOfNotification",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
+          },
+          {
+            "name": "orderBy",
+            "required": false,
+            "in": "query",
+            "schema": { "default": "createdAt", "type": "string" }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/QueryOrder" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetPaginatedResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List notification targets",
+        "tags": ["Notifications"]
+      }
+    },
+    "/push-notification-service/target/{targetId}": {
+      "get": {
+        "description": "Retrieves a single delivery target by ID.",
+        "operationId": "TargetController_getOne",
+        "parameters": [
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Target" }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NotFoundException" }
+              }
+            }
+          }
+        },
+        "summary": "Get target",
+        "tags": ["Targets"]
+      }
+    },
+    "/push-notification-service/monitoring/health": {
+      "get": {
+        "description": "Checks the service, dispatcher, and event-handler health endpoints.",
+        "operationId": "MonitoringController_check",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "summary": "Check platform health",
+        "tags": ["Service Health"],
+        "security": []
+      }
+    },
+    "/push-notification-service/operations": {
+      "get": {
+        "description": "Retrieves hourly notification operation aggregates, optionally filtered by date range.",
+        "operationId": "OperationsController_getAllOperations",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Start date in valid ISO 8601 format (e.g., YYYY-MM-DD). Defaults to 30 days ago if not provided.",
+            "schema": { "example": "2025-01-01", "type": "string" }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "End date in valid ISO 8601 format (e.g., YYYY-MM-DD). Defaults to today if not provided.",
+            "schema": { "example": "2025-01-31", "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of notification operations. If no date range is provided, returns operations from the last 30 days.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationOperation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List operations",
+        "tags": ["Operations"]
+      }
+    },
+    "/push-notification-service/pushtoken/{deviceToken}": {
+      "post": {
+        "deprecated": true,
+        "description": "Registers a device token through the push-token event pipeline.",
+        "operationId": "PushtokenController_create",
+        "parameters": [
+          {
+            "name": "deviceToken",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreatePushTokenDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "summary": "Register push token",
+        "tags": ["Push Tokens"]
+      },
+      "put": {
+        "description": "Registers or updates a device token through the push-token event pipeline.",
+        "operationId": "PushtokenController_createOrUpdate",
+        "parameters": [
+          {
+            "name": "deviceToken",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreatePushTokenDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "summary": "Upsert push token",
+        "tags": ["Push Tokens"]
+      },
+      "get": {
+        "description": "Returns a device token for the current context.",
+        "operationId": "PushtokenController_get",
+        "parameters": [
+          {
+            "name": "deviceToken",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "summary": "Get push token",
+        "tags": ["Push Tokens"]
+      },
+      "delete": {
+        "description": "Deletes a device token by publishing a push-token deletion event.",
+        "operationId": "PushtokenController_delete",
+        "parameters": [
+          {
+            "name": "deviceToken",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "204": { "description": "" } },
+        "summary": "Delete push token",
+        "tags": ["Push Tokens"]
+      }
+    },
+    "/push-notification-service/pushtoken": {
+      "get": {
+        "description": "Returns push tokens for the requested target scope.",
+        "operationId": "PushtokenController_list",
+        "parameters": [
+          {
+            "name": "target",
+            "required": true,
+            "in": "query",
+            "description": "Target scope used to locate push tokens.",
+            "schema": {
+              "enum": ["ACCOUNT", "USER", "PROGRAM", "PARTNER"],
+              "type": "string",
+              "x-enum-descriptions": {
+                "ACCOUNT": "Tokens attached to an account.",
+                "USER": "Tokens attached to a user.",
+                "PROGRAM": "Tokens scoped to the current program.",
+                "PARTNER": "Tokens scoped to a partner."
+              }
+            }
+          },
+          {
+            "name": "targetValue",
+            "required": true,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "summary": "List push tokens",
+        "tags": ["Push Tokens"]
+      }
+    }
+  },
+  "info": {
+    "title": "Push Notification service",
+    "description": "Manage program-scoped push notification read models, delivery targets, and device-token registrations across Convercus loyalty programs. The service exposes the client-facing API surface while background workers keep notifications, tokens, delivery results, and tracking aggregates synchronized through Kafka and MongoDB.",
+    "version": "1.0.33261",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Notifications",
+      "description": "List notifications, inspect delivery targets, and review resource-level delivery metrics."
+    },
+    {
+      "name": "Targets",
+      "description": "Retrieve individual delivery targets and inspect per-recipient delivery details."
+    },
+    {
+      "name": "Push Tokens",
+      "description": "Register, list, retrieve, update, and delete device tokens for program-scoped delivery."
+    },
+    {
+      "name": "Operations",
+      "description": "Review hourly notification operation aggregates for a program."
+    },
+    {
+      "name": "Service Health",
+      "description": "Check service and platform health endpoints used by probes and operators."
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": [
+        "Notifications",
+        "Targets",
+        "Push Tokens",
+        "Operations",
+        "Service Health"
+      ]
+    }
+  ],
+  "servers": [],
+  "security": [{ "bearer": [] }],
+  "components": {
+    "securitySchemes": {
+      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
+    },
+    "schemas": {
+      "QueryOrder": {
+        "type": "string",
+        "description": "Sort direction for list responses.",
+        "enum": ["desc", "asc"],
+        "x-enum-descriptions": {
+          "desc": "Newest or highest values first.",
+          "asc": "Oldest or lowest values first."
+        }
+      },
+      "NotificationStatus": {
+        "type": "string",
+        "description": "Delivery lifecycle status for a notification.",
+        "enum": [
+          "CANNOT_BE_SCHEDULED",
+          "SCHEDULED",
+          "PROCESSING",
+          "SENT",
+          "FAILED",
+          "CANCELLED"
+        ],
+        "x-enum-descriptions": {
+          "CANNOT_BE_SCHEDULED": "The notification cannot be scheduled in its current state.",
+          "SCHEDULED": "The notification is queued and waiting to be processed.",
+          "PROCESSING": "The notification job is running.",
+          "SENT": "The notification completed successfully.",
+          "FAILED": "The notification finished with failure.",
+          "CANCELLED": "The notification was cancelled before completion."
+        }
+      },
+      "NotificationMessage": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "imageUrl": { "type": "string" }
+        },
+        "required": ["title", "body", "imageUrl"]
+      },
+      "NotificationResourceType": {
+        "type": "string",
+        "description": "Type of resource associated with the notification.",
+        "enum": ["COUPON", "NEWS", "CHECKOUT", "NO_RESOURCE"],
+        "x-enum-descriptions": {
+          "COUPON": "Coupon-driven notification content.",
+          "NEWS": "Newsfeed-driven notification content.",
+          "CHECKOUT": "Checkout or transaction-driven notification content.",
+          "NO_RESOURCE": "Notification is not tied to a resource."
+        }
+      },
+      "TargetType": {
+        "type": "string",
+        "description": "Target scope used to resolve device tokens.",
+        "enum": ["ACCOUNT", "USER", "PROGRAM", "PARTNER"],
+        "x-enum-descriptions": {
+          "ACCOUNT": "Tokens attached to an account.",
+          "USER": "Tokens attached to a user.",
+          "PROGRAM": "Tokens attached to the program as a whole.",
+          "PARTNER": "Tokens attached to a partner scope."
+        }
+      },
+      "Notification": {
+        "type": "object",
+        "description": "Notification read model returned by the API.",
+        "properties": {
+          "id": { "type": "string" },
+          "resourceId": { "type": "string" },
+          "resourceType": {
+            "description": "Resource category associated with the notification.",
+            "allOf": [
+              { "$ref": "#/components/schemas/NotificationResourceType" }
+            ]
+          },
+          "status": {
+            "description": "Current delivery status of the notification.",
+            "allOf": [{ "$ref": "#/components/schemas/NotificationStatus" }]
+          },
+          "targetType": {
+            "description": "Audience scope used to resolve notification targets.",
+            "allOf": [{ "$ref": "#/components/schemas/TargetType" }]
+          },
+          "message": {
+            "description": "Localized message body keyed by language code.",
+            "type": "object",
+            "example": {
+              "de": {
+                "title": "test",
+                "body": "test",
+                "imageUrl": "https://test.com/test"
+              },
+              "en": {
+                "title": "test",
+                "body": "test",
+                "imageUrl": "https://test.com/test"
+              }
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NotificationMessage"
+            }
+          },
+          "jobStartedAt": { "format": "date-time", "type": "string" },
+          "jobFinishedAt": { "format": "date-time", "type": "string" },
+          "sendAt": { "format": "date-time", "type": "string" },
+          "createdAt": { "format": "date-time", "type": "string" },
+          "updatedAt": { "format": "date-time", "type": "string" },
+          "messagesTotalCount": {
+            "type": "number",
+            "description": "Total generated messages for the notification."
+          },
+          "messagesSuccessCount": {
+            "type": "number",
+            "description": "Total messages delivered successfully."
+          },
+          "messagesFailCount": {
+            "type": "number",
+            "description": "Total messages that failed delivery."
+          },
+          "devices": {
+            "type": "number",
+            "description": "Total devices reached across all targets."
+          },
+          "pushOpened": {
+            "type": "number",
+            "description": "Total push opens captured for the notification."
+          },
+          "targetsCount": {
+            "type": "number",
+            "description": "Total target records associated with the notification."
+          }
+        },
+        "required": [
+          "id",
+          "resourceId",
+          "resourceType",
+          "status",
+          "targetType",
+          "message",
+          "jobStartedAt",
+          "jobFinishedAt",
+          "sendAt",
+          "createdAt",
+          "updatedAt",
+          "messagesTotalCount",
+          "messagesSuccessCount",
+          "messagesFailCount",
+          "devices",
+          "pushOpened",
+          "targetsCount"
+        ]
+      },
+      "NotificationPaginatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "count": { "type": "number" },
+          "total": { "type": "number" },
+          "page": { "type": "number" },
+          "pageCount": { "type": "number" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Notification" }
+          }
+        },
+        "required": ["count", "total", "page", "pageCount", "data"]
+      },
+      "InfoByResourceIdsCountResponseDto": {
+        "type": "object",
+        "properties": {
+          "devices": {
+            "type": "number",
+            "description": "Total number of devices for the given resourceId",
+            "example": 2314
+          },
+          "pushOpened": {
+            "type": "number",
+            "description": "Total number of push opened for the given resourceId",
+            "example": 2314
+          },
+          "resourceId": {
+            "type": "string",
+            "description": "Resource ID",
+            "example": "123e4567-e89b-12d3-a456-426614174009"
+          }
+        },
+        "required": ["devices", "pushOpened", "resourceId"]
+      },
+      "TargetStatus": {
+        "type": "string",
+        "description": "Delivery status for an individual target.",
+        "enum": ["SCHEDULED", "PROCESSING", "SENT", "FAILED"],
+        "x-enum-descriptions": {
+          "SCHEDULED": "The target is queued for dispatch.",
+          "PROCESSING": "The target is currently being processed.",
+          "SENT": "The target was delivered successfully.",
+          "FAILED": "The target failed delivery."
+        }
+      },
+      "TargetErrorType": {
+        "type": "string",
+        "description": "Delivery result or failure reason for a target.",
+        "enum": ["MISSING_TARGET_TOKEN", "OK", "INVALID_NOTIFICATION_BODY"],
+        "x-enum-descriptions": {
+          "MISSING_TARGET_TOKEN": "No token or topic was available for the target.",
+          "OK": "The target completed without error.",
+          "INVALID_NOTIFICATION_BODY": "The notification body could not be rendered for the target."
+        }
+      },
+      "Target": {
+        "type": "object",
+        "description": "Per-recipient delivery target generated for a notification.",
+        "properties": {
+          "id": { "type": "string" },
+          "notificationId": { "type": "string" },
+          "targetId": { "type": "string" },
+          "topics": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Resolved Firebase topics or topic names for the target."
+          },
+          "devices": {
+            "type": "number",
+            "description": "Number of devices associated with the target."
+          },
+          "messagePayload": {
+            "description": "Localized payload overrides used when rendering target-specific copy.",
+            "type": "object",
+            "example": {
+              "de": { "product": "Schuhe" },
+              "en": { "product": "Shoes" }
+            },
+            "additionalProperties": {
+              "additionalProperties": { "type": "string" }
+            }
+          },
+          "status": {
+            "description": "Current target delivery status.",
+            "allOf": [{ "$ref": "#/components/schemas/TargetStatus" }]
+          },
+          "error": {
+            "description": "Delivery result or failure reason for the target.",
+            "allOf": [{ "$ref": "#/components/schemas/TargetErrorType" }]
+          },
+          "sentAt": { "format": "date-time", "type": "string" },
+          "createdAt": { "format": "date-time", "type": "string" },
+          "updatedAt": { "format": "date-time", "type": "string" }
+        },
+        "required": [
+          "id",
+          "notificationId",
+          "targetId",
+          "topics",
+          "devices",
+          "messagePayload",
+          "status",
+          "error",
+          "sentAt",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "TargetPaginatedResponseDto": {
+        "type": "object",
+        "description": "Paginated target list response.",
+        "properties": {
+          "count": { "type": "number" },
+          "total": { "type": "number" },
+          "page": { "type": "number" },
+          "pageCount": { "type": "number" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Target" }
+          }
+        },
+        "required": ["count", "total", "page", "pageCount", "data"]
+      },
+      "NotFoundException": { "type": "object", "properties": {} },
+      "NotificationOperation": {
+        "type": "object",
+        "description": "Hourly aggregate of sent and opened notifications for a program.",
+        "properties": {
+          "_id": { "type": "string" },
+          "notificationId": { "type": "string" },
+          "program": {
+            "type": "string",
+            "description": "Program ID",
+            "example": "cond"
+          },
+          "date": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Hourly timestamp for aggregation. Should be stored with hour precision (minutes and seconds set to 0)",
+            "example": "2024-03-20T15:00:00.000Z"
+          },
+          "title": {
+            "type": "object",
+            "description": "Localized notification titles keyed by language codes.",
+            "example": { "de": "Willkommen bei cond", "en": "Welcome to cond" }
+          },
+          "pushesSent": {
+            "type": "number",
+            "description": "Number of push notifications sent in this hour",
+            "example": 150
+          },
+          "pushesOpen": {
+            "type": "number",
+            "description": "Number of push notifications opened in this hour",
+            "example": 45
+          }
+        },
+        "required": [
+          "_id",
+          "notificationId",
+          "program",
+          "date",
+          "pushesSent",
+          "pushesOpen"
+        ]
+      },
+      "CreatePushTokenDto": {
+        "type": "object",
+        "description": "Payload used to register or update a push token.",
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "description": "Device timezone",
+            "example": "Europe/Madrid"
+          },
+          "lang": {
+            "type": "string",
+            "description": "User lang",
+            "example": "en"
+          },
+          "osName": {
+            "type": "string",
+            "description": "Device OS name",
+            "example": "iOS"
+          },
+          "appVersion": {
+            "type": "string",
+            "description": "User app version",
+            "example": "v1.17"
+          }
+        },
+        "required": ["timezone"]
+      }
+    }
+  }
+}

@@ -1,0 +1,3576 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/workflow-service/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "error" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": { "status": "up" },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["status"],
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Health"]
+      }
+    },
+    "/workflow-service/v2/workflows": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getProgramWorkflows_v2",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 20, "type": "number" }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 1, "type": "number" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedWorkflowsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "post": {
+        "operationId": "WorkflowV2Controller_createWorkflow_v2",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateWorkflowDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/count": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getProgramWorkflowRuns_v2",
+        "parameters": [
+          {
+            "name": "year",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 2026, "type": "number" }
+          },
+          {
+            "name": "month",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 4, "type": "number" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowRunsCount" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/operations": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getOperations_v2",
+        "parameters": [
+          {
+            "name": "from_date",
+            "required": true,
+            "in": "query",
+            "description": "String date eg: 2023-05-23",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to_date",
+            "required": true,
+            "in": "query",
+            "description": "String date eg: 2023-05-23",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/OperationDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/library": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getLibraryItems_v2",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/LibraryItemDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/library/{name}/clone": {
+      "post": {
+        "operationId": "WorkflowV2Controller_createWorkflowFromLibrary_v2",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Object" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getWorkflow_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "patch": {
+        "operationId": "WorkflowV2Controller_updateWorkflow_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateWorkflowDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "operationId": "WorkflowV2Controller_deleteWorkflow_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/sample-payload": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getSamplePayload_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/restrict": {
+      "post": {
+        "operationId": "WorkflowV2Controller_restrictWorkflow_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "operationId": "WorkflowV2Controller_unRestrictWorkflow_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getWorkflowRuns_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 20, "type": "number" }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "search_term",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "array", "items": { "type": "string" } }
+          },
+          {
+            "name": "from_date",
+            "required": false,
+            "in": "query",
+            "description": "ISO string date, missing parts will be filled with the start of today",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to_date",
+            "required": false,
+            "in": "query",
+            "description": "ISO string date, missing parts will be filled with the end of today",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedRunsDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs/{runId}": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getRun_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs/count": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getWorkflowRunsCount_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowRunsCount" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs/{runId}/nodes": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getRunNodes_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/NodeDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs/{runId}/nodes/{nodeId}/logs": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getRunNodeLogs_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": { "$ref": "#/components/schemas/LogDto" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs/rerun-all": {
+      "post": {
+        "description": "All the FAILED runs and the PENDING runs that are running for more than 1h will re-ran.",
+        "operationId": "WorkflowV2Controller_rerunAll_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RerunAllDto" }
+            }
+          }
+        },
+        "responses": { "202": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "Reruns all FAILED runs",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/runs/{runId}/rerun": {
+      "post": {
+        "operationId": "WorkflowV2Controller_rerun_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/run": {
+      "post": {
+        "operationId": "WorkflowV2Controller_runWorkflow_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "force_return_run",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "boolean" }
+          },
+          {
+            "name": "force_run",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Object" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "type": "object" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/nodes": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getWorkflowNodes_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/NodeDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "post": {
+        "operationId": "WorkflowV2Controller_createWorkflowNode_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateNodeDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NodeDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/filters": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getWorkflowFilters_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/FilterDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/export": {
+      "get": {
+        "operationId": "WorkflowV2Controller_createWorkflowImportJson_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ExportedWorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/import": {
+      "post": {
+        "operationId": "WorkflowV2Controller_importWorkflowFromJson_v2",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ExportedWorkflowDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/nodes/{nodeId}": {
+      "patch": {
+        "operationId": "WorkflowV2Controller_updateWorkflowNode_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateNodeDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NodeDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "operationId": "WorkflowV2Controller_deleteWorkflowNode_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NodeDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/nodes/{nodeId}/test": {
+      "post": {
+        "operationId": "WorkflowV2Controller_testRunWorkflowNode_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateNodeDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "type": "object" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/nodes/{nodeId}/filters": {
+      "post": {
+        "operationId": "WorkflowV2Controller_createFilter_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateFilterDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilterDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/nodes/{nodeId}/filters/{filterId}": {
+      "patch": {
+        "operationId": "WorkflowV2Controller_updateFilter_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "filterId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateFilterDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilterDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "operationId": "WorkflowV2Controller_deleteFilter_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "filterId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilterDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/variables": {
+      "get": {
+        "operationId": "WorkflowV2Controller_getWorkflowVariables_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/VariableDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "post": {
+        "operationId": "WorkflowV2Controller_createWorkflowVariable_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/v2/workflows/{workflowId}/variables/{variableId}": {
+      "patch": {
+        "operationId": "WorkflowV2Controller_updateWorkflowVariable_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "operationId": "WorkflowV2Controller_deleteWorkflowVariable_v2",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getProgramWorkflows",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 20, "type": "number" }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedWorkflowsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      },
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_createWorkflow",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateWorkflowDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/count": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getProgramWorkflowRuns",
+        "parameters": [
+          {
+            "name": "year",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 2026, "type": "number" }
+          },
+          {
+            "name": "month",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 4, "type": "number" }
+          },
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowRunsCount" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/operations": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getOperations",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "from_date",
+            "required": true,
+            "in": "query",
+            "description": "String date eg: 2023-05-23",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to_date",
+            "required": true,
+            "in": "query",
+            "description": "String date eg: 2023-05-23",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/OperationDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/library": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getLibraryItems",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/LibraryItemDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/library/{name}/clone": {
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_createWorkflowFromLibrary",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Object" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getWorkflow",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      },
+      "patch": {
+        "deprecated": true,
+        "operationId": "WorkflowController_updateWorkflow",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateWorkflowDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "deprecated": true,
+        "operationId": "WorkflowController_deleteWorkflow",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/sample-payload": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getSamplePayload",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getWorkflowRuns",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 20, "type": "number" }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "search_term",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "array", "items": { "type": "string" } }
+          },
+          {
+            "name": "from_date",
+            "required": false,
+            "in": "query",
+            "description": "ISO string date, missing parts will be filled with the start of today",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to_date",
+            "required": false,
+            "in": "query",
+            "description": "ISO string date, missing parts will be filled with the end of today",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedRunsDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs/{runId}": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getRun",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs/count": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getWorkflowRunsCount",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowRunsCount" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs/{runId}/nodes": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getRunNodes",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/NodeDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs/{runId}/nodes/{nodeId}/logs": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getRunNodeLogs",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": { "$ref": "#/components/schemas/LogDto" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs/rerun-all": {
+      "post": {
+        "deprecated": true,
+        "description": "All the FAILED runs and the PENDING runs that are running for more than 1h will be re-runed.",
+        "operationId": "WorkflowController_rerunAll",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RerunAllDto" }
+            }
+          }
+        },
+        "responses": { "202": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "Reruns all FAILED runs",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/runs/{runId}/rerun": {
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_rerun",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/run": {
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_runWorkflow",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Object" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/nodes": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getWorkflowNodes",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/NodeDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      },
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_createWorkflowNode",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateNodeDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NodeDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/filters": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_getWorkflowFilters",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/FilterDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/export": {
+      "get": {
+        "deprecated": true,
+        "operationId": "WorkflowController_createWorkflowImportJson",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ExportedWorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/import": {
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_importWorkflowFromJson",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ExportedWorkflowDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkflowDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/nodes/{nodeId}": {
+      "patch": {
+        "deprecated": true,
+        "operationId": "WorkflowController_updateWorkflowNode",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateNodeDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NodeDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "deprecated": true,
+        "operationId": "WorkflowController_deleteWorkflowNode",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NodeDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/nodes/{nodeId}/filters": {
+      "post": {
+        "deprecated": true,
+        "operationId": "WorkflowController_createFilter",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateFilterDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilterDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/workflows/{program}/{workflowId}/nodes/{nodeId}/filters/{filterId}": {
+      "patch": {
+        "deprecated": true,
+        "operationId": "WorkflowController_updateFilter",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "filterId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateFilterDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilterDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      },
+      "delete": {
+        "deprecated": true,
+        "operationId": "WorkflowController_deleteFilter",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nodeId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "filterId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilterDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Workflows"]
+      }
+    },
+    "/workflow-service/actions": {
+      "get": {
+        "operationId": "ActionController_getActions",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Actions"]
+      }
+    },
+    "/workflow-service/action/actions": {
+      "get": {
+        "deprecated": true,
+        "operationId": "ActionController__getActions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ActionDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Actions"]
+      }
+    },
+    "/workflow-service/v2/variables": {
+      "get": {
+        "operationId": "VariableV2Controller_getProgramVariables_v2",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/VariableDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Variables"]
+      },
+      "post": {
+        "operationId": "VariableV2Controller_createProgramVariable_v2",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Variables"]
+      }
+    },
+    "/workflow-service/v2/variables/{variableId}": {
+      "patch": {
+        "operationId": "VariableV2Controller_updateProgramVariable_v2",
+        "parameters": [
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Variables"]
+      },
+      "delete": {
+        "operationId": "VariableV2Controller_deleteProgramVariable_v2",
+        "parameters": [
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Variables"]
+      }
+    },
+    "/workflow-service/{program}/variables": {
+      "get": {
+        "deprecated": true,
+        "operationId": "VariableController_getProgramVariables",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/VariableDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      },
+      "post": {
+        "deprecated": true,
+        "operationId": "VariableController_createProgramVariable",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      }
+    },
+    "/workflow-service/{program}/variables/{variableId}": {
+      "patch": {
+        "deprecated": true,
+        "operationId": "VariableController_updateProgramVariable",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      },
+      "delete": {
+        "deprecated": true,
+        "operationId": "VariableController_deleteProgramVariable",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      }
+    },
+    "/workflow-service/{program}/workflows/{workflowId}/variables": {
+      "get": {
+        "deprecated": true,
+        "operationId": "VariableController_getWorkflowVariables",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/VariableDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      },
+      "post": {
+        "deprecated": true,
+        "operationId": "VariableController_createWorkflowVariable",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      }
+    },
+    "/workflow-service/{program}/workflows/{workflowId}/variables/{variableId}": {
+      "patch": {
+        "deprecated": true,
+        "operationId": "VariableController_updateWorkflowVariable",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateVariableDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      },
+      "delete": {
+        "deprecated": true,
+        "operationId": "VariableController_deleteWorkflowVariable",
+        "parameters": [
+          {
+            "name": "program",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workflowId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "variableId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VariableDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "",
+        "tags": ["Variables"]
+      }
+    },
+    "/workflow-service/events": {
+      "get": {
+        "operationId": "EventController_getEventTypes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/EventTypeDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Events"]
+      }
+    }
+  },
+  "info": {
+    "title": "Workflow service",
+    "description": "",
+    "version": "1.0.32454",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
+    },
+    "schemas": {
+      "WorkflowJSONResponse": {
+        "type": "object",
+        "properties": {
+          "statusCode": { "type": "string" },
+          "response": { "type": "string" },
+          "headers": { "type": "string" }
+        },
+        "required": ["statusCode", "response", "headers"]
+      },
+      "WorkflowDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "program": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "active": { "type": "boolean" },
+          "triggerType": {
+            "type": "string",
+            "enum": ["EVENT", "TIME", "WEBHOOK"]
+          },
+          "triggerValue": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "string",
+                "enum": [
+                  "0 */30 * * * *",
+                  "0 0-23/1 * * *",
+                  "0 0-23/2 * * *",
+                  "0 0-23/3 * * *",
+                  "0 0-23/4 * * *",
+                  "0 0-23/5 * * *",
+                  "0 0-23/6 * * *",
+                  "0 0-23/7 * * *",
+                  "0 0-23/8 * * *",
+                  "0 0-23/9 * * *",
+                  "0 0-23/10 * * *",
+                  "0 0-23/11 * * *",
+                  "0 0-23/12 * * *",
+                  "0 01 * * *",
+                  "0 02 * * *",
+                  "0 03 * * *",
+                  "0 04 * * *",
+                  "0 05 * * *",
+                  "0 06 * * *",
+                  "0 07 * * *",
+                  "0 08 * * *",
+                  "0 09 * * *",
+                  "0 10 * * *",
+                  "0 11 * * *",
+                  "0 12 * * *",
+                  "0 13 * * *",
+                  "0 14 * * *",
+                  "0 15 * * *",
+                  "0 16 * * *",
+                  "0 17 * * *",
+                  "0 18 * * *",
+                  "0 19 * * *",
+                  "0 20 * * *",
+                  "0 21 * * *",
+                  "0 22 * * *",
+                  "0 23 * * *",
+                  "0 0 * * *",
+                  "0 0 * * 0",
+                  "0 0 * * 1-5",
+                  "0 0 * * 6,0",
+                  "0 0 1 * *",
+                  "0 12 1 * *",
+                  "0 */2 * * *",
+                  "0 1-23/2 * * *",
+                  "0 0 1 */2 *",
+                  "0 0 1 */3 *",
+                  "0 0 1 */6 *",
+                  "0 0 1 1 *",
+                  "0 */30 9-17 * * *",
+                  "0 */30 9-18 * * *",
+                  "0 */30 10-19 * * *",
+                  "0 0 01 * * 1-5",
+                  "0 0 02 * * 1-5",
+                  "0 0 03 * * 1-5",
+                  "0 0 04 * * 1-5",
+                  "0 0 05 * * 1-5",
+                  "0 0 06 * * 1-5",
+                  "0 0 07 * * 1-5",
+                  "0 0 08 * * 1-5",
+                  "0 0 09 * * 1-5",
+                  "0 30 09 * * 1-5",
+                  "0 0 10 * * 1-5",
+                  "0 0 11 * * 1-5",
+                  "0 30 11 * * 1-5",
+                  "0 0 12 * * 1-5",
+                  "0 0 13 * * 1-5",
+                  "0 0 14 * * 1-5",
+                  "0 0 15 * * 1-5",
+                  "0 0 16 * * 1-5",
+                  "0 0 17 * * 1-5",
+                  "0 0 18 * * 1-5",
+                  "0 0 19 * * 1-5",
+                  "0 0 20 * * 1-5",
+                  "0 0 21 * * 1-5",
+                  "0 0 22 * * 1-5",
+                  "0 0 23 * * 1-5",
+                  "05 8-20 * * *",
+                  "10 8-20 * * *",
+                  "15 8-20 * * *",
+                  "30 8 * * 1",
+                  "0 10 * * 1",
+                  "30 18 1 * *",
+                  "30 18 15 * *",
+                  "0 0 2 * *",
+                  "0 12 2 * *",
+                  "0 0 3 * *",
+                  "0 12 3 * *",
+                  "0 0 4 * *",
+                  "0 12 4 * *",
+                  "0 0 5 * *",
+                  "0 12 5 * *",
+                  "0 0 6 * *",
+                  "0 12 6 * *",
+                  "0 0 7 * *",
+                  "0 12 7 * *",
+                  "0 0 8 * *",
+                  "0 12 8 * *",
+                  "0 0 9 * *",
+                  "0 12 9 * *",
+                  "0 0 10 * *",
+                  "0 12 10 * *",
+                  "0 0 11 * *",
+                  "0 12 11 * *",
+                  "0 0 12 * *",
+                  "0 12 12 * *",
+                  "0 0 13 * *",
+                  "0 12 13 * *",
+                  "0 0 14 * *",
+                  "0 12 14 * *",
+                  "0 0 15 * *",
+                  "0 12 15 * *",
+                  "0 0 16 * *",
+                  "0 12 16 * *",
+                  "0 0 17 * *",
+                  "0 12 17 * *",
+                  "0 0 18 * *",
+                  "0 12 18 * *",
+                  "0 0 19 * *",
+                  "0 12 19 * *",
+                  "0 0 20 * *",
+                  "0 12 20 * *",
+                  "0 0 21 * *",
+                  "0 12 21 * *",
+                  "0 0 22 * *",
+                  "0 12 22 * *",
+                  "0 0 23 * *",
+                  "0 12 23 * *",
+                  "0 0 24 * *",
+                  "0 12 24 * *",
+                  "0 0 25 * *",
+                  "0 12 25 * *",
+                  "0 0 26 * *",
+                  "0 12 26 * *",
+                  "0 0 27 * *",
+                  "0 12 27 * *",
+                  "0 0 28 * *",
+                  "0 12 28 * *",
+                  "0 0 29 * *",
+                  "0 12 29 * *",
+                  "0 0 30 * *",
+                  "0 12 30 * *",
+                  "0 0 31 * *",
+                  "0 12 31 * *"
+                ]
+              }
+            ]
+          },
+          "restricted": { "type": "boolean", "default": false },
+          "jsonResponse": {
+            "$ref": "#/components/schemas/WorkflowJSONResponse"
+          },
+          "autoRetries": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 10
+          },
+          "createdAt": { "format": "date-time", "type": "string" },
+          "updatedAt": { "format": "date-time", "type": "string" },
+          "createdBy": { "type": "string" },
+          "updatedBy": { "type": "string" },
+          "deletedAt": { "format": "date-time", "type": "string" }
+        },
+        "required": [
+          "_id",
+          "program",
+          "name",
+          "description",
+          "active",
+          "triggerType",
+          "triggerValue",
+          "jsonResponse",
+          "autoRetries",
+          "createdAt",
+          "updatedAt",
+          "createdBy",
+          "updatedBy",
+          "deletedAt"
+        ]
+      },
+      "PaginatedWorkflowsDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/WorkflowDto" }
+          },
+          "count": { "type": "number" },
+          "total": { "type": "number" },
+          "page": { "type": "number" },
+          "pageCount": { "type": "number" }
+        },
+        "required": ["data", "count", "total", "page", "pageCount"]
+      },
+      "WorkflowRunsCount": {
+        "type": "object",
+        "properties": {
+          "total": { "type": "number" },
+          "success": { "type": "number" },
+          "failed": { "type": "number" },
+          "retried": { "type": "number" },
+          "paused": { "type": "number" },
+          "started": { "type": "number" }
+        },
+        "required": [
+          "total",
+          "success",
+          "failed",
+          "retried",
+          "paused",
+          "started"
+        ]
+      },
+      "OperationDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "program": { "type": "string" },
+          "workflowId": { "type": "string" },
+          "date": { "format": "date-time", "type": "string" },
+          "runs": { "type": "number" },
+          "operations": { "type": "number" }
+        },
+        "required": [
+          "_id",
+          "program",
+          "workflowId",
+          "date",
+          "runs",
+          "operations"
+        ]
+      },
+      "CreateWorkflowDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "active": { "type": "boolean" },
+          "restricted": { "type": "boolean", "default": false },
+          "triggerType": {
+            "type": "string",
+            "enum": ["EVENT", "TIME", "WEBHOOK"]
+          },
+          "triggerValue": { "type": "string" }
+        },
+        "required": [
+          "name",
+          "active",
+          "restricted",
+          "triggerType",
+          "triggerValue"
+        ]
+      },
+      "NodeDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "program": { "type": "string" },
+          "workflowId": { "type": "string" },
+          "workflowNodeId": { "type": "number" },
+          "actionId": { "type": "string" },
+          "parentId": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "active": { "type": "boolean" },
+          "parameters": { "type": "object" },
+          "createdAt": { "format": "date-time", "type": "string" },
+          "updatedAt": { "format": "date-time", "type": "string" },
+          "deletedAt": { "format": "date-time", "type": "string" }
+        },
+        "required": [
+          "_id",
+          "program",
+          "workflowId",
+          "workflowNodeId",
+          "actionId",
+          "name",
+          "active",
+          "parameters",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "ActionParameterDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "any",
+              "array",
+              "boolean",
+              "code",
+              "date",
+              "datetime",
+              "json",
+              "number",
+              "select",
+              "sql",
+              "text",
+              "textarea",
+              "time"
+            ]
+          },
+          "required": { "type": "boolean" },
+          "defaultValue": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "spec": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ActionParameterDto" }
+          }
+        },
+        "required": ["name", "type", "required"]
+      },
+      "LibraryItemDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "diagram": { "type": "array", "items": { "type": "string" } },
+          "workflow": { "$ref": "#/components/schemas/WorkflowDto" },
+          "nodes": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/NodeDto" }
+          },
+          "parameters": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ActionParameterDto" }
+          }
+        },
+        "required": ["name", "diagram", "workflow", "nodes", "parameters"]
+      },
+      "Object": { "type": "object", "properties": {} },
+      "UpdateWorkflowDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "active": { "type": "boolean" },
+          "restricted": { "type": "boolean", "default": false },
+          "triggerType": {
+            "type": "string",
+            "enum": ["EVENT", "TIME", "WEBHOOK"]
+          },
+          "triggerValue": { "type": "string" },
+          "jsonResponse": {
+            "$ref": "#/components/schemas/WorkflowJSONResponse"
+          },
+          "autoRetries": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "RunDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "program": { "type": "string" },
+          "workflowId": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FAILED",
+              "PAUSED",
+              "RETRIED",
+              "STARTED",
+              "SUCCESS",
+              "STOPPED",
+              "FILTERED"
+            ]
+          },
+          "searchTerm": { "type": "string" },
+          "payload": { "type": "object" },
+          "autoRetry": { "type": "number" },
+          "startedAt": { "format": "date-time", "type": "string" },
+          "finishedAt": { "format": "date-time", "type": "string" }
+        },
+        "required": [
+          "_id",
+          "program",
+          "workflowId",
+          "status",
+          "searchTerm",
+          "payload",
+          "autoRetry",
+          "startedAt",
+          "finishedAt"
+        ]
+      },
+      "PaginatedRunsDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RunDto" }
+          },
+          "count": { "type": "number" },
+          "total": { "type": "number" },
+          "page": { "type": "number" },
+          "pageCount": { "type": "number" }
+        },
+        "required": ["data", "count", "total", "page", "pageCount"]
+      },
+      "RerunAllDto": {
+        "type": "object",
+        "properties": {
+          "fromDate": { "format": "date-time", "type": "string" }
+        },
+        "required": ["fromDate"]
+      },
+      "FilterConditionDto": {
+        "type": "object",
+        "properties": {
+          "a": { "type": "string" },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "basic:exists",
+              "basic:doesnotexist",
+              "boolean:equalto",
+              "boolean:notequalto",
+              "text:equalto",
+              "text:notequalto",
+              "text:equaltocaseinsensitive",
+              "text:notequaltocaseinsensitive",
+              "text:contains",
+              "text:doesnotcontain",
+              "text:containscaseinsensitive",
+              "text:doesnotcontaincaseinsensitive",
+              "text:startswith",
+              "text:startswithcaseinsensitive",
+              "text:doesnotstartwith",
+              "text:doesnotstartwithcaseinsensitive",
+              "text:endswith",
+              "text:endswithcaseinsensitive",
+              "text:doesnotendwith",
+              "text:doesnotendwithcaseinsensitive",
+              "numeric:equalto",
+              "numeric:notequalto",
+              "numeric:greaterthan",
+              "numeric:greaterthanorequalto",
+              "numeric:lessthan",
+              "numeric:lessthanorequalto",
+              "datetime:equalto",
+              "datetime:notequalto",
+              "datetime:laterthan",
+              "datetime:earlierthan",
+              "datetime:laterthanorequalto",
+              "datetime:earlierthanorequalto"
+            ]
+          },
+          "b": { "type": "string" }
+        },
+        "required": ["a", "operator", "b"]
+      },
+      "LogDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "program": { "type": "string" },
+          "nodeId": { "type": "string" },
+          "runId": { "type": "string" },
+          "severity": { "type": "string", "enum": ["error", "log", "warn"] },
+          "log": { "type": "string" },
+          "index": { "type": "number" },
+          "timestamp": { "type": "number" }
+        },
+        "required": [
+          "program",
+          "nodeId",
+          "runId",
+          "severity",
+          "log",
+          "index",
+          "timestamp"
+        ]
+      },
+      "FilterDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "nodeId": { "type": "string" },
+          "program": { "type": "string" },
+          "name": { "type": "string" },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/FilterConditionDto" }
+            }
+          },
+          "createdAt": { "format": "date-time", "type": "string" },
+          "updatedAt": { "format": "date-time", "type": "string" }
+        },
+        "required": ["_id", "nodeId", "program", "name", "conditions"]
+      },
+      "CreateNodeDto": {
+        "type": "object",
+        "properties": {
+          "workflowId": { "type": "string" },
+          "actionId": { "type": "string" },
+          "parentId": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "active": { "type": "boolean" },
+          "parameters": { "type": "object" }
+        },
+        "required": ["workflowId", "actionId", "name", "active", "parameters"]
+      },
+      "ExportedWorkflowDto": {
+        "type": "object",
+        "properties": {
+          "workflow": { "$ref": "#/components/schemas/WorkflowDto" },
+          "nodes": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/NodeDto" }
+          },
+          "filters": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/FilterDto" }
+          }
+        },
+        "required": ["workflow", "nodes", "filters"]
+      },
+      "UpdateNodeDto": {
+        "type": "object",
+        "properties": {
+          "workflowId": { "type": "string" },
+          "actionId": { "type": "string" },
+          "parentId": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "active": { "type": "boolean" },
+          "parameters": { "type": "object" }
+        }
+      },
+      "CreateFilterDto": {
+        "type": "object",
+        "properties": {
+          "nodeId": { "type": "string" },
+          "name": { "type": "string" },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/FilterConditionDto" }
+            }
+          }
+        },
+        "required": ["nodeId", "name", "conditions"]
+      },
+      "UpdateFilterDto": {
+        "type": "object",
+        "properties": {
+          "nodeId": { "type": "string" },
+          "name": { "type": "string" },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/FilterConditionDto" }
+            }
+          }
+        }
+      },
+      "VariableDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "program": { "type": "string" },
+          "workflowId": { "type": "string" },
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["boolean", "number", "object", "string"]
+          },
+          "value": { "type": "object" },
+          "createdAt": { "format": "date-time", "type": "string" },
+          "updatedAt": { "format": "date-time", "type": "string" }
+        },
+        "required": [
+          "_id",
+          "program",
+          "name",
+          "type",
+          "value",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CreateVariableDto": {
+        "type": "object",
+        "properties": {
+          "program": { "type": "string" },
+          "workflowId": { "type": "string" },
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["boolean", "number", "object", "string"]
+          },
+          "value": { "type": "string" }
+        },
+        "required": ["program", "name", "type", "value"]
+      },
+      "UpdateVariableDto": {
+        "type": "object",
+        "properties": {
+          "program": { "type": "string" },
+          "workflowId": { "type": "string" },
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["boolean", "number", "object", "string"]
+          },
+          "value": { "type": "string" }
+        }
+      },
+      "ActionDto": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "name": {
+            "type": "string",
+            "enum": [
+              "ACTIVATE_COUPON",
+              "API_CALL",
+              "ASSIGN_COUPON",
+              "ASSIGN_POST",
+              "WALLET_ASSIGN_TRIGGERED_CAMPAIGN",
+              "CONVERCUS_API_CALL",
+              "CREATE_ACCOUNT",
+              "CREATE_ACCOUNT_TRANSACTION",
+              "CREATE_BOOKING",
+              "CREATE_IDENTIFIER",
+              "CREATE_LEVEL_BOOKING",
+              "CREATE_MEMBERSHIP",
+              "CREATE_NEWSFEED_MESSAGE",
+              "CREATE_TRANSACTION",
+              "CREATE_USER",
+              "CUSTOM_CODE",
+              "DATAWAREHOUSE_QUERY",
+              "DELETE_ACCOUNT",
+              "DELETE_USER",
+              "DO_POINT_EXPIRATION",
+              "DOWNLOAD_FROM_SFTP",
+              "FILTER",
+              "GET_ACCOUNT",
+              "GET_ACCOUNT_BALANCE",
+              "GET_ACCOUNT_BALANCE_IN_CURRENCY",
+              "GET_ACCOUNT_BOOKINGS",
+              "GET_ACCOUNT_DETAILS",
+              "GET_ACCOUNT_IDENTIFIERS",
+              "GET_ACCOUNT_LEVEL",
+              "GET_ACCOUNT_TRANSACTIONS",
+              "WALLET_GET_DOWNLOAD_PASS_LINK",
+              "GET_MEMBERSHIP",
+              "GET_PROGRAM_CONFIG",
+              "GET_PROGRAM_RATING_LEVELS",
+              "GET_TOKEN",
+              "GET_USER",
+              "GET_USER_REGISTRATION_DATA",
+              "ITERATOR",
+              "PARSE_CSV",
+              "READ_VARIABLE",
+              "REDEEM_COUPON",
+              "SEARCH",
+              "SEND_CHECKOUT_PUSH_NOTIFICATION",
+              "WALLET_SEND_MARKETING_PUSH_NOTIFICATION",
+              "SEND_PUSH_NOTIFICATION",
+              "UNASSIGN_COUPON",
+              "UNASSIGN_POST",
+              "UPDATE_ACCOUNT_RATING_LEVEL",
+              "UPDATE_USER",
+              "UPDATE_VARIABLE",
+              "UPLOAD_TO_SFTP",
+              "UPSERT_USER_CUSTOM_PROPERTY"
+            ]
+          },
+          "description": { "type": "string" },
+          "icon": { "type": "string" },
+          "group": {
+            "type": "string",
+            "enum": ["CONVERCUS", "EXTERNAL", "TOOLS", "TRIGGERS"]
+          },
+          "subGroup": {
+            "type": "string",
+            "enum": [
+              "ACCOUNT",
+              "BOOKING",
+              "COUPON",
+              "FTP",
+              "HTTP",
+              "POST",
+              "PROGRAM",
+              "TOOLS",
+              "TRANSACTION",
+              "USER",
+              "VARIABLES",
+              "WALLET"
+            ]
+          },
+          "parameters": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ActionParameterDto" }
+          },
+          "output": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ActionParameterDto" }
+          },
+          "createdAt": { "type": "string" },
+          "updatedAt": { "type": "string" }
+        },
+        "required": [
+          "_id",
+          "name",
+          "description",
+          "icon",
+          "group",
+          "subGroup",
+          "parameters",
+          "output",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "EventTypeDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": { "type": "string" },
+          "domainType": { "type": "string" },
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "updatedAt": { "type": "string" },
+          "output": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ActionParameterDto" }
+          }
+        },
+        "required": [
+          "createdAt",
+          "domainType",
+          "id",
+          "name",
+          "updatedAt",
+          "output"
+        ]
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "Documentation",
+    "url": "https://convercus.atlassian.net/l/cp/KBtMvfX2"
+  }
+}

@@ -3,7 +3,7 @@
   "scalar": "2.0.0",
   "info": {
     "title": "Convercus Docs",
-    "description": "Service guides and API references for the Convercus user, coupon, and account domains."
+    "description": "Service guides and API references for Convercus user, coupon, account, transaction, push notification, webhook, program, and newsfeed domains."
   },
   "navigation": {
     "routes": {
@@ -39,6 +39,31 @@
                 "filepath": "docs/content/rule-engine.md",
                 "title": "Rule Engine",
                 "icon": "phosphor/regular/funnel"
+              },
+              "/transaction-service": {
+                "type": "page",
+                "filepath": "docs/content/transaction-service.md",
+                "title": "Transaction Service"
+              },
+              "/push-notification-service": {
+                "type": "page",
+                "filepath": "docs/content/push-notification-service.md",
+                "title": "Push Notification Service"
+              },
+              "/webhook-service": {
+                "type": "page",
+                "filepath": "docs/content/webhook-service.md",
+                "title": "Webhook Service"
+              },
+              "/program-service": {
+                "type": "page",
+                "filepath": "docs/content/program-service.md",
+                "title": "Program Service"
+              },
+              "/newsfeed-service": {
+                "type": "page",
+                "filepath": "docs/content/newsfeed-service.md",
+                "title": "Newsfeed Service"
               }
             }
           },
@@ -64,6 +89,31 @@
                 "filepath": "docs/content/internal/account-service.md",
                 "title": "Account Service",
                 "icon": "phosphor/regular/user"
+              },
+              "/transaction-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/transaction-service.md",
+                "title": "Transaction Service"
+              },
+              "/push-notification-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/push-notification-service.md",
+                "title": "Push Notification Service"
+              },
+              "/webhook-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/webhook-service.md",
+                "title": "Webhook Service"
+              },
+              "/program-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/program-service.md",
+                "title": "Program Service"
+              },
+              "/newsfeed-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/newsfeed-service.md",
+                "title": "Newsfeed Service"
               }
             }
           },
@@ -89,6 +139,31 @@
                 "filepath": "docs/api-reference/account.json",
                 "title": "Account API",
                 "icon": "phosphor/regular/user"
+              },
+              "/transaction": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/transaction.json",
+                "title": "Transaction API"
+              },
+              "/push-notification": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/push-notification.json",
+                "title": "Push Notification API"
+              },
+              "/webhooks": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/webhooks.json",
+                "title": "Webhook API"
+              },
+              "/programs": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/programs.json",
+                "title": "Program API"
+              },
+              "/newsfeed": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/newsfeed.json",
+                "title": "Newsfeed API"
               }
             }
           }
