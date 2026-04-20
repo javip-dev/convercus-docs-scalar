@@ -392,7 +392,7 @@
   "info": {
     "title": "Convercus API",
     "version": "2.0.0",
-    "description": "Manage user lifecycle operations across Convercus programs, including user creation and profile updates, credential changes, notification requests, custom-property maintenance, registration-data retrieval, and user event history. The document keeps superseded user creation and update routes visible for existing integrators while highlighting the preferred v2 user-management flows."
+    "description": "Manage user profiles and lifecycle operations across Convercus programs, including user creation, retrieval, updates, deletion, credential management, custom-property maintenance, registration-data handling, notification requests, and user event history. The service supports both core user administration and supporting user-data workflows used by existing Convercus integrations."
   },
   "openapi": "3.0.1",
   "paths": {

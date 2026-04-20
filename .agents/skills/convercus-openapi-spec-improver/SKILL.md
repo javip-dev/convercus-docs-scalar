@@ -99,6 +99,8 @@ If uncertain, keep both active and annotate conservatively.
 
 Rules:
 
+- make `info.description` describe what the service does before mentioning
+  versioning, legacy visibility, or document structure
 - keep `summary` short, usually 2 to 5 words
 - use action-first wording
 - add `description` only when it adds behavior, side effects, constraints,

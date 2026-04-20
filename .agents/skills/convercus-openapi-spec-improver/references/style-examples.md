@@ -14,6 +14,14 @@ Multi-sentence overview that covers what the service manages end-to-end:
 "description": "Manage coupon catalog and lifecycle operations, account assignments, batch distribution, promo-code generation, coupon images, and redemption flows across Convercus programs. The service supports both administrative coupon management and account-facing redeemable flows, including asynchronous batch processing for assignments and unique-code generation."
 ```
 
+Use this structure:
+
+- Sentence one: what the service manages and the primary capabilities.
+- Sentence two: operating context such as admin flows, account-facing flows,
+  async workflows, or supporting integration workflows.
+Keep the focus on what the service does, not on how the document handles legacy
+or versioned routes.
+
 ---
 
 ## `tags`
