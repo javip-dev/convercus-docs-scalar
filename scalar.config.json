@@ -88,6 +88,12 @@
                 "filepath": "docs/api-reference/account-.json",
                 "title": "Account API",
                 "icon": "phosphor/regular/user"
+              },
+              "/user": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/user.json",
+                "title": "User API",
+                "icon": "phosphor/regular/users"
               }
             }
           }

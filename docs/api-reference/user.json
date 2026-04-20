@@ -1,0 +1,1734 @@
+{
+  "components": {
+    "schemas": {
+      "CustomPropertiesDTO": {
+        "items": {
+          "$ref": "#/components/schemas/CustomProperty"
+        },
+        "type": "array"
+      },
+      "CustomPropertiesData": {
+        "properties": {
+          "value": {
+            "example": "string",
+            "properties": {},
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "CustomProperty": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "value"
+        ],
+        "title": "CustomProperty",
+        "type": "object"
+      },
+      "NotificationRequestData": {
+        "properties": {
+          "login": {
+            "description": "id of the receiving the new notification",
+            "example": "myUsersLogin",
+            "type": "string"
+          },
+          "program": {
+            "description": "Program id of the user's program",
+            "example": "org1",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "NEW_REGISTRATION"
+            ],
+            "type": "string",
+            "description": "Notification type to resend for the specified user login.",
+            "x-enum-descriptions": {
+              "NEW_REGISTRATION": "Resend the notification associated with a new registration."
+            }
+          }
+        },
+        "required": [
+          "login",
+          "program",
+          "type"
+        ],
+        "title": "NotificationRequestData",
+        "type": "object"
+      },
+      "PasswordRequestData": {
+        "properties": {
+          "login": {
+            "description": "id of the user who wants to reset his password",
+            "example": "myUsersLogin",
+            "type": "string"
+          },
+          "program": {
+            "description": "Program id of the user's program",
+            "example": "org1",
+            "type": "string"
+          }
+        },
+        "title": "PasswordRequestData",
+        "type": "object"
+      },
+      "RegistrationData": {
+        "properties": {
+          "key": {
+            "example": "partnerId",
+            "type": "string"
+          },
+          "value": {
+            "example": "50e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "title": "RegistrationData",
+        "type": "object"
+      },
+      "RegistrationDataDTO": {
+        "properties": {
+          "completedAt": {
+            "example": "29-03-2020T13:09:43",
+            "type": "string"
+          },
+          "registrationData": {
+            "items": {
+              "$ref": "#/components/schemas/RegistrationData"
+            },
+            "type": "array"
+          }
+        },
+        "title": "RegistrationDataDTO",
+        "type": "object"
+      },
+      "User": {
+        "properties": {
+          "birthDate": {
+            "example": "1965-03-05T00:00:00.000Z",
+            "type": "string"
+          },
+          "city": {
+            "example": "München",
+            "type": "string"
+          },
+          "countryCode": {
+            "description": "Country Code (iso 3166-1 alpha-2)",
+            "example": "DE",
+            "type": "string"
+          },
+          "customProperties": {
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "emailAddress": {
+            "example": "member1@convercus.de",
+            "type": "string"
+          },
+          "familyName": {
+            "example": "Mustermann",
+            "type": "string"
+          },
+          "genderCode": {
+            "enum": [
+              "DIVERSE",
+              "FEMALE",
+              "MALE"
+            ],
+            "type": "string",
+            "description": "Gender code used for the user profile.",
+            "x-enum-descriptions": {
+              "DIVERSE": "Profile is marked as diverse.",
+              "FEMALE": "Profile is marked as female.",
+              "MALE": "Profile is marked as male."
+            }
+          },
+          "givenName": {
+            "example": "Max",
+            "type": "string"
+          },
+          "phone": {
+            "example": "654324563",
+            "type": "string"
+          },
+          "streetHouseNo": {
+            "example": "Bahnhofstraße 1",
+            "type": "string"
+          },
+          "userId": {
+            "example": "550e8400-e29b-11d4-a716-446655440000",
+            "type": "string"
+          },
+          "zipCode": {
+            "example": "80469",
+            "type": "string"
+          }
+        },
+        "title": "User",
+        "type": "object"
+      },
+      "UserData": {
+        "properties": {
+          "birthDate": {
+            "example": "1965-03-05T00:00:00.000Z",
+            "type": "string"
+          },
+          "city": {
+            "example": "München",
+            "type": "string"
+          },
+          "countryCode": {
+            "description": "Country Code (iso 3166-1 alpha-2)",
+            "example": "DE",
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string"
+          },
+          "customProperties": {
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "emailAddress": {
+            "example": "member1@convercus.de",
+            "type": "string"
+          },
+          "familyName": {
+            "example": "Mustermann",
+            "type": "string"
+          },
+          "genderCode": {
+            "enum": [
+              "DIVERSE",
+              "FEMALE",
+              "MALE"
+            ],
+            "type": "string",
+            "description": "Gender code used for the user profile.",
+            "x-enum-descriptions": {
+              "DIVERSE": "Profile is marked as diverse.",
+              "FEMALE": "Profile is marked as female.",
+              "MALE": "Profile is marked as male."
+            }
+          },
+          "givenName": {
+            "example": "Max",
+            "type": "string"
+          },
+          "password": {
+            "example": "verySecretPassword123",
+            "type": "string"
+          },
+          "phone": {
+            "example": "654324563",
+            "type": "string"
+          },
+          "registrationData": {
+            "items": {
+              "$ref": "#/components/schemas/RegistrationData"
+            },
+            "type": "array"
+          },
+          "streetHouseNo": {
+            "example": "Bahnhofstraße 1",
+            "type": "string"
+          },
+          "zipCode": {
+            "example": "80469",
+            "type": "string"
+          }
+        },
+        "required": [
+          "emailAddress"
+        ],
+        "title": "UserData",
+        "type": "object"
+      },
+      "UserEvent": {
+        "properties": {
+          "createdAt": {
+            "example": "29-03-2020T13:09:43",
+            "type": "string"
+          },
+          "userEventType": {
+            "enum": [
+              "CREDENTIALS_CHANGED",
+              "CREDENTIALS_CREATED",
+              "NEW_PASSWORD_REQUESTED",
+              "NEW_REGISTRATION_REQUEST",
+              "REGISTRATIONDATA_CREATED",
+              "REGISTRATIONDATA_DELETED",
+              "USER_CHANGED",
+              "USER_CREATED",
+              "USER_DELETED"
+            ],
+            "type": "string",
+            "description": "User lifecycle event recorded for the user.",
+            "x-enum-descriptions": {
+              "CREDENTIALS_CHANGED": "Stored credentials were updated for the user.",
+              "CREDENTIALS_CREATED": "Initial credentials were created for the user.",
+              "NEW_PASSWORD_REQUESTED": "A password reset request was created for the user.",
+              "NEW_REGISTRATION_REQUEST": "A new registration request was recorded for the user.",
+              "REGISTRATIONDATA_CREATED": "Registration data was created for the user.",
+              "REGISTRATIONDATA_DELETED": "Registration data was removed for the user.",
+              "USER_CHANGED": "The user profile was updated.",
+              "USER_CREATED": "The user was created.",
+              "USER_DELETED": "The user was deleted."
+            }
+          }
+        },
+        "title": "UserEvent",
+        "type": "object"
+      },
+      "UserPasswordPatchData": {
+        "properties": {
+          "password": {
+            "example": "verySecretPassword123",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "UserPasswordPatchData",
+        "type": "object"
+      },
+      "UserUpdateData": {
+        "properties": {
+          "birthDate": {
+            "example": "1965-03-05T00:00:00.000Z",
+            "type": "string"
+          },
+          "city": {
+            "example": "München",
+            "type": "string"
+          },
+          "countryCode": {
+            "description": "Country Code (iso 3166-1 alpha-2)",
+            "example": "DE",
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string"
+          },
+          "customProperties": {
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            },
+            "type": "array"
+          },
+          "emailAddress": {
+            "example": "member1@convercus.de",
+            "type": "string"
+          },
+          "familyName": {
+            "example": "Mustermann",
+            "type": "string"
+          },
+          "genderCode": {
+            "enum": [
+              "DIVERSE",
+              "FEMALE",
+              "MALE"
+            ],
+            "type": "string",
+            "description": "Gender code used for the user profile.",
+            "x-enum-descriptions": {
+              "DIVERSE": "Profile is marked as diverse.",
+              "FEMALE": "Profile is marked as female.",
+              "MALE": "Profile is marked as male."
+            }
+          },
+          "givenName": {
+            "example": "Max",
+            "type": "string"
+          },
+          "phone": {
+            "example": "654324563",
+            "type": "string"
+          },
+          "streetHouseNo": {
+            "example": "Bahnhofstraße 1",
+            "type": "string"
+          },
+          "zipCode": {
+            "example": "80469",
+            "type": "string"
+          }
+        },
+        "required": [
+          "emailAddress"
+        ],
+        "title": "UserUpdateData",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Convercus API",
+    "version": "2.0.0",
+    "description": "Manage user lifecycle operations across Convercus programs, including user creation and profile updates, credential changes, notification requests, custom-property maintenance, registration-data retrieval, and user event history. The document keeps superseded user creation and update routes visible for existing integrators while highlighting the preferred v2 user-management flows."
+  },
+  "openapi": "3.0.1",
+  "paths": {
+    "/events/users/{userId}": {
+      "get": {
+        "description": "Retrieve all recorded events for the specified user.",
+        "operationId": "getUserEventsUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that will be used to fetch the events",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserEvent"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "List user events",
+        "tags": [
+          "User Events"
+        ]
+      }
+    },
+    "/users": {
+      "post": {
+        "description": "Create a user with the legacy user-management route.",
+        "operationId": "addUserUsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "User created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create user",
+        "tags": [
+          "Users Legacy"
+        ],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/users/password-reset-request": {
+      "post": {
+        "operationId": "requestPasswordResetUsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordRequestData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Request accepted"
+          },
+          "401": {
+            "content": {},
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Request password reset",
+        "tags": [
+          "User Credentials"
+        ],
+        "x-codegen-request-body-name": "body",
+        "description": "Submit a password reset request for the specified user login and program."
+      }
+    },
+    "/users/resend-notification-request": {
+      "post": {
+        "operationId": "resendNotificationRequestUsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationRequestData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "201": {
+            "content": {},
+            "description": "Request accepted"
+          },
+          "401": {
+            "content": {},
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Resend notification",
+        "tags": [
+          "User Notifications"
+        ],
+        "x-codegen-request-body-name": "body",
+        "description": "Submit a notification resend request for the specified user login and program."
+      }
+    },
+    "/users/{userId}": {
+      "delete": {
+        "description": "Delete the specified user.",
+        "operationId": "deleteUserUsingDELETE",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the userId that shall be deleted",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "204": {
+            "content": {},
+            "description": "User deleted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "User not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Delete user",
+        "tags": [
+          "Users"
+        ]
+      },
+      "get": {
+        "operationId": "getUserUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that shall be fetched",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get user",
+        "tags": [
+          "Users"
+        ],
+        "description": "Retrieve the specified user."
+      },
+      "patch": {
+        "description": "Partially update the specified user with the legacy user-management route.",
+        "operationId": "patchUserUsingPATCH",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that shall be updated",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "202": {
+            "content": {},
+            "description": "User updated"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "User not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Patch user",
+        "tags": [
+          "Users Legacy"
+        ],
+        "x-codegen-request-body-name": "body"
+      },
+      "put": {
+        "description": "Replace the specified user with the legacy user-management route.",
+        "operationId": "updateUserUsingPUT",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that shall be updated",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "201": {
+            "content": {},
+            "description": "Created"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "User not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Replace user",
+        "tags": [
+          "Users Legacy"
+        ],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/users/{userId}/customproperties/{custompropertyId}": {
+      "delete": {
+        "operationId": "deleteCustomPropertyDELETE",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user for wich the registration data shall be fetched",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The custom property that want to delete",
+            "in": "path",
+            "name": "custompropertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "User registration data deleted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Delete custom property",
+        "tags": [
+          "User Custom Properties"
+        ],
+        "description": "Remove the specified custom property from the user."
+      },
+      "post": {
+        "operationId": "createCustomPropertyPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user for wich the registration data shall be fetched",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The new custom property that want to include",
+            "in": "path",
+            "name": "custompropertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomPropertiesData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomProperty"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create custom property",
+        "tags": [
+          "User Custom Properties"
+        ],
+        "x-codegen-request-body-name": "body",
+        "description": "Create a custom property for the specified user."
+      },
+      "put": {
+        "operationId": "updateCustomPropertyPUT",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user for wich the registration data shall be fetched",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The custom property that want to update",
+            "in": "path",
+            "name": "custompropertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomPropertiesData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomProperty"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "202": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomProperty"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Update custom property",
+        "tags": [
+          "User Custom Properties"
+        ],
+        "x-codegen-request-body-name": "body",
+        "description": "Replace the specified custom property for the user."
+      }
+    },
+    "/users/{userId}/password": {
+      "patch": {
+        "description": "Update the stored password for the specified user.",
+        "operationId": "updateUserPasswordUsingPATCH",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that shall be updated",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPasswordPatchData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "User not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Update password",
+        "tags": [
+          "User Credentials"
+        ],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/users/{userId}/registrationdata": {
+      "delete": {
+        "description": "Remove all stored registration data for the specified user.",
+        "operationId": "deleteUserRegistrationDataUsingDELETE",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user for wich the registration datat shall be deleted",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "204": {
+            "content": {},
+            "description": "User registration data deleted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Registration data not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Delete registration data",
+        "tags": [
+          "User Registration Data"
+        ]
+      },
+      "get": {
+        "deprecated": true,
+        "operationId": "getUserRegistrationDataUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user for wich the registration data shall be fetched",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegistrationData"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "Empty Response"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get registration data",
+        "tags": [
+          "User Registration Data Legacy"
+        ],
+        "description": "Retrieve registration data for the specified user with the deprecated legacy route."
+      }
+    },
+    "/v2/users": {
+      "post": {
+        "description": "Create a user with the preferred v2 user-management route.",
+        "operationId": "addUserUsingV2POST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Create user",
+        "tags": [
+          "Users"
+        ],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/users/{userId}": {
+      "patch": {
+        "description": "Partially update the specified user with the preferred v2 user-management route.",
+        "operationId": "patchUserUsingV2PATCH",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that shall be updated",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "202": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "204": {
+            "content": {},
+            "description": "No Content"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "User not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Patch user",
+        "tags": [
+          "Users"
+        ],
+        "x-codegen-request-body-name": "body"
+      },
+      "put": {
+        "description": "Replace the specified user with the preferred v2 user-management route.",
+        "operationId": "updateUserUsingV2PUT",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user that shall be updated",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateData"
+              }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "User updated"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "User not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Replace user",
+        "tags": [
+          "Users"
+        ],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v2/users/{userId}/registrationdata": {
+      "get": {
+        "operationId": "getUserRegistrationDataUsingV2GET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the user for wich the registration data shall be fetched",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationDataDTO"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "204": {
+            "content": {},
+            "description": "User registration data deleted"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {},
+            "description": "Forbidden (Invalid Token)"
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {},
+            "description": "Error"
+          }
+        },
+        "summary": "Get registration data",
+        "tags": [
+          "User Registration Data"
+        ],
+        "description": "Retrieve registration data for the specified user with the preferred v2 route."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://staging.convercus.io/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Users",
+      "description": "Create, retrieve, update, and delete users across Convercus programs, including the preferred v2 user-management routes."
+    },
+    {
+      "name": "User Credentials",
+      "description": "Request password resets and update stored user passwords."
+    },
+    {
+      "name": "User Notifications",
+      "description": "Trigger notification resend requests for existing users."
+    },
+    {
+      "name": "User Custom Properties",
+      "description": "Create, update, and remove user-level custom properties."
+    },
+    {
+      "name": "User Registration Data",
+      "description": "Retrieve and remove stored registration data associated with a user."
+    },
+    {
+      "name": "User Events",
+      "description": "Retrieve user lifecycle and registration-related event history."
+    },
+    {
+      "name": "Users Legacy",
+      "description": "Superseded user creation and update operations kept visible for existing integrators."
+    },
+    {
+      "name": "User Registration Data Legacy",
+      "description": "Superseded registration-data retrieval operations kept visible for existing integrators."
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": [
+        "Users",
+        "User Credentials",
+        "User Notifications",
+        "User Custom Properties",
+        "User Registration Data",
+        "User Events"
+      ]
+    },
+    {
+      "name": "Legacy",
+      "tags": [
+        "Users Legacy",
+        "User Registration Data Legacy"
+      ]
+    }
+  ],
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}

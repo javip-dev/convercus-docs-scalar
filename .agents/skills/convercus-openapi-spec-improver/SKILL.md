@@ -32,8 +32,10 @@ This MVP does not support:
 2. Read `references/spec-checklist.md`
 3. Inspect the target spec
 4. Read `references/style-examples.md` for concrete formatting patterns
-5. If the user asks for implementation verification, inspect the relevant
-   service repository or source spec before editing
+5. If the user asks for implementation verification, or if filling a useful
+   description requires behavior not proven by the spec alone, use the
+   `convercus-codebase-researcher` skill to inspect the relevant service
+   implementation before editing
 
 ## Required Behavior
 
@@ -101,6 +103,9 @@ Rules:
 - use action-first wording
 - add `description` only when it adds behavior, side effects, constraints,
   async behavior, filtering, paging, or version nuance
+- when a good description depends on implementation detail that is missing or
+  ambiguous in the spec, use `convercus-codebase-researcher` to verify the
+  behavior before writing it
 - avoid filler prose for obvious CRUD operations
 - focus editorial cleanup on active routes first
 - keep legacy summaries neutral and concise
@@ -144,15 +149,18 @@ a contract change rather than routine editorial cleanup.
 
 1. Confirm the target is a JSON spec under `docs/api-reference/`
 2. Read the target spec and the reference guidance
-3. Derive or improve active and legacy tag structure
-4. Clean up active routes first
-5. Clean up legacy routes second
-6. Validate the edited file with `jq empty`
-7. Summarize what changed, especially:
+3. If any missing description needs implementation-backed detail, use
+   `convercus-codebase-researcher` before editing that part of the spec
+4. Derive or improve active and legacy tag structure
+5. Clean up active routes first
+6. Clean up legacy routes second
+7. Validate the edited file with `jq empty`
+8. Summarize what changed, especially:
 - tag structure
 - security placement
 - legacy separation
 - enum-description additions
+- any descriptions that were informed by verified implementation research
 
 ## Output Expectations
 
@@ -176,3 +184,5 @@ Stay conservative when:
 - enum value semantics are not obvious from names or nearby docs
 
 When uncertain, prefer sparse and correct edits over broad stylistic rewriting.
+Use `convercus-codebase-researcher` before adding any description that would
+otherwise depend on guesswork.
