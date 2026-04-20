@@ -22,9 +22,13 @@ Use this checklist before and after editing a spec.
 ## Legacy handling
 
 - Move superseded route families to `... Legacy` tags when equivalence is clear
+- Move deprecated operations out of active tags and into matching
+  `... Legacy` tags when the business mapping is clear from the spec
 - Keep deprecated flags intact
 - Group legacy tags under `Legacy`
 - Keep legacy summaries concise and neutral
+- Re-open all `deprecated: true` operations after editing and confirm none are
+  still filed under active domain tags unless there is a documented reason
 
 ## Schema readability
 

@@ -43,27 +43,32 @@
               "/transaction-service": {
                 "type": "page",
                 "filepath": "docs/content/transaction-service.md",
-                "title": "Transaction Service"
+                "title": "Transaction Service",
+                "icon": "phosphor/regular/receipt"
               },
               "/push-notification-service": {
                 "type": "page",
                 "filepath": "docs/content/push-notification-service.md",
-                "title": "Push Notification Service"
+                "title": "Push Notification Service",
+                "icon": "phosphor/regular/bell-ringing"
               },
               "/webhook-service": {
                 "type": "page",
                 "filepath": "docs/content/webhook-service.md",
-                "title": "Webhook Service"
+                "title": "Webhook Service",
+                "icon": "phosphor/regular/plugs-connected"
               },
               "/program-service": {
                 "type": "page",
                 "filepath": "docs/content/program-service.md",
-                "title": "Program Service"
+                "title": "Program Service",
+                "icon": "phosphor/regular/buildings"
               },
               "/newsfeed-service": {
                 "type": "page",
                 "filepath": "docs/content/newsfeed-service.md",
-                "title": "Newsfeed Service"
+                "title": "Newsfeed Service",
+                "icon": "phosphor/regular/newspaper-clipping"
               }
             }
           },
@@ -93,27 +98,32 @@
               "/transaction-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/transaction-service.md",
-                "title": "Transaction Service"
+                "title": "Transaction Service",
+                "icon": "phosphor/regular/receipt"
               },
               "/push-notification-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/push-notification-service.md",
-                "title": "Push Notification Service"
+                "title": "Push Notification Service",
+                "icon": "phosphor/regular/bell-ringing"
               },
               "/webhook-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/webhook-service.md",
-                "title": "Webhook Service"
+                "title": "Webhook Service",
+                "icon": "phosphor/regular/plugs-connected"
               },
               "/program-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/program-service.md",
-                "title": "Program Service"
+                "title": "Program Service",
+                "icon": "phosphor/regular/buildings"
               },
               "/newsfeed-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/newsfeed-service.md",
-                "title": "Newsfeed Service"
+                "title": "Newsfeed Service",
+                "icon": "phosphor/regular/newspaper-clipping"
               }
             }
           },
@@ -143,27 +153,32 @@
               "/transaction": {
                 "type": "openapi",
                 "filepath": "docs/api-reference/transaction.json",
-                "title": "Transaction API"
+                "title": "Transaction API",
+                "icon": "phosphor/regular/receipt"
               },
               "/push-notification": {
                 "type": "openapi",
                 "filepath": "docs/api-reference/push-notification.json",
-                "title": "Push Notification API"
+                "title": "Push Notification API",
+                "icon": "phosphor/regular/bell-ringing"
               },
               "/webhooks": {
                 "type": "openapi",
                 "filepath": "docs/api-reference/webhooks.json",
-                "title": "Webhook API"
+                "title": "Webhook API",
+                "icon": "phosphor/regular/plugs-connected"
               },
               "/programs": {
                 "type": "openapi",
                 "filepath": "docs/api-reference/programs.json",
-                "title": "Program API"
+                "title": "Program API",
+                "icon": "phosphor/regular/buildings"
               },
               "/newsfeed": {
                 "type": "openapi",
                 "filepath": "docs/api-reference/newsfeed.json",
-                "title": "Newsfeed API"
+                "title": "Newsfeed API",
+                "icon": "phosphor/regular/newspaper-clipping"
               }
             }
           }

@@ -1,7 +1,9 @@
 # Program Service
+
 The Program service is a `domain service` for program records, program configuration, partner and store hierarchy, interaction points, product catalog structures, tags, status levels, rating settings, resources, and program-scoped operational data across Convercus programs. The public API looks like one admin surface, but the implementation is event-first: writes publish domain events, local handlers persist the resulting state, and a few read paths use short-lived cache windows. For the contract surface, see the [Program API reference](/programs).
 
 ## Service or Surface Summary
+
 The service owns the program control plane:
 
 - create, retrieve, and change program-scoped data models
@@ -13,6 +15,7 @@ The service owns the program control plane:
 The important internal distinction is that `program-core` owns the program domain, but it is not a pure local CRUD service. Most write paths create a domain object, publish an event, and rely on local event handlers to persist the resulting state.
 
 ## Architecture Overview
+
 ```mermaid
 flowchart LR
     Client[Client or operator] --> API[Program API controllers]
@@ -35,6 +38,7 @@ The architecture shape is:
 - resource uploads are delegated to `resourcestore-core`
 
 ## What This Domain Owns
+
 `program-core` owns:
 
 - program records and coalition-program settings
@@ -47,6 +51,7 @@ The architecture shape is:
 This domain does not own the actual binary/resource storage for uploaded logos or images. That responsibility stays with `resourcestore-core`, while `program-core` owns the references and the program-facing resource metadata.
 
 ## Ownership and Boundaries
+
 The operational split is:
 
 - `program-core`: source of truth for program-owned domain objects and the published program API
@@ -62,23 +67,31 @@ That split matters because many endpoints are coordination points:
 - partner and store writes validate program context and may call the resource store before persistence
 
 ## Core Entities or Read Models
+
 ### Program
+
 The program is the top-level loyalty container. It anchors the rest of the configuration surface and carries coalition-program settings, identifiers, and lifecycle state.
 
 ### ProgramConfig
+
 Program config is the app-facing configuration model. It includes self-service, user app, POS app, identifier, feature, module, and dynamic-property data.
 
 ### Partner and Store
+
 Partners and stores form the operational hierarchy under a program. They also act as the parent context for interaction points, catalog data, and resource-backed assets.
 
 ### InteractionPoint
+
 Interaction points are the program-facing binding between a business unit and the program context. The detailed representation resolves the referenced partner and store chain.
 
 ### Catalog and Reference Data
+
 Groups, subgroups, items, tags, custom properties, endpoints, rating levels, rating config, status level sets, and blacklists are all part of the same program domain, even when their routes are split across versions.
 
 ## Main Flows
+
 ### Program lifecycle and domain events
+
 Most write paths follow the same pattern:
 
 1. validate the request and program context

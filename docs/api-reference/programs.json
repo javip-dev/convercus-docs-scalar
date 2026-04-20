@@ -4208,7 +4208,7 @@
         },
         "summary": "Get Posapp config for program",
         "tags": [
-          "Program Configuration"
+          "Program Configuration Legacy"
         ]
       }
     },
@@ -4253,7 +4253,7 @@
         },
         "summary": "Get Selfservice config for program",
         "tags": [
-          "Program Configuration"
+          "Program Configuration Legacy"
         ]
       },
       "put": {
@@ -4389,7 +4389,7 @@
         },
         "summary": "Get Userapp config for program",
         "tags": [
-          "Program Configuration"
+          "Program Configuration Legacy"
         ]
       },
       "put": {
@@ -6637,7 +6637,7 @@
         },
         "summary": "List partners",
         "tags": [
-          "Partners"
+          "Partners Legacy"
         ]
       },
       "post": {
@@ -12040,7 +12040,7 @@
         },
         "summary": "List partners",
         "tags": [
-          "Partners"
+          "Partners Legacy"
         ],
         "description": "Returns a paginated list of partners for the current program context."
       },
@@ -14041,6 +14041,14 @@
     {
       "name": "Operations",
       "description": "List program-scoped operation records."
+    },
+    {
+      "name": "Program Configuration Legacy",
+      "description": "Superseded program-configuration operations kept visible for existing integrators."
+    },
+    {
+      "name": "Partners Legacy",
+      "description": "Superseded partner operations kept visible for existing integrators."
     }
   ],
   "x-tagGroups": [
@@ -14062,6 +14070,13 @@
         "Partner Blacklists",
         "Resources",
         "Operations"
+      ]
+    },
+    {
+      "name": "Legacy",
+      "tags": [
+        "Program Configuration Legacy",
+        "Partners Legacy"
       ]
     }
   ],

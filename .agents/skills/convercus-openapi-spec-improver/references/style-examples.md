@@ -66,6 +66,17 @@ Two fixed groups: `Domains` for active tags, `Legacy` for superseded ones.
 ]
 ```
 
+Deprecated operations should be retagged into the matching legacy family rather
+than left inside the active domain tag. For example:
+
+```json
+{
+  "summary": "Register push token",
+  "deprecated": true,
+  "tags": ["Push Tokens Legacy"]
+}
+```
+
 ---
 
 ## `security` and `components.securitySchemes`

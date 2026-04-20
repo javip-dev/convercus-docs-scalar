@@ -14,14 +14,27 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": { "type": "string", "example": "ok" },
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
                     "info": {
                       "type": "object",
-                      "example": { "database": { "status": "up" } },
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
                       "additionalProperties": {
                         "type": "object",
-                        "required": ["status"],
-                        "properties": { "status": { "type": "string" } },
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
                         "additionalProperties": true
                       },
                       "nullable": true
@@ -31,19 +44,35 @@
                       "example": {},
                       "additionalProperties": {
                         "type": "object",
-                        "required": ["status"],
-                        "properties": { "status": { "type": "string" } },
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
                         "additionalProperties": true
                       },
                       "nullable": true
                     },
                     "details": {
                       "type": "object",
-                      "example": { "database": { "status": "up" } },
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
                       "additionalProperties": {
                         "type": "object",
-                        "required": ["status"],
-                        "properties": { "status": { "type": "string" } },
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
                         "additionalProperties": true
                       }
                     }
@@ -59,14 +88,27 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": { "type": "string", "example": "error" },
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
                     "info": {
                       "type": "object",
-                      "example": { "database": { "status": "up" } },
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
                       "additionalProperties": {
                         "type": "object",
-                        "required": ["status"],
-                        "properties": { "status": { "type": "string" } },
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
                         "additionalProperties": true
                       },
                       "nullable": true
@@ -81,8 +123,14 @@
                       },
                       "additionalProperties": {
                         "type": "object",
-                        "required": ["status"],
-                        "properties": { "status": { "type": "string" } },
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
                         "additionalProperties": true
                       },
                       "nullable": true
@@ -90,7 +138,9 @@
                     "details": {
                       "type": "object",
                       "example": {
-                        "database": { "status": "up" },
+                        "database": {
+                          "status": "up"
+                        },
                         "redis": {
                           "status": "down",
                           "message": "Could not connect"
@@ -98,8 +148,14 @@
                       },
                       "additionalProperties": {
                         "type": "object",
-                        "required": ["status"],
-                        "properties": { "status": { "type": "string" } },
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
                         "additionalProperties": true
                       }
                     }
@@ -110,7 +166,9 @@
           }
         },
         "summary": "Check service health",
-        "tags": ["Service Health"],
+        "tags": [
+          "Service Health"
+        ],
         "security": []
       }
     },
@@ -134,19 +192,28 @@
             "name": "page",
             "required": false,
             "in": "query",
-            "schema": { "minimum": 1, "default": 1, "type": "number" }
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
           },
           {
             "name": "orderBy",
             "required": false,
             "in": "query",
-            "schema": { "default": "createdAt", "type": "string" }
+            "schema": {
+              "default": "createdAt",
+              "type": "string"
+            }
           },
           {
             "name": "order",
             "required": false,
             "in": "query",
-            "schema": { "$ref": "#/components/schemas/QueryOrder" }
+            "schema": {
+              "$ref": "#/components/schemas/QueryOrder"
+            }
           },
           {
             "name": "searchTerm",
@@ -162,7 +229,9 @@
             "name": "status",
             "required": false,
             "in": "query",
-            "schema": { "$ref": "#/components/schemas/NotificationStatus" }
+            "schema": {
+              "$ref": "#/components/schemas/NotificationStatus"
+            }
           }
         ],
         "responses": {
@@ -178,7 +247,9 @@
           }
         },
         "summary": "List notifications",
-        "tags": ["Notifications"]
+        "tags": [
+          "Notifications"
+        ]
       }
     },
     "/push-notification-service/notification/devices": {
@@ -193,7 +264,9 @@
             "description": "Resource IDs to inspect.",
             "schema": {
               "type": "array",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -213,7 +286,9 @@
           }
         },
         "summary": "Get resource counts",
-        "tags": ["Notifications"]
+        "tags": [
+          "Notifications"
+        ]
       }
     },
     "/push-notification-service/notification/devices/{resourceId}": {
@@ -225,7 +300,9 @@
             "name": "resourceId",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -241,7 +318,9 @@
           }
         },
         "summary": "Get resource counts",
-        "tags": ["Notifications"]
+        "tags": [
+          "Notifications"
+        ]
       }
     },
     "/push-notification-service/notification/{notificationId}": {
@@ -253,7 +332,9 @@
             "name": "notificationId",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -261,14 +342,20 @@
             "description": "",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Notification" }
+                "schema": {
+                  "$ref": "#/components/schemas/Notification"
+                }
               }
             }
           },
-          "404": { "description": "Resource not found" }
+          "404": {
+            "description": "Resource not found"
+          }
         },
         "summary": "Get notification",
-        "tags": ["Notifications"]
+        "tags": [
+          "Notifications"
+        ]
       }
     },
     "/push-notification-service/notification/{notificationId}/targets": {
@@ -280,7 +367,9 @@
             "name": "notificationId",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "limit",
@@ -297,19 +386,28 @@
             "name": "page",
             "required": false,
             "in": "query",
-            "schema": { "minimum": 1, "default": 1, "type": "number" }
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
           },
           {
             "name": "orderBy",
             "required": false,
             "in": "query",
-            "schema": { "default": "createdAt", "type": "string" }
+            "schema": {
+              "default": "createdAt",
+              "type": "string"
+            }
           },
           {
             "name": "order",
             "required": false,
             "in": "query",
-            "schema": { "$ref": "#/components/schemas/QueryOrder" }
+            "schema": {
+              "$ref": "#/components/schemas/QueryOrder"
+            }
           }
         ],
         "responses": {
@@ -325,7 +423,9 @@
           }
         },
         "summary": "List notification targets",
-        "tags": ["Notifications"]
+        "tags": [
+          "Notifications"
+        ]
       }
     },
     "/push-notification-service/target/{targetId}": {
@@ -337,7 +437,9 @@
             "name": "targetId",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -345,7 +447,9 @@
             "description": "",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Target" }
+                "schema": {
+                  "$ref": "#/components/schemas/Target"
+                }
               }
             }
           },
@@ -353,13 +457,17 @@
             "description": "Resource not found",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/NotFoundException" }
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundException"
+                }
               }
             }
           }
         },
         "summary": "Get target",
-        "tags": ["Targets"]
+        "tags": [
+          "Targets"
+        ]
       }
     },
     "/push-notification-service/monitoring/health": {
@@ -367,9 +475,15 @@
         "description": "Checks the service, dispatcher, and event-handler health endpoints.",
         "operationId": "MonitoringController_check",
         "parameters": [],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
         "summary": "Check platform health",
-        "tags": ["Service Health"],
+        "tags": [
+          "Service Health"
+        ],
         "security": []
       }
     },
@@ -383,14 +497,20 @@
             "required": false,
             "in": "query",
             "description": "Start date in valid ISO 8601 format (e.g., YYYY-MM-DD). Defaults to 30 days ago if not provided.",
-            "schema": { "example": "2025-01-01", "type": "string" }
+            "schema": {
+              "example": "2025-01-01",
+              "type": "string"
+            }
           },
           {
             "name": "to",
             "required": false,
             "in": "query",
             "description": "End date in valid ISO 8601 format (e.g., YYYY-MM-DD). Defaults to today if not provided.",
-            "schema": { "example": "2025-01-31", "type": "string" }
+            "schema": {
+              "example": "2025-01-31",
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -409,7 +529,9 @@
           }
         },
         "summary": "List operations",
-        "tags": ["Operations"]
+        "tags": [
+          "Operations"
+        ]
       }
     },
     "/push-notification-service/pushtoken/{deviceToken}": {
@@ -422,20 +544,30 @@
             "name": "deviceToken",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/CreatePushTokenDto" }
+              "schema": {
+                "$ref": "#/components/schemas/CreatePushTokenDto"
+              }
             }
           }
         },
-        "responses": { "201": { "description": "" } },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
         "summary": "Register push token",
-        "tags": ["Push Tokens"]
+        "tags": [
+          "Push Tokens Legacy"
+        ]
       },
       "put": {
         "description": "Registers or updates a device token through the push-token event pipeline.",
@@ -445,20 +577,30 @@
             "name": "deviceToken",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/CreatePushTokenDto" }
+              "schema": {
+                "$ref": "#/components/schemas/CreatePushTokenDto"
+              }
             }
           }
         },
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
         "summary": "Upsert push token",
-        "tags": ["Push Tokens"]
+        "tags": [
+          "Push Tokens"
+        ]
       },
       "get": {
         "description": "Returns a device token for the current context.",
@@ -468,12 +610,20 @@
             "name": "deviceToken",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
         "summary": "Get push token",
-        "tags": ["Push Tokens"]
+        "tags": [
+          "Push Tokens"
+        ]
       },
       "delete": {
         "description": "Deletes a device token by publishing a push-token deletion event.",
@@ -483,12 +633,20 @@
             "name": "deviceToken",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
-        "responses": { "204": { "description": "" } },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
         "summary": "Delete push token",
-        "tags": ["Push Tokens"]
+        "tags": [
+          "Push Tokens"
+        ]
       }
     },
     "/push-notification-service/pushtoken": {
@@ -502,7 +660,12 @@
             "in": "query",
             "description": "Target scope used to locate push tokens.",
             "schema": {
-              "enum": ["ACCOUNT", "USER", "PROGRAM", "PARTNER"],
+              "enum": [
+                "ACCOUNT",
+                "USER",
+                "PROGRAM",
+                "PARTNER"
+              ],
               "type": "string",
               "x-enum-descriptions": {
                 "ACCOUNT": "Tokens attached to an account.",
@@ -516,12 +679,20 @@
             "name": "targetValue",
             "required": true,
             "in": "query",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
         "summary": "List push tokens",
-        "tags": ["Push Tokens"]
+        "tags": [
+          "Push Tokens"
+        ]
       }
     }
   },
@@ -551,6 +722,10 @@
     {
       "name": "Service Health",
       "description": "Check service and platform health endpoints used by probes and operators."
+    },
+    {
+      "name": "Push Tokens Legacy",
+      "description": "Superseded push-token operations kept visible for existing integrators."
     }
   ],
   "x-tagGroups": [
@@ -563,19 +738,36 @@
         "Operations",
         "Service Health"
       ]
+    },
+    {
+      "name": "Legacy",
+      "tags": [
+        "Push Tokens Legacy"
+      ]
     }
   ],
   "servers": [],
-  "security": [{ "bearer": [] }],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
   "components": {
     "securitySchemes": {
-      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
     },
     "schemas": {
       "QueryOrder": {
         "type": "string",
         "description": "Sort direction for list responses.",
-        "enum": ["desc", "asc"],
+        "enum": [
+          "desc",
+          "asc"
+        ],
         "x-enum-descriptions": {
           "desc": "Newest or highest values first.",
           "asc": "Oldest or lowest values first."
@@ -604,16 +796,31 @@
       "NotificationMessage": {
         "type": "object",
         "properties": {
-          "title": { "type": "string" },
-          "body": { "type": "string" },
-          "imageUrl": { "type": "string" }
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          }
         },
-        "required": ["title", "body", "imageUrl"]
+        "required": [
+          "title",
+          "body",
+          "imageUrl"
+        ]
       },
       "NotificationResourceType": {
         "type": "string",
         "description": "Type of resource associated with the notification.",
-        "enum": ["COUPON", "NEWS", "CHECKOUT", "NO_RESOURCE"],
+        "enum": [
+          "COUPON",
+          "NEWS",
+          "CHECKOUT",
+          "NO_RESOURCE"
+        ],
         "x-enum-descriptions": {
           "COUPON": "Coupon-driven notification content.",
           "NEWS": "Newsfeed-driven notification content.",
@@ -624,7 +831,12 @@
       "TargetType": {
         "type": "string",
         "description": "Target scope used to resolve device tokens.",
-        "enum": ["ACCOUNT", "USER", "PROGRAM", "PARTNER"],
+        "enum": [
+          "ACCOUNT",
+          "USER",
+          "PROGRAM",
+          "PARTNER"
+        ],
         "x-enum-descriptions": {
           "ACCOUNT": "Tokens attached to an account.",
           "USER": "Tokens attached to a user.",
@@ -636,21 +848,35 @@
         "type": "object",
         "description": "Notification read model returned by the API.",
         "properties": {
-          "id": { "type": "string" },
-          "resourceId": { "type": "string" },
+          "id": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
           "resourceType": {
             "description": "Resource category associated with the notification.",
             "allOf": [
-              { "$ref": "#/components/schemas/NotificationResourceType" }
+              {
+                "$ref": "#/components/schemas/NotificationResourceType"
+              }
             ]
           },
           "status": {
             "description": "Current delivery status of the notification.",
-            "allOf": [{ "$ref": "#/components/schemas/NotificationStatus" }]
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationStatus"
+              }
+            ]
           },
           "targetType": {
             "description": "Audience scope used to resolve notification targets.",
-            "allOf": [{ "$ref": "#/components/schemas/TargetType" }]
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TargetType"
+              }
+            ]
           },
           "message": {
             "description": "Localized message body keyed by language code.",
@@ -671,11 +897,26 @@
               "$ref": "#/components/schemas/NotificationMessage"
             }
           },
-          "jobStartedAt": { "format": "date-time", "type": "string" },
-          "jobFinishedAt": { "format": "date-time", "type": "string" },
-          "sendAt": { "format": "date-time", "type": "string" },
-          "createdAt": { "format": "date-time", "type": "string" },
-          "updatedAt": { "format": "date-time", "type": "string" },
+          "jobStartedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "jobFinishedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
           "messagesTotalCount": {
             "type": "number",
             "description": "Total generated messages for the notification."
@@ -724,16 +965,32 @@
       "NotificationPaginatedResponseDto": {
         "type": "object",
         "properties": {
-          "count": { "type": "number" },
-          "total": { "type": "number" },
-          "page": { "type": "number" },
-          "pageCount": { "type": "number" },
+          "count": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageCount": {
+            "type": "number"
+          },
           "data": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/Notification" }
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
           }
         },
-        "required": ["count", "total", "page", "pageCount", "data"]
+        "required": [
+          "count",
+          "total",
+          "page",
+          "pageCount",
+          "data"
+        ]
       },
       "InfoByResourceIdsCountResponseDto": {
         "type": "object",
@@ -754,12 +1011,21 @@
             "example": "123e4567-e89b-12d3-a456-426614174009"
           }
         },
-        "required": ["devices", "pushOpened", "resourceId"]
+        "required": [
+          "devices",
+          "pushOpened",
+          "resourceId"
+        ]
       },
       "TargetStatus": {
         "type": "string",
         "description": "Delivery status for an individual target.",
-        "enum": ["SCHEDULED", "PROCESSING", "SENT", "FAILED"],
+        "enum": [
+          "SCHEDULED",
+          "PROCESSING",
+          "SENT",
+          "FAILED"
+        ],
         "x-enum-descriptions": {
           "SCHEDULED": "The target is queued for dispatch.",
           "PROCESSING": "The target is currently being processed.",
@@ -770,7 +1036,11 @@
       "TargetErrorType": {
         "type": "string",
         "description": "Delivery result or failure reason for a target.",
-        "enum": ["MISSING_TARGET_TOKEN", "OK", "INVALID_NOTIFICATION_BODY"],
+        "enum": [
+          "MISSING_TARGET_TOKEN",
+          "OK",
+          "INVALID_NOTIFICATION_BODY"
+        ],
         "x-enum-descriptions": {
           "MISSING_TARGET_TOKEN": "No token or topic was available for the target.",
           "OK": "The target completed without error.",
@@ -781,12 +1051,20 @@
         "type": "object",
         "description": "Per-recipient delivery target generated for a notification.",
         "properties": {
-          "id": { "type": "string" },
-          "notificationId": { "type": "string" },
-          "targetId": { "type": "string" },
+          "id": {
+            "type": "string"
+          },
+          "notificationId": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
           "topics": {
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "type": "string"
+            },
             "description": "Resolved Firebase topics or topic names for the target."
           },
           "devices": {
@@ -797,24 +1075,47 @@
             "description": "Localized payload overrides used when rendering target-specific copy.",
             "type": "object",
             "example": {
-              "de": { "product": "Schuhe" },
-              "en": { "product": "Shoes" }
+              "de": {
+                "product": "Schuhe"
+              },
+              "en": {
+                "product": "Shoes"
+              }
             },
             "additionalProperties": {
-              "additionalProperties": { "type": "string" }
+              "additionalProperties": {
+                "type": "string"
+              }
             }
           },
           "status": {
             "description": "Current target delivery status.",
-            "allOf": [{ "$ref": "#/components/schemas/TargetStatus" }]
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TargetStatus"
+              }
+            ]
           },
           "error": {
             "description": "Delivery result or failure reason for the target.",
-            "allOf": [{ "$ref": "#/components/schemas/TargetErrorType" }]
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TargetErrorType"
+              }
+            ]
           },
-          "sentAt": { "format": "date-time", "type": "string" },
-          "createdAt": { "format": "date-time", "type": "string" },
-          "updatedAt": { "format": "date-time", "type": "string" }
+          "sentAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
         },
         "required": [
           "id",
@@ -834,24 +1135,47 @@
         "type": "object",
         "description": "Paginated target list response.",
         "properties": {
-          "count": { "type": "number" },
-          "total": { "type": "number" },
-          "page": { "type": "number" },
-          "pageCount": { "type": "number" },
+          "count": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageCount": {
+            "type": "number"
+          },
           "data": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/Target" }
+            "items": {
+              "$ref": "#/components/schemas/Target"
+            }
           }
         },
-        "required": ["count", "total", "page", "pageCount", "data"]
+        "required": [
+          "count",
+          "total",
+          "page",
+          "pageCount",
+          "data"
+        ]
       },
-      "NotFoundException": { "type": "object", "properties": {} },
+      "NotFoundException": {
+        "type": "object",
+        "properties": {}
+      },
       "NotificationOperation": {
         "type": "object",
         "description": "Hourly aggregate of sent and opened notifications for a program.",
         "properties": {
-          "_id": { "type": "string" },
-          "notificationId": { "type": "string" },
+          "_id": {
+            "type": "string"
+          },
+          "notificationId": {
+            "type": "string"
+          },
           "program": {
             "type": "string",
             "description": "Program ID",
@@ -866,7 +1190,10 @@
           "title": {
             "type": "object",
             "description": "Localized notification titles keyed by language codes.",
-            "example": { "de": "Willkommen bei cond", "en": "Welcome to cond" }
+            "example": {
+              "de": "Willkommen bei cond",
+              "en": "Welcome to cond"
+            }
           },
           "pushesSent": {
             "type": "number",
@@ -913,7 +1240,9 @@
             "example": "v1.17"
           }
         },
-        "required": ["timezone"]
+        "required": [
+          "timezone"
+        ]
       }
     }
   }
