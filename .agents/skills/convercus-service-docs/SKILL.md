@@ -179,6 +179,18 @@ External guides should:
 - keep terminology aligned with the spec
 - include business rules, constraints, and reason codes that affect clients
 - hide internal topology unless it changes client behavior
+- avoid restating obvious endpoint behavior that is already clear from route
+  names, HTTP verbs, or the API reference
+- avoid plain-CRUD workflow sections unless repo evidence shows a
+  client-relevant caveat, timing issue, or business-state implication
+- mention legacy versus preferred route families once when it matters, then
+  stop repeating it
+- explain standard HTTP semantics only when implementation diverges from the
+  usual expectation or when the distinction changes integration behavior
+- prefer a smaller number of higher-signal sections over covering the full
+  template mechanically
+- surface narrower real behavior when an endpoint name sounds broader than what
+  the implementation actually does
 
 Keep externally relevant concepts even when their implementation is internal,
 for example:
@@ -200,11 +212,14 @@ expectations, for example:
 1. Resolve the target domain, mode, and target page
 2. Inspect the matching spec and any existing guide
 3. Use `convercus-codebase-researcher` to gather only the needed repos
-4. Build or improve the internal guide when requested, or when required as a
+4. For external guides, filter out behaviors that are obvious from the
+   reference alone and keep only contract-plus-implementation insights that
+   materially improve integration understanding
+5. Build or improve the internal guide when requested, or when required as a
    prerequisite for external generation
-5. Build or improve the external guide from the spec plus the internal guide
-6. Keep edits within the canonical docs tree for the chosen mode
-7. Summarize what changed and why
+6. Build or improve the external guide from the spec plus the internal guide
+7. Keep edits within the canonical docs tree for the chosen mode
+8. Summarize what changed and why
 
 For internal guides, strongly prefer:
 
@@ -228,10 +243,14 @@ For internal guides:
 
 For external guides:
 
-- quick-start orientation is present
+- the guide feels shorter than the API reference, not like a prose copy of it
 - key concepts and common workflows are clear
 - client-relevant rules and business states are documented
 - internal architecture is not overexposed
+- non-obvious workflows, caveats, and mental models are prioritized over
+  endpoint restatement
+- standard REST semantics are not taught unless there is a Convercus-specific
+  implication
 
 ## When To Be Conservative
 

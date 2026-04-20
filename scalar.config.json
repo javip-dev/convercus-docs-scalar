@@ -34,6 +34,12 @@
                 "title": "Account Service",
                 "icon": "phosphor/regular/user"
               },
+              "/user-service": {
+                "type": "page",
+                "filepath": "docs/content/user-service.md",
+                "title": "User Service",
+                "icon": "phosphor/regular/users-three"
+              },
               "/coupon-service": {
                 "type": "page",
                 "filepath": "docs/content/coupon-service.md",
