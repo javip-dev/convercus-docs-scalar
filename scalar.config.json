@@ -2,38 +2,20 @@
   "$schema": "https://registry.scalar.com/@scalar/schemas/config",
   "scalar": "2.0.0",
   "info": {
-    "title": "Scalar Starter Kit",
-    "description": "Get Started with the Scalar Docs"
-  },
-  "siteConfig": {
-    "logo": {
-      "darkMode": "https://cdn.scalar.com/marketing/landing/logo-dark.svg",
-      "lightMode": "https://cdn.scalar.com/marketing/landing/logo-light.svg"
-    }
+    "title": "Convercus Docs",
+    "description": "Service guides and API references for the Convercus user, coupon, and account domains."
   },
   "navigation": {
     "routes": {
       "/": {
         "type": "group",
-        "title": "Scalar Starter Kit",
+        "title": "Convercus Docs",
         "children": {
-          "/": {
-            "type": "page",
-            "filepath": "docs/content/quickstart.md",
-            "title": "Quickstart",
-            "icon": "phosphor/regular/fast-forward"
-          },
           "/usage": {
             "type": "group",
-            "title": "Usage",
+            "title": "External",
             "mode": "flat",
             "children": {
-              "/account-service": {
-                "type": "page",
-                "filepath": "docs/content/account-service.md",
-                "title": "Account Service",
-                "icon": "phosphor/regular/user"
-              },
               "/user-service": {
                 "type": "page",
                 "filepath": "docs/content/user-service.md",
@@ -46,29 +28,17 @@
                 "title": "Coupon Service",
                 "icon": "phosphor/regular/ticket"
               },
+              "/account-service": {
+                "type": "page",
+                "filepath": "docs/content/account-service.md",
+                "title": "Account Service",
+                "icon": "phosphor/regular/user"
+              },
               "/rule-engine": {
                 "type": "page",
                 "filepath": "docs/content/rule-engine.md",
                 "title": "Rule Engine",
                 "icon": "phosphor/regular/funnel"
-              },
-              "/development": {
-                "type": "page",
-                "filepath": "docs/content/development.md",
-                "title": "Development",
-                "icon": "phosphor/regular/code"
-              },
-              "/api-references": {
-                "type": "page",
-                "filepath": "docs/content/api-references.md",
-                "title": "API References",
-                "icon": "phosphor/regular/notebook"
-              },
-              "/documentation": {
-                "title": "Full Documentation",
-                "icon": "phosphor/regular/book",
-                "url": "https://scalar.com/products/docs/getting-started",
-                "type": "link"
               }
             }
           },
@@ -82,19 +52,31 @@
                 "filepath": "docs/content/internal/user-service.md",
                 "title": "User Service",
                 "icon": "phosphor/regular/users-three"
+              },
+              "/coupon-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/coupon-service.md",
+                "title": "Coupon Service",
+                "icon": "phosphor/regular/ticket"
+              },
+              "/account-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/account-service.md",
+                "title": "Account Service",
+                "icon": "phosphor/regular/user"
               }
             }
           },
-          "/examples": {
+          "/api-references": {
             "type": "group",
-            "title": "Examples",
+            "title": "API References",
             "mode": "flat",
             "children": {
-              "/api": {
+              "/user": {
                 "type": "openapi",
-                "filepath": "docs/api-reference/openapi.yaml",
-                "title": "Example API",
-                "icon": "phosphor/regular/plug"
+                "filepath": "docs/api-reference/user.json",
+                "title": "User API",
+                "icon": "phosphor/regular/users"
               },
               "/coupon": {
                 "type": "openapi",
@@ -107,12 +89,6 @@
                 "filepath": "docs/api-reference/account.json",
                 "title": "Account API",
                 "icon": "phosphor/regular/user"
-              },
-              "/user": {
-                "type": "openapi",
-                "filepath": "docs/api-reference/user.json",
-                "title": "User API",
-                "icon": "phosphor/regular/users"
               }
             }
           }

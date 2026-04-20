@@ -247,7 +247,7 @@ The practical consequence is that a successful user write does not guarantee eve
 ## Related Specs and Adjacent Domains
 
 - [User API reference](/user): contract truth for the public surface
-- [Account Service](/usage/account-service): adjacent guide for a federated API surface that composes user data through the gateway
+- [Account Service](/internal/account-service): adjacent guide for a federated API surface that composes account data across multiple domain owners
 - [Rule Engine](/usage/rule-engine): adjacent domain for business-rule evaluation, not a direct owner of user behavior
 
 Adjacent repos that frequently matter when debugging this domain are:

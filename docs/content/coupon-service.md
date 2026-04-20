@@ -1,214 +1,129 @@
-# Coupons
+# Coupon Service
 
-A coupon in Convercus is a configurable benefit that can be issued to accounts, redeemed against rules, and distributed either by explicit assignment or by evaluating every account at runtime. Coupons support discounts, rewards, and transaction-triggered flows. For the full API surface, see the [Coupon API reference](/coupon).
+The Coupon service lets you define redeemable offers, distribute them to accounts, resolve promo codes, and execute or preview redemption flows. Coupons can be assigned directly to accounts or resolved dynamically through rules at runtime. For the full contract surface, see the [Coupon API reference](/coupon).
 
----
+## What This Capability Does
 
-## Core Entities
+Use the Coupon service when you need to:
 
-These are the building blocks of the coupon domain. Understanding what each one represents is the prerequisite for everything else.
+- create and manage a coupon catalog
+- assign campaign coupons to one account or many accounts
+- expose account-facing coupon views
+- activate, preview, redeem, or cancel account coupons
+- distribute generic or unique promo codes
+- understand why a coupon is visible, blocked, or no longer redeemable
 
-### Coupon
+## Key Concepts
 
-The **Coupon** is the definition — the template shared across all accounts. It declares what the benefit is, how it can be redeemed, who can see it, and which rules govern eligibility. No account-specific state lives here.
+### Assignation type
 
-A coupon definition answers four questions:
-- Who gets it? → Assignation Type
-- What triggers redemption? → Trigger
-- What does redemption produce? → Usage Type
-- Under what conditions? → Rules attached to the coupon
+Assignation type determines how an account becomes eligible to see a coupon.
 
-### AccountCoupon
-
-An **AccountCoupon** is the coupon as it exists for one account. It carries account-specific state: whether the coupon is visible to that account, how many times it has been redeemed, whether it has been activated, and whether it is currently redeemable.
-
-When an account requests their coupon list, they receive `AccountCoupon` records — not raw `Coupon` definitions.
-
-### PromoCode
-
-A **PromoCode** is a distributable code tied to a coupon. Instead of looking up an account coupon by ID, a redeemer presents the code. The coupon service resolves the code to the underlying coupon and applies the same eligibility rules.
-
-Codes come in two forms:
-- **Generic** — one code shared across any number of redemptions
-- **Unique batch** — a set of one-time codes generated or uploaded for a campaign
-
-### BatchAccountCouponAssign
-
-A **BatchAccountCouponAssign** is an asynchronous job that assigns a campaign coupon to many accounts at once. It is accepted synchronously (the API returns a batch ID immediately) but executes and resolves asynchronously. Progress and per-account errors are available through the batch status endpoints.
-
----
-
-## How Coupons Are Configured
-
-Every coupon is shaped by three independent configuration axes. Together they determine who sees the coupon, what can trigger a redemption, and what the redemption produces.
-
-### Assignation Type
-
-Controls who can see and use the coupon.
-
-```mermaid
-flowchart LR
-    C[Coupon Definition]
-
-    C -->|DYNAMIC| D[Evaluated for every account\nat runtime — no explicit\nassignment required]
-    C -->|CAMPAIGN| A[Explicitly assigned to\na selected set of accounts]
-
-    A --> B[Account must be in\nthe assignment list\nto see the coupon]
-    D --> E[Account sees the coupon\nif rule conditions pass]
-```
-
-| Type | Behavior |
-|------|----------|
-| `DYNAMIC` | The coupon is evaluated against every account. Visibility depends entirely on whether rule conditions pass. No assignment step is needed or allowed. |
-| `CAMPAIGN` | The coupon is invisible to accounts unless they have been explicitly assigned to it. Assignment can be done one account at a time or via a batch job. |
+| Type | What it means for clients |
+|---|---|
+| `DYNAMIC` | The coupon is evaluated for accounts at read time. Visibility depends on rule conditions rather than an explicit assignment record. |
+| `CAMPAIGN` | The coupon must be assigned before the account can use it. Assignment can happen one account at a time or through an asynchronous batch. |
 
 ### Trigger
 
-Controls what initiates the redemption.
+Trigger determines how redemption starts.
 
-| Trigger | Behavior |
-|---------|----------|
-| `MANUAL` | Redemption is initiated by an explicit API call — by the account holder, a POS system, or any client with appropriate access. |
-| `TRANSACTION` | Redemption is initiated automatically when a qualifying transaction event is processed. Manual redemption calls are rejected. |
+| Trigger | What it means for clients |
+|---|---|
+| `MANUAL` | A client explicitly calls a coupon redemption endpoint. |
+| `TRANSACTION` | Redemption depends on transaction context. Manual redemption is not the right path for these coupons. |
 
-### Usage Type
+### Usage type
 
-Controls what the redemption produces.
+Usage type determines what redemption produces.
 
-| Usage Type | What it does |
-|------------|-------------|
-| `REWARD` | Grants a reward to the account (points, a gift, or another benefit defined in the redeem action). |
-| `DISCOUNT` | Applies a discount value — typically consumed at checkout to reduce an order total. |
+| Usage type | Typical effect |
+|---|---|
+| `REWARD` | Grants a reward or incentive outcome to the account. |
+| `DISCOUNT` | Applies a discount-style benefit to the qualifying flow. |
 
----
+### Rules
 
-## How Rules Shape Coupon Behavior
+Coupon visibility and redeemability are driven by conditions. Those conditions can affect:
 
-The coupon service does not evaluate eligibility itself. It delegates condition evaluation to the **Rule Engine** — a separate service that resolves account-level values (balance, status, membership, redemption counts) and checks them against the conditions attached to a coupon.
+- whether the account sees the coupon at all
+- whether the account can redeem it right now
+- which reason codes are returned when redemption is blocked
 
-The rule engine is called at two distinct points in a coupon's life.
+For the condition model itself, see [Rule Engine](/usage/rule-engine).
 
-### Visibility Check
+## Core Entities Clients Need To Understand
 
-Before returning an `AccountCoupon` in a listing, the coupon service asks the rule engine whether the conditions for showing the coupon to this account are met.
+### Coupon
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant CouponService as Coupon Service
-    participant RuleEngine as Rule Engine
-    participant AccountCore as Account Core
-    participant CouponCore as Coupon Core (counts)
+The coupon is the reusable offer definition. It describes the benefit, assignation model, trigger, usage type, and conditions.
 
-    Client->>CouponService: GET account coupons
-    CouponService->>RuleEngine: evaluate visibility conditions
-    RuleEngine->>AccountCore: resolve balance, status level
-    RuleEngine->>CouponCore: resolve redemption counts
-    RuleEngine-->>CouponService: pass / fail + reason codes
-    CouponService-->>Client: filtered AccountCoupon list
-```
+### AccountCoupon
 
-Coupons whose visibility conditions fail are excluded from the list silently — the account does not see them.
+The account coupon is the account-scoped view of a coupon. It carries the state clients usually care about at runtime, such as activation and current redeemability.
 
-### Redemption Check
+### PromoCode
 
-When a redemption is requested, the rule engine is called again against the redemption conditions. These may overlap with visibility conditions or be stricter.
+A promo code is another way to resolve the same coupon behavior. It may be:
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant CouponService as Coupon Service
-    participant RuleEngine as Rule Engine
+- generic, where one code is shared
+- unique, where a batch creates one-time codes
 
-    Client->>CouponService: PATCH redeem coupon
-    CouponService->>RuleEngine: evaluate redemption conditions
-    RuleEngine-->>CouponService: all conditions met / failed conditions
-    alt All conditions met
-        CouponService-->>Client: redemption confirmed
-    else Conditions failed
-        CouponService-->>Client: 400 + reason codes
-    end
-```
+### BatchAccountCouponAssign
 
-> **Reason codes are business-state signals, not transport errors.**
-> When redemption is blocked, the response includes condition detail codes such as `NOT_YET_REDEEMABLE`, `NO_MORE_REDEEM_BY_ACCOUNT`, `NO_MORE_REDEEM_BY_PROGRAM`, `ACCOUNT_NOT_HAVE_ENOUGH_POINTS`, or `WRONG_INTERACTION_POINT`. These tell the client *why* redemption failed so it can show the account a meaningful message or guide them to satisfy the missing condition — not generic retry advice.
+A batch assignment is the asynchronous job used to distribute a campaign coupon to many accounts. Clients use the batch status and message endpoints to track progress and inspect errors.
 
----
+## Common Workflows
 
-## Coupon Lifecycle
+### Define and publish a coupon
 
-The path from coupon definition to a completed redemption depends on the assignation type and whether the coupon requires activation.
+Create the coupon with the assignation type, trigger, usage type, and conditions that match the intended campaign. Once active, the coupon can become visible either through direct assignment or through dynamic evaluation.
+
+### Assign a campaign coupon
+
+Campaign coupons can be assigned:
+
+- one account at a time
+- through an asynchronous batch
+- through a score-based batch when the selection comes from analytics data
+
+Treat batch assignment as a submit-and-poll workflow rather than a single synchronous operation.
+
+### Preview, activate, redeem, and cancel
+
+The account-facing runtime flow typically looks like this:
 
 ```mermaid
 flowchart TD
-    A[Define Coupon] --> B{Assignation Type}
-
-    B -->|CAMPAIGN| C[Assign to accounts\none-by-one or via batch]
-    B -->|DYNAMIC| D[AccountCoupon is\nautomatically available\nto all accounts]
-
-    C --> E{Activatable?}
-    D --> F[Visibility rules\nevaluated at read time]
-
-    E -->|Yes| G[Account must activate\nbefore redemption]
-    E -->|No| H[AccountCoupon is ready]
-
-    G --> I[AccountCoupon active]
-    H --> I
-    F --> I
-
-    I --> J[Optional: preview\nredemption outcome]
-    J --> K[Redeem\nRule Engine evaluates conditions]
-    K --> L{Conditions met?}
-
-    L -->|Yes| M[Redemption recorded\nReward or discount applied]
-    L -->|No| N[Blocked — reason codes returned]
-
-    M --> O[Optional: cancel redemption]
+    A[Resolve account coupon or promo code] --> B{Activatable?}
+    B -->|Yes| C[Activate when required]
+    B -->|No| D[Continue]
+    C --> D
+    D --> E[Optional preview]
+    E --> F[Redeem]
+    F --> G{Conditions satisfied?}
+    G -->|Yes| H[Redemption succeeds]
+    G -->|No| I[Reason codes explain why]
+    H --> J[Optional cancellation]
 ```
 
----
+Preview is useful when you want to check the same validations without committing the redemption.
 
-## Entity Relationships
+### Use promo-code distributions
 
-```mermaid
-erDiagram
-    Coupon {
-        string id
-        string assignationType
-        string trigger
-        string usageType
-    }
+Use generic promo codes when one code can be reused. Use unique-code batches when each redemption needs an individual code or a pre-generated campaign list.
 
-    AccountCoupon {
-        string id
-        string accountId
-        bool redeemable
-        bool activated
-        int redemptionCount
-    }
+## Client-Relevant Caveats and Constraints
 
-    PromoCode {
-        string id
-        string code
-        string type
-    }
+- Visibility and redemption are not the same check. A coupon can be visible but still fail at redeem time because redeem-specific conditions are stricter.
+- Reason codes are business-state signals. When redemption fails, inspect the returned detail codes rather than treating the result as a generic retry scenario.
+- Batch assignment and unique-code generation are asynchronous. A successful create call means the batch started, not that all rows or codes are finished.
+- Transaction-scoped coupons need transaction context. If a coupon depends on transaction or product conditions, use the transaction-oriented flow instead of treating it like a normal manual coupon.
+- Activation applies only to activatable coupons. Not every account coupon needs that extra step.
+- Promo-code resolution and account-coupon resolution converge on the same eligibility model. Different identifiers do not bypass the underlying rules.
 
-    BatchAccountCouponAssign {
-        string id
-        string status
-        int total
-        int processed
-    }
+## Related Reference and Next Steps
 
-    RuleEngine {
-        string conditionType
-        string reasonCode
-    }
-
-    Coupon ||--o{ AccountCoupon : "instantiated as"
-    Coupon ||--o{ PromoCode : "distributed via"
-    BatchAccountCouponAssign }o--|| Coupon : "assigns"
-    BatchAccountCouponAssign ||--o{ AccountCoupon : "creates"
-    Coupon ||--o{ RuleEngine : "conditions evaluated by"
-    AccountCoupon ||--o{ RuleEngine : "eligibility checked by"
-```
+- [Coupon API reference](/coupon) for endpoints and schemas
+- [Rule Engine](/usage/rule-engine) for the condition model and reason-code behavior
+- [Account Service](/usage/account-service) for the account-facing surface that exposes account coupons and related views
