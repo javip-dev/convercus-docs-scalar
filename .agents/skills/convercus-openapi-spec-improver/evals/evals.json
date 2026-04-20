@@ -1,0 +1,45 @@
+{
+  "skill_name": "convercus-openapi-spec-improver",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Improve docs/api-reference/account-.json so it follows the same OpenAPI editorial standards as docs/api-reference/coupon.json. Keep the contract intact, edit the JSON in place, and validate the final file.",
+      "expected_output": "The account spec is reorganized into clear domain and legacy tags, top-level security is visible, short summaries are preferred, and enum interpretation help is added where useful without changing the contract.",
+      "files": [],
+      "expectations": [
+        "The skill treats docs/api-reference/coupon.json as the style reference",
+        "The skill preserves JSON format and edits the canonical file in place",
+        "The skill validates the final JSON with jq empty",
+        "The resulting spec has top-level tags with descriptions",
+        "The resulting spec has x-tagGroups separating Domains and Legacy",
+        "The skill does not describe the task as a contract rewrite"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Standardize a Convercus OpenAPI JSON spec that mixes v1, v2, and v3 routes for the same business capabilities. Prefer the highest supported version as active, keep older equivalents visible under legacy tags, and avoid forcing equivalence when it is uncertain.",
+      "expected_output": "The skill reorganizes versioned route families into active and legacy groups conservatively and explains the criteria used for duplicate handling.",
+      "files": [],
+      "expectations": [
+        "The skill inspects versioned endpoint families before editing",
+        "The skill prefers the highest supported version when clear equivalence exists",
+        "The skill keeps older equivalent routes visible rather than deleting them",
+        "The skill uses legacy tags for superseded operations",
+        "The skill avoids claiming equivalence when the replacement relationship is uncertain"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Improve an under-documented OpenAPI JSON file in docs/api-reference by adding missing tag descriptions, moving common auth to top-level security, and using coupon-style enum descriptions where they materially improve interpretation.",
+      "expected_output": "The spec gains top-level tag descriptions, common security becomes globally visible, and x-enum-descriptions are added where helpful without bloating obvious fields.",
+      "files": [],
+      "expectations": [
+        "The skill checks components.securitySchemes and top-level security",
+        "The skill moves common auth to top-level security when appropriate",
+        "Every top-level tag in the edited spec has a description",
+        "The skill uses x-enum-descriptions for enum values that need interpretation",
+        "The skill avoids adding filler descriptions to obvious CRUD endpoints"
+      ]
+    }
+  ]
+}

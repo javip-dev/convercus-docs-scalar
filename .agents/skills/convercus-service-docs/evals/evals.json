@@ -1,0 +1,44 @@
+{
+  "skill_name": "convercus-service-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Improve the internal-style documentation for account using docs/api-reference/account-.json, docs/content/account-service.md, and the relevant Convercus repositories. Keep the result grounded in spec scope plus repo evidence and make the ownership boundaries clearer.",
+      "expected_output": "The account guide becomes a stronger internal document that explains the federated API surface, participating services, ownership boundaries, and async caveats without drifting into unsupported claims.",
+      "files": [],
+      "expectations": [
+        "The skill classifies account as a federated API surface",
+        "The skill uses convercus-codebase-researcher to identify relevant repositories",
+        "The resulting guide mentions ownership or boundaries explicitly",
+        "The resulting guide mentions participating services or repositories where relevant",
+        "The resulting guide distinguishes or at least clearly separates contract-visible behavior from implementation-backed behavior"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Improve the external-style coupon documentation using docs/api-reference/coupon.json and docs/content/coupon-service.md. Keep the guide client-facing, add a clearer quick-start path, and keep rule behavior that affects coupon setup and redemption.",
+      "expected_output": "The coupon guide becomes more explicitly client-facing, includes quick-start orientation, keeps key concepts and workflows, and preserves rule semantics that external integrators need.",
+      "files": [],
+      "expectations": [
+        "The skill keeps the work within docs/content",
+        "The resulting guide includes a quick-start or equivalent first-success section",
+        "The resulting guide explains key client-facing concepts and workflows",
+        "The resulting guide includes business rules or reason-code-relevant behavior that affects integration",
+        "The resulting guide avoids overexposing internal topology"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create external documentation for a Convercus domain when only the spec exists and the matching internal guide is missing. The skill should first create the internal guide, then use it to create the external guide, and it should stop if the internal guide cannot be established confidently.",
+      "expected_output": "The skill treats internal documentation as a prerequisite for external creation and completes both steps in order when the evidence is sufficient.",
+      "files": [],
+      "expectations": [
+        "The skill detects that internal documentation is a prerequisite for external generation",
+        "The skill creates or plans the internal guide before the external guide",
+        "The skill keeps all writes under docs/content",
+        "The skill explains that external generation depends on sufficient internal evidence",
+        "The skill does not try to edit OpenAPI specs or KB registry files as part of the docs workflow"
+      ]
+    }
+  ]
+}
