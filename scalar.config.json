@@ -85,7 +85,7 @@
               },
               "/account": {
                 "type": "openapi",
-                "filepath": "docs/api-reference/account-.json",
+                "filepath": "docs/api-reference/account.json",
                 "title": "Account API",
                 "icon": "phosphor/regular/user"
               },
