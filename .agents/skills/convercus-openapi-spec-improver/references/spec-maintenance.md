@@ -11,7 +11,7 @@ Use this local reference as a reminder of the MVP boundaries:
 - target format is JSON only
 - edit the canonical file in place
 - preserve contract safety by default
-- use `docs/api-reference/coupon.json` as the concrete style reference
+- use `references/style-examples.md` for concrete formatting patterns
 
 If the repo guide and a user request conflict, follow the user request only when
 it remains within the MVP boundaries above. Otherwise, explain the limitation.

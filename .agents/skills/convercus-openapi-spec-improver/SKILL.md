@@ -31,8 +31,7 @@ This MVP does not support:
 1. Read `references/spec-maintenance.md`
 2. Read `references/spec-checklist.md`
 3. Inspect the target spec
-4. Open `docs/api-reference/coupon.json` if you need a concrete reference for
-   tags, `x-tagGroups`, `security`, or `x-enum-descriptions`
+4. Read `references/style-examples.md` for concrete formatting patterns
 5. If the user asks for implementation verification, inspect the relevant
    service repository or source spec before editing
 
