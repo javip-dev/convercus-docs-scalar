@@ -1,0 +1,121 @@
+# Table definitions: Accounts Domain
+
+The Accounts domain forms the core of the loyalty program.   It includes accounts, transactions, coupons per account, identifiers, and views for linking accounts and user data.
+
+# TABLES
+
+## `account`
+
+| Column Name       | Column Description                                     | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value                           |
+| ----------------- | ------------------------------------------------------ | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ------------------------------------ |
+| id                | Convercus accountId                                    | uuid                        |                   |                    | 🟢             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                 |
+| status            | Status of the Convercus account.                       | account_status_enum         |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | ACTIVE, INACTIVE, LOCKED, TERMINATED |
+| created_at        | Record creation.                                       | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                 |
+| updated_at        | Last record update.                                    | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                 |
+| interaction_id    | Accesspoint used to communicate with the Convercus API | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| user_name         | Last modified by                                       | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| last_event_type   | Most recent activity type on account level.            | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| record_changed_at | Last record update in DWH.                             | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL                                 |
+| custom_properties | Custom properties for an account.                      | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+
+***
+
+## `account_booking`
+
+| Column Name       | Column Description                                                  | Data Type                   | Foreign Key Table  | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value |
+| ----------------- | ------------------------------------------------------------------- | --------------------------- | ------------------ | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ---------- |
+| id                | Convercus bookingId                                                 | uuid                        |                    |                    | 🟢             | 🔴             | 🟢       | NULL          | 🔴    | NULL       |
+| account_id        | Convercus accountId                                                 | uuid                        | account            | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
+| interaction_id    | Accesspoint used to communicate with the Convercus API              | character varying           | interaction_point  | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| user_name         | Last modified by                                                    | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| store_id          | Convercus storeId                                                   | uuid                        | store              | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| partner_id        | Convercus partnerId                                                 | uuid                        | partner            | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
+| identifier_code   | FK to account_identifier.code or (depending on customer) account_id | text                        | account_identifier | code               | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| booking_time      | Timestamp when booking happened                                     | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| value_time        | Timestamp from which points are available                           | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| booking_type_code | Type of booking (REV, COU, GWB, MRG, END, EXP …)                    | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| reason            | Manual reason for booking (also APP text)                           | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| merged_from       | Original account during merge                                       | text                        | account            | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| reference_id      | DEPRECATED                                                          | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| booking_type      | EARN (points), BURN (pay with points), STORNO                       | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| locked            | Points locked before value_time                                     | boolean                     |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| storno            | Negative correction                                                 | boolean                     |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| created_at        | Record creation                                                     | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL       |
+| updated_at        | Last record update                                                  | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL       |
+| coupon_id         | Convercus couponId                                                  | uuid                        | coupon             | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| points            | Points added or subtracted                                          | bigint                      |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| transaction_id    | Convercus transactionId                                             | text                        | transaction        | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| record_changed_at | Last record update (DWH)                                            | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL       |
+
+***
+
+## `account_identifier`
+
+| Column Name            | Column Description                                        | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value                                             |
+| ---------------------- | --------------------------------------------------------- | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ------------------------------------------------------ |
+| id                     | Combination of identifierId & accountId converted to UUID | uuid                        |                   |                    | 🟢             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                                   |
+| user_id                | Convercus userId of membership=OWNER                      | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| account_id             | Convercus accountId                                       | character varying           | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| identifier_id          | Convercus identifierId                                    | character varying           |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                                   |
+| type                   | Type of identifier.                                       | identifier_type_enum        |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | APPCODE, CARDCODE, EXTERNALCODE, PAYBACK, MILESANDMORE |
+| code                   | Identifier code                                           | character varying           |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                                   |
+| displayCode            | Display code                                              | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| status                 | Identifier status                                         | identifier_status_enum      |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | ACTIVE, LOCKED, TERMINATED                             |
+| locked                 | Locked flag                                               | boolean                     |                   |                    | 🔴             | 🔴             | 🟢       | FALSE         | 🔴    | NULL                                                   |
+| created_at             | Created                                                   | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                                   |
+| updated_at             | Updated                                                   | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                                   |
+| interaction_id         | Interaction ID                                            | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| user_name              | Last modified by                                          | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| merged_from_account_id | Account ID before merge                                   | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| merged                 | Merge flag                                                | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | FALSE         | 🔴    | NULL                                                   |
+| last_event_type        | Last event                                                | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
+| record_changed_at      | Last change in DWH                                        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL                                                   |
+
+***
+
+# VIEWS
+
+## `account_balance`
+
+| Column Name    | Column Description                      | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value                           |
+| -------------- | --------------------------------------- | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ------------------------------------ |
+| account_id     | Convercus accountId                     | uuid                        | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| account_status | Status of the Convercus account.        | account_status_enum         |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | ACTIVE, INACTIVE, LOCKED, TERMINATED |
+| points         | Points available (value_time \<= now()) | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| locked_points  | Locked points (value_time > now())      | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| total_points   | Sum of points + locked_points           | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| updated_at     | Update timestamp                        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+
+***
+
+## `account_user`
+
+| Column Name       | Column Description               | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value                           |
+| ----------------- | -------------------------------- | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ------------------------------------ |
+| account_id        | Convercus accountId              | uuid                        | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| status            | Status of the Convercus account  | account_status_enum         |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | ACTIVE, INACTIVE, LOCKED, TERMINATED |
+| user_id           | Convercus userId                 | uuid                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| email_address     | Email address (from user table)  | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| given_name        | Given name (from user table)     | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| family_name       | Family name (from user table)    | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| street_house_no   | Street and house number          | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| zip_code          | ZIP code                         | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| city              | City                             | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| country_code      | Country code                     | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| gender_code       | Gender code                      | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| phone             | Phone number                     | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| birth_date        | Birth date                       | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| created_at        | Created (user table)             | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| updated_at        | Updated (user table)             | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| record_changed_at | Last record update in DWH        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| interaction_id    | Interaction ID (from membership) | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| membership_id     | Membership ID                    | uuid                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| last_event_tyoe   | Last event on membership         | character varying           |                   |                    | 🔴             | 🔴             | 🔴       |               | 🔴    | NULL                                 |
+| partner_id        | Partner ID (from membership)     | text                        | partner           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| member_role       | Member role                      | membership_member_role_enum |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| allowed_opt_ins   | Allowed opt-ins                  | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| declined_opt_ins  | Declined opt-ins                 | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| anonymized        | User anonymized                  | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+| custom_properties | Custom properties                | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
+
+``

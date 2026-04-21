@@ -13,6 +13,11 @@
         "icon": "phosphor/regular/book-open"
       },
       {
+        "title": "Internal",
+        "path": "/internal",
+        "icon": "phosphor/regular/stack"
+      },
+      {
         "title": "API References",
         "path": "/api-references",
         "icon": "phosphor/regular/plug"
@@ -23,94 +28,449 @@
         "type": "group",
         "title": "Guides",
         "children": {
-          "/usage": {
+          "/start-here": {
             "type": "group",
-            "title": "External",
+            "title": "Start Here",
             "mode": "flat",
             "children": {
-              "/user-service": {
+              "/about-convercus": {
                 "type": "page",
-                "filepath": "docs/content/user-service.md",
-                "title": "User Service",
-                "icon": "phosphor/regular/users-three"
-              },
-              "/coupon-service": {
-                "type": "page",
-                "filepath": "docs/content/coupon-service.md",
-                "title": "Coupon Service",
-                "icon": "phosphor/regular/ticket"
-              },
-              "/account-service": {
-                "type": "page",
-                "filepath": "docs/content/account-service.md",
-                "title": "Account Service",
-                "icon": "phosphor/regular/user"
-              },
-              "/account-identifiers": {
-                "type": "page",
-                "filepath": "docs/content/account-identifiers.md",
-                "title": "Account Identifiers",
-                "icon": "phosphor/regular/user"
-              },
-              "/rule-engine": {
-                "type": "page",
-                "filepath": "docs/content/rule-engine.md",
-                "title": "Rule Engine",
-                "icon": "phosphor/regular/funnel"
-              },
-              "/transaction-service": {
-                "type": "page",
-                "filepath": "docs/content/transaction-service.md",
-                "title": "Transaction Service",
-                "icon": "phosphor/regular/receipt"
-              },
-              "/workflow-service": {
-                "type": "page",
-                "filepath": "docs/content/workflow-service.md",
-                "title": "Workflow Service",
-                "icon": "phosphor/regular/share-network"
-              },
-              "/reporting-service": {
-                "type": "page",
-                "filepath": "docs/content/reporting-service.md",
-                "title": "Reporting Service",
-                "icon": "phosphor/regular/chart-bar"
-              },
-              "/search-service": {
-                "type": "page",
-                "filepath": "docs/content/search-service.md",
-                "title": "Search Service",
-                "icon": "phosphor/regular/magnifying-glass"
-              },
-              "/push-notification-service": {
-                "type": "page",
-                "filepath": "docs/content/push-notification-service.md",
-                "title": "Push Notification Service",
-                "icon": "phosphor/regular/bell-ringing"
-              },
-              "/webhook-service": {
-                "type": "page",
-                "filepath": "docs/content/webhook-service.md",
-                "title": "Webhook Service",
-                "icon": "phosphor/regular/plugs-connected"
-              },
-              "/program-service": {
-                "type": "page",
-                "filepath": "docs/content/program-service.md",
-                "title": "Program Service",
-                "icon": "phosphor/regular/buildings"
-              },
-              "/newsfeed-service": {
-                "type": "page",
-                "filepath": "docs/content/newsfeed-service.md",
-                "title": "Newsfeed Service",
-                "icon": "phosphor/regular/newspaper-clipping"
+                "filepath": "docs/content/guides/start-here/about-convercus.md",
+                "title": "About Convercus",
+                "icon": "phosphor/regular/flag-banner"
               }
             }
           },
-          "/internal": {
+          "/onboarding": {
             "type": "group",
-            "title": "Internal",
+            "title": "Onboarding",
+            "mode": "flat",
+            "children": {
+              "/onboarding-journey": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/onboarding-journey.md",
+                "title": "Onboarding Journey",
+                "icon": "phosphor/regular/signpost"
+              },
+              "/preparation": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/preparation.md",
+                "title": "Preparation",
+                "icon": "phosphor/regular/clipboard-text"
+              },
+              "/project-steps": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/project-steps.md",
+                "title": "Project Steps",
+                "icon": "phosphor/regular/list-checks"
+              },
+              "/deliverables": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/deliverables.md",
+                "title": "Deliverables",
+                "icon": "phosphor/regular/package"
+              },
+              "/tools-and-communication": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/tools-and-communication.md",
+                "title": "Tools & Communication",
+                "icon": "phosphor/regular/chats-circle"
+              },
+              "/go-live": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/go-live.md",
+                "title": "Go-Live",
+                "icon": "phosphor/regular/rocket-launch"
+              },
+              "/handover-to-operations": {
+                "type": "page",
+                "filepath": "docs/content/guides/onboarding/handover-to-operations.md",
+                "title": "Handover to Operations",
+                "icon": "phosphor/regular/arrows-left-right"
+              }
+            }
+          },
+          "/key-concepts": {
+            "type": "group",
+            "title": "Key Concepts",
+            "mode": "flat",
+            "children": {
+              "/overview-data-model": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/overview-data-model.md",
+                "title": "Overview / Data Model",
+                "icon": "phosphor/regular/graph"
+              },
+              "/accounts": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/accounts.md",
+                "title": "Accounts",
+                "icon": "phosphor/regular/user-circle"
+              },
+              "/users": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/users.md",
+                "title": "Users",
+                "icon": "phosphor/regular/user"
+              },
+              "/memberships": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/memberships.md",
+                "title": "Memberships",
+                "icon": "phosphor/regular/link"
+              },
+              "/partners": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/partners.md",
+                "title": "Partners",
+                "icon": "phosphor/regular/buildings"
+              },
+              "/stores": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/stores.md",
+                "title": "Stores",
+                "icon": "phosphor/regular/storefront"
+              },
+              "/interaction-points": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/interaction-points.md",
+                "title": "Interaction Points",
+                "icon": "phosphor/regular/circles-three-plus"
+              },
+              "/transactions": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/transactions.md",
+                "title": "Transactions",
+                "icon": "phosphor/regular/receipt"
+              },
+              "/bookings": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/bookings.md",
+                "title": "Bookings",
+                "icon": "phosphor/regular/notebook"
+              },
+              "/coupons": {
+                "type": "page",
+                "filepath": "docs/content/guides/key-concepts/coupons.md",
+                "title": "Coupons",
+                "icon": "phosphor/regular/ticket"
+              }
+            }
+          },
+          "/technical-setup": {
+            "type": "group",
+            "title": "Technical Setup",
+            "children": {
+              "/overview": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/overview.md",
+                "title": "Overview",
+                "icon": "phosphor/regular/gear"
+              },
+              "/environment-and-program-setup": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/environment-and-program-setup.md",
+                "title": "Environment & Program Setup",
+                "icon": "phosphor/regular/database"
+              },
+              "/ip-whitelisting": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/ip-whitelisting.md",
+                "title": "IP Whitelisting",
+                "icon": "phosphor/regular/shield-check"
+              },
+              "/user-management": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/user-management.md",
+                "title": "User Management",
+                "icon": "phosphor/regular/users-three"
+              },
+              "/configuration": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/configuration.md",
+                "title": "Configuration",
+                "icon": "phosphor/regular/sliders"
+              },
+              "/program-service": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/program-service.md",
+                "title": "Program Service",
+                "icon": "phosphor/regular/buildings"
+              }
+            }
+          },
+          "/usage": {
+            "type": "group",
+            "title": "Integration Guides",
+            "children": {
+              "/customer-onboarding": {
+                "type": "group",
+                "title": "Customer Onboarding / User Management",
+                "mode": "flat",
+                "children": {
+                  "/intro": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/user-management/intro.md",
+                    "title": "Overview",
+                    "icon": "phosphor/regular/users-three"
+                  },
+                  "/general-info": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/user-management/general-info.md",
+                    "title": "General Info",
+                    "icon": "phosphor/regular/info"
+                  },
+                  "/users": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/user-management/users.md",
+                    "title": "Users",
+                    "icon": "phosphor/regular/user"
+                  },
+                  "/accounts": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/user-management/accounts.md",
+                    "title": "Accounts",
+                    "icon": "phosphor/regular/user-circle"
+                  },
+                  "/identifiers": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/user-management/identifiers.md",
+                    "title": "Identifiers",
+                    "icon": "phosphor/regular/identification-card"
+                  },
+                  "/membership": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/user-management/membership.md",
+                    "title": "Membership",
+                    "icon": "phosphor/regular/link"
+                  }
+                }
+              },
+              "/transaction-integration": {
+                "type": "group",
+                "title": "Transaction Integration",
+                "mode": "flat",
+                "children": {
+                  "/intro": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/transaction/intro.md",
+                    "title": "Overview",
+                    "icon": "phosphor/regular/receipt"
+                  },
+                  "/setup": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/transaction/setup.md",
+                    "title": "Setup",
+                    "icon": "phosphor/regular/wrench"
+                  },
+                  "/questions": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/transaction/questions.md",
+                    "title": "Questions",
+                    "icon": "phosphor/regular/question"
+                  },
+                  "/request-body": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/transaction/request-body.md",
+                    "title": "Request Body",
+                    "icon": "phosphor/regular/brackets-curly"
+                  },
+                  "/user-account-id": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/transaction/user-account-id.md",
+                    "title": "User / Account ID",
+                    "icon": "phosphor/regular/fingerprint"
+                  }
+                }
+              },
+              "/blueprints": {
+                "type": "group",
+                "title": "Blueprints",
+                "mode": "flat",
+                "children": {
+                  "/user-management-blueprint": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/blueprints/user-management-blueprint.md",
+                    "title": "User Management Blueprint",
+                    "icon": "phosphor/regular/users-three"
+                  },
+                  "/earn-transactions-blueprint": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/blueprints/earn-transactions-blueprint.md",
+                    "title": "Earn Transactions Blueprint",
+                    "icon": "phosphor/regular/trend-up"
+                  },
+                  "/burn-transactions-blueprint": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/blueprints/burn-transactions-blueprint.md",
+                    "title": "Burn Transactions Blueprint",
+                    "icon": "phosphor/regular/fire"
+                  },
+                  "/no-earn-transactions-blueprint": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/blueprints/no-earn-transactions-blueprint.md",
+                    "title": "No Earn Transactions Blueprint",
+                    "icon": "phosphor/regular/prohibit"
+                  },
+                  "/couponing-blueprint": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/blueprints/couponing-blueprint.md",
+                    "title": "Couponing Blueprint",
+                    "icon": "phosphor/regular/ticket"
+                  },
+                  "/workflow-experiences-blueprint": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/blueprints/workflow-experiences-blueprint.md",
+                    "title": "Workflow Experiences Blueprint",
+                    "icon": "phosphor/regular/share-network"
+                  }
+                }
+              },
+              "/capabilities": {
+                "type": "group",
+                "title": "Capability Guides",
+                "mode": "flat",
+                "children": {
+                  "/user-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/user-service.md",
+                    "title": "User Service",
+                    "icon": "phosphor/regular/users-three"
+                  },
+                  "/coupon-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/coupon-service.md",
+                    "title": "Coupon Service",
+                    "icon": "phosphor/regular/ticket"
+                  },
+                  "/account-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/account-service.md",
+                    "title": "Account Service",
+                    "icon": "phosphor/regular/user-circle"
+                  },
+                  "/account-identifiers": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/account-identifiers.md",
+                    "title": "Account Identifiers",
+                    "icon": "phosphor/regular/identification-card"
+                  },
+                  "/rule-engine": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/rule-engine.md",
+                    "title": "Rule Engine",
+                    "icon": "phosphor/regular/funnel"
+                  },
+                  "/transaction-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/transaction-service.md",
+                    "title": "Transaction Service",
+                    "icon": "phosphor/regular/receipt"
+                  },
+                  "/workflow-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/workflow-service.md",
+                    "title": "Workflow Service",
+                    "icon": "phosphor/regular/share-network"
+                  },
+                  "/search-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/search-service.md",
+                    "title": "Search Service",
+                    "icon": "phosphor/regular/magnifying-glass"
+                  },
+                  "/push-notification-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/push-notification-service.md",
+                    "title": "Push Notification Service",
+                    "icon": "phosphor/regular/bell-ringing"
+                  },
+                  "/webhook-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/webhook-service.md",
+                    "title": "Webhook Service",
+                    "icon": "phosphor/regular/plugs-connected"
+                  },
+                  "/newsfeed-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/newsfeed-service.md",
+                    "title": "Newsfeed Service",
+                    "icon": "phosphor/regular/newspaper-clipping"
+                  }
+                }
+              }
+            }
+          },
+          "/reports-kpis": {
+            "type": "group",
+            "title": "Reports & KPIs",
+            "children": {
+              "/reporting-overview": {
+                "type": "page",
+                "filepath": "docs/content/guides/reports-kpis/reporting-overview.md",
+                "title": "Reporting Overview",
+                "icon": "phosphor/regular/chart-bar"
+              },
+              "/kpi-catalog": {
+                "type": "page",
+                "filepath": "docs/content/guides/reports-kpis/kpis/kpi-catalog.md",
+                "title": "KPI Catalog",
+                "icon": "phosphor/regular/gauge"
+              },
+              "/dwh-tables": {
+                "type": "group",
+                "title": "DWH Tables",
+                "mode": "flat",
+                "children": {
+                  "/intro": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/intro.md",
+                    "title": "Overview",
+                    "icon": "phosphor/regular/table"
+                  },
+                  "/accounts": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/accounts.md",
+                    "title": "Accounts",
+                    "icon": "phosphor/regular/user-circle"
+                  },
+                  "/coupon": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/coupon.md",
+                    "title": "Coupon",
+                    "icon": "phosphor/regular/ticket"
+                  },
+                  "/transactions": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/transactions.md",
+                    "title": "Transactions",
+                    "icon": "phosphor/regular/receipt"
+                  },
+                  "/others": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/others.md",
+                    "title": "Others",
+                    "icon": "phosphor/regular/dots-three"
+                  }
+                }
+              },
+              "/reporting-service": {
+                "type": "page",
+                "filepath": "docs/content/guides/reports-kpis/reporting-service.md",
+                "title": "Reporting Service",
+                "icon": "phosphor/regular/chart-line"
+              }
+            }
+          }
+        }
+      },
+      "/internal": {
+        "type": "group",
+        "title": "Internal",
+        "children": {
+          "/domains": {
+            "type": "group",
+            "title": "Domain Guides",
             "mode": "flat",
             "children": {
               "/user-service": {
@@ -129,13 +489,13 @@
                 "type": "page",
                 "filepath": "docs/content/internal/account-service.md",
                 "title": "Account Service",
-                "icon": "phosphor/regular/user"
+                "icon": "phosphor/regular/user-circle"
               },
               "/account-identifiers": {
                 "type": "page",
                 "filepath": "docs/content/internal/account-identifiers.md",
                 "title": "Account Identifiers",
-                "icon": "phosphor/regular/user"
+                "icon": "phosphor/regular/identification-card"
               },
               "/transaction-service": {
                 "type": "page",
@@ -184,6 +544,43 @@
                 "filepath": "docs/content/internal/newsfeed-service.md",
                 "title": "Newsfeed Service",
                 "icon": "phosphor/regular/newspaper-clipping"
+              }
+            }
+          },
+          "/platform": {
+            "type": "group",
+            "title": "Platform & Support",
+            "mode": "flat",
+            "children": {
+              "/gateway": {
+                "type": "page",
+                "filepath": "docs/content/internal/gateway.md",
+                "title": "Gateway",
+                "icon": "phosphor/regular/arrows-counter-clockwise"
+              },
+              "/event-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/event-service.md",
+                "title": "Event Service",
+                "icon": "phosphor/regular/lightning"
+              },
+              "/kafka-batch-handler": {
+                "type": "page",
+                "filepath": "docs/content/internal/kafka-batch-handler.md",
+                "title": "Kafka Batch Handler",
+                "icon": "phosphor/regular/queue"
+              },
+              "/resource-store": {
+                "type": "page",
+                "filepath": "docs/content/internal/resourcestore.md",
+                "title": "Resource Store",
+                "icon": "phosphor/regular/archive-box"
+              },
+              "/coupon-spec-maintenance": {
+                "type": "page",
+                "filepath": "docs/content/internal/platform/coupon-spec-maintenance.md",
+                "title": "Coupon Spec Maintenance",
+                "icon": "phosphor/regular/wrench"
               }
             }
           }
@@ -271,4 +668,3 @@
         }
       }
     }
-
