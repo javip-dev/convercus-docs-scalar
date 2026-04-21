@@ -1,71 +1,47 @@
-# Administrator Management
+# User Management
 
-## Purpose of Administrators
+Use this guide for administrator access in the SelfService Portal. This page is about portal administrators and operational access control, not about customer or end-user APIs.
 
-Administrators in the SelfService Portal manage the program. Each employee needs specific rights to make changes. These rights are grouped into roles, and one person can have multiple roles. After assigning a role, the user must log in again to activate the new permissions.
+## Administrator Access Model
 
-The system also has Machine-to-Machine (M2M) users for API access. They appear in the admin module but cannot log in to the SelfService Portal.
+Administrators use portal roles to manage the program. One person can hold multiple roles, and role changes usually require a new login before the updated permissions are active.
 
-***
+Machine-to-machine users are separate from portal administrators. They are used for automated API access and do not log in to the SelfService Portal.
 
-## Registration with OAuth and Email Verification
+## Authentication
 
-OAuth is the standard login method. It uses an email address for authentication and can be combined with an external identity provider. Email verification and optional One-Time Password (OTP) add extra security. This does not apply to M2M users.
+OAuth is the standard login model for administrators. Depending on the project setup, authentication can use the Convercus identity provider or an agreed external identity provider. Additional verification such as OTP or other second-factor options may also be enabled.
 
-***
+## Creating and Managing Administrators
 
-## Login with OAuth
+Administrator users are managed in the SelfService Portal. They are not created or updated through the customer-facing User Management API.
 
-* **Standard login**: Enter registered email and password.
-* **Two-Factor Authentication (2FA)**: Optional. Adds a second step after entering the password. Codes can be received via OTP app (e.g., Google Authenticator), email, SMS, or WebAuthn (e.g., Keycloak). Strongly recommended.
+Typical portal actions include:
 
-***
+- inviting a new administrator
+- assigning or changing roles
+- limiting access to a specific partner when needed
+- locking, unlocking, or deleting an administrator
+- triggering password-reset flows for portal users
 
-## Creating a New Administrator
+## Roles
 
-<Callout icon="📘" theme="info">
-  Log in to the SelfService Portal to create and manage Admin users.  
-  _(Admin users cannot be created or modified through the User Management API.)_
-</Callout>
+Roles define which parts of the portal an administrator can use. Some roles can be granted across the full program, while others can be limited to one partner context.
 
-1. **Invite**: Go to _Administrators_ → **Invite New Administrator**. Fill out the form.
-2. **Invitation process**: An email invitation is valid for 4 days. Only the development team can resend it. Program Managers cannot.
-   * Check the user profile: if _Last Session_ = _Never_, the invitation was not accepted.
-   * After acceptance, password reset emails can be sent anytime via the portal.
-   * Applies only to SelfService admins. M2M users are managed differently.
-3. **Enter details**: Username, email, optional first/last name, one or more roles (e.g., Customer Care Agent, Marketing Manager) and optionally a partner assignment.
-4. **Save**: The user receives rights immediately and can log in.
+| Role | Customers | Coupons | News | Admin Mgmt | Program Settings | Partner Info | Special Rights |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Program Manager | ✔ (all or partner) | ✔ (all or partner) | ✔ (all or partner) | ✔ | ✔ | ✔ | — |
+| Operator | ✔ (all or partner) | ✔ (all or partner) | ✔ (all or partner) | ✘ | ✘ | ✔ | — |
+| Marketing Manager | View all / edit partner | ✔ (all or partner) | ✔ (all or partner) | ✘ | ✘ | ✘ | — |
+| Partner Setting Manager | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ (assigned partner) | — |
+| Customer Care Agent | ✔ (all or partner) | ✘ | ✘ | ✘ | ✘ | ✘ | Service only |
+| Care Agent (Delete) | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | Delete users |
+| Care Agent (Book) | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | Book receipts |
+| Care Agent (Write) | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | Lock accounts |
+| Care Agent (Read) | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | View only |
+| Coupon Approval | ✘ | Approve only | ✘ | ✘ | ✘ | ✘ | Final approval |
 
-<Callout icon="📘" theme="info">
-  Add a **Partner** assignment if needed: If the administrator should only access a specific partner (a subset of the loyalty program, limited to certain stores), select the corresponding partner here.
-</Callout>
+## Related Pages
 
-## Managing Administrators
-
-* **Lock**: Blocks login. Status changes to _Locked_.
-* **Unlock**: Reactivates user. Status changes to _Active_.
-* **Reset Password**: Sends reset email.
-* **Delete**: Permanently removes the account.
-
-**Note**: M2M users are for automated API access. They cannot use features like password reset by email.
-
-***
-
-## Rights and Roles
-
-Roles define what Admin users can do. Employees may have multiple roles. A new login is required to activate changes.
-
-Each Role can be program-wide or limited to one partner. Partner-specific roles apply only to that partner’s customers, coupons, or news. Functions not permitted are hidden or disabled. Unauthorized actions are always blocked.
-
-| Role                    | Customers               | Coupons         | News            | Admin Mgmt | Program Settings | Partner Info         | Special Rights |
-| ----------------------- | ----------------------- | --------------- | --------------- | ---------- | ---------------- | -------------------- | -------------- |
-| Program Manager         | ✔ (all/partner)         | ✔ (all/partner) | ✔ (all/partner) | ✔          | ✔                | ✔                    | —              |
-| Operator                | ✔ (all/partner)         | ✔ (all/partner) | ✔ (all/partner) | ✘          | ✘                | ✔                    | —              |
-| Marketing Manager       | View all / Edit partner | ✔ (all/partner) | ✔ (all/partner) | ✘          | ✘                | ✘                    | —              |
-| Partner Setting Manager | ✘                       | ✘               | ✘               | ✘          | ✘                | ✔ (assigned partner) | —              |
-| Customer Care Agent     | ✔ (all/partner)         | ✘               | ✘               | ✘          | ✘                | ✘                    | Service only   |
-| Care Agent (Delete)     | ✔                       | ✘               | ✘               | ✘          | ✘                | ✘                    | Delete users   |
-| Care Agent (Book)       | ✔                       | ✘               | ✘               | ✘          | ✘                | ✘                    | Book receipts  |
-| Care Agent (Write)      | ✔                       | ✘               | ✘               | ✘          | ✘                | ✘                    | Lock accounts  |
-| Care Agent (Read)       | ✔                       | ✘               | ✘               | ✘          | ✘                | ✘                    | View only      |
-| Coupon Approval         | ✘                       | Approve only    | ✘               | ✘          | ✘                | ✘                    | Final approval |
+- Use [Setup and Configuration](/guides/technical-setup/configuration) for environment access and initial authentication setup.
+- Use [User Service](/guides/usage/capabilities/user-service) when you need customer-profile APIs rather than administrator access.

@@ -1,9 +1,20 @@
-# Table definitions: Other Domains
+# DWH Tables: Shared Reference Models
 
-The “Other Domains” group contains  DWH entities like: Memberships, Partners, Stores, Interaction Points, and Users.
+This page documents the shared reporting dimensions used across the `convercus-analytics` warehouse. These objects provide the reference data that other reporting families join against for membership, partner, store, interaction-point, and user context.
 
+## What this domain covers
 
-# TABLE
+These tables are not a miscellaneous bucket. They are the shared reference models that stabilize reporting across loyalty, coupon, and transaction projections.
+
+## Reporting objects in this domain
+
+- `membership`: Links accounts and users with role and opt-in context.
+- `partner`: Partner reference data used across reporting projections.
+- `store`: Store reference data for reporting dimensions.
+- `interaction_point`: Interaction and channel reference data.
+- `user`: User profile data projected into reporting.
+
+## Tables
 
 ## `membership`
 
@@ -12,7 +23,7 @@ The “Other Domains” group contains  DWH entities like: Memberships, Partners
 | id                 | Convercus membershipId                                     | uuid                        |                   |                    | 🟢             | 🔴             | 🟢       | NULL          | 🔴    | NULL       |
 | created_at         | Record creation.                                           | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
 | interaction_id     | Accesspoint used to communicate with the Convercus API (…) | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| last_event_tyoe    | Most recent type of event for the membership.              | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| last_event_type    | Most recent type of event for the membership.              | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | account_id         | Convercus accountId                                        | uuid                        | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
 | user_id            | Convercus userId                                           | uuid                        | user              | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
 | member_role        | Role of the member in the membership.                      | membership_member_role_enum |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
@@ -20,8 +31,8 @@ The “Other Domains” group contains  DWH entities like: Memberships, Partners
 | program_newsletter | Status of the program newsletter.                          | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | data_consent       | User consent for data sharing.                             | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | updated_at         | Last record update.                                        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL       |
-| allowed_opt_ins    | Allowed opt‑ins for this membership.                       | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| declined_opt_ins   | Declined opt‑ins for this membership.                      | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| allowed_opt_ins    | Allowed opt-ins for this membership.                       | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| declined_opt_ins   | Declined opt-ins for this membership.                      | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | partner_id         | Convercus partnerId                                        | text                        | partner           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
 | terminated         | Membership termination flag.                               | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | record_changed_at  | Last record update in DWH.                                 | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL       |
@@ -37,7 +48,7 @@ The “Other Domains” group contains  DWH entities like: Memberships, Partners
 | status             | Status of the partner.                          | partner_status_enum         |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                         |
 | partner_type_label | Type of partner. (STANDARD, NETWORK, AFFILIATE) | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | STANDARD, NETWORK, AFFILIATE |
 | partner_type_name  | Type of the partner name.                       | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                         |
-| network_partner_id | Convercus partnerId of Network‐Partner          | text                        | partner           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                         |
+| network_partner_id | Convercus partnerId of Network-Partner          | text                        | partner           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                         |
 | created_at         | Record creation.                                | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                         |
 | updated_at         | Last record update.                             | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                         |
 | record_changed_at  | Last record update in DWH.                      | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL                         |
@@ -95,7 +106,7 @@ The “Other Domains” group contains  DWH entities like: Memberships, Partners
 | email_address     | Email address of the user.      | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | given_name        | First name                      | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | family_name       | Family name                     | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| street_house_no   | Street + house number           | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| street_house_no   | Street and house number         | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | zip_code          | ZIP code                        | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | city              | City                            | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | country_code      | Country code                    | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
@@ -108,5 +119,3 @@ The “Other Domains” group contains  DWH entities like: Memberships, Partners
 | last_event_type   | Most recent event               | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | record_changed_at | Last record update in DWH       | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL       |
 | phone             | Phone number                    | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-
-``

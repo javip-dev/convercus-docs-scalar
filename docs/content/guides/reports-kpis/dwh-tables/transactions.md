@@ -1,15 +1,19 @@
-# Table definitions: Transaction Domain
+# DWH Tables: Transactions
 
-The Transactions Domain describes all processes at the transaction level:   complete transactions, their line items, tender items, and daily aggregates for reporting/BI.
+This page documents the transaction-focused reporting read models stored in the `convercus-analytics` warehouse. It covers transaction headers, line items, tender items, and the daily aggregate table used for higher-level reporting.
 
-# Transactions Domain – Data Dictionary
+## What this domain covers
 
-The Transactions Domain describes all processes at the transaction level:  
-complete transactions, their line items, tender items, and daily aggregates for reporting/BI.
+The Transactions domain in reporting captures commerce activity, loyalty-linked transaction context, item-level detail, payment detail, and a pre-aggregated daily summary for common reporting use cases.
 
-***
+## Reporting objects in this domain
 
-# TABLES
+- `transaction`: Base transaction rows synchronized into reporting.
+- `transaction_line_item`: Item-level transaction detail.
+- `transaction_tender_item`: Payment and tender-level transaction detail.
+- `transaction_aggregate_daily`: Daily aggregate table grouped for reporting and BI use cases.
+
+## Tables
 
 ## `transaction`
 
@@ -35,12 +39,12 @@ complete transactions, their line items, tender items, and daily aggregates for 
 | last_event_type       | Type of the most recent event.                                                 | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | created_at            | Record creation.                                                               | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL       |
 | updated_at            | Last record update.                                                            | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL       |
-| rating_coupon_ids     | For the coupon ratings for the coupon.                                         | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| external_id           | External identification code .                                                 | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| rating_coupon_ids     | Coupon IDs used for rating-related transaction context.                        | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| external_id           | External identification code.                                                  | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | tax_rate              | Rate of tax applied for this transaction.                                      | numeric(13,2)               |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | record_changed_at     | Last record update in DWH.                                                     | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL       |
 | incentivation_time    | Time when anonymous transaction was linked to an account.                      | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| coalition_programs    | Response of coalition programs: Payback, Miles&More, …                         | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       |               | 🔴    | NULL       |
+| coalition_programs    | Coalition program data payload.                                                | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       |               | 🔴    | NULL       |
 
 ***
 
@@ -52,10 +56,10 @@ complete transactions, their line items, tender items, and daily aggregates for 
 | sequence_number            | Sequential numbers: position of the line item | integer                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | description                | Article name                                  | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | actual_sales_unit_price    | Unit price                                    | numeric(13,2)               |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
-| extended_amount            | Unit price × quantity                         | numeric(13,2)               |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
+| extended_amount            | Unit price multiplied by quantity             | numeric(13,2)               |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | point_relevant             | Whether amount is point relevant              | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | points                     | Points earned                                 | integer                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
-| extra_points_by_coupon_id  | Extra points (coupon-based)                   | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
+| extra_points_by_coupon_id  | Extra points attributed to a coupon ID        | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | base_points_not_rounded    | Base points (not rounded)                     | numeric(13,2)               |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | base_points                | Rounded base points                           | integer                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
 | tax_rate                   | Tax rate                                      | numeric(13,2)               |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL         |
@@ -95,8 +99,6 @@ complete transactions, their line items, tender items, and daily aggregates for 
 
 ***
 
-# AGGREGATED TABLES
-
 ## `transaction_aggregate_daily`
 
 | Column Name           | Column Description                                     | Data Type | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value      | Index | Enum Value                       |
@@ -105,9 +107,14 @@ complete transactions, their line items, tender items, and daily aggregates for 
 | created_at_date       | Creation date of the record                            | date      |                   |                    | 🔴             | 🔴             | 🟢       | NULL               | 🟢    | NULL                             |
 | count_transaction     | Number of transactions                                 | bigint    |                   |                    | 🔴             | 🔴             | 🟢       | NULL               | 🔴    | NULL                             |
 | amount                | Total amount aggregated                                | numeric   |                   |                    | 🔴             | 🔴             | 🟢       | NULL               | 🔴    | NULL                             |
-| point_relevant_amount | Total point‑relevant amount                            | numeric   |                   |                    | 🔴             | 🔴             | 🔴       | NULL               | 🔴    | NULL                             |
+| point_relevant_amount | Total point-relevant amount                            | numeric   |                   |                    | 🔴             | 🔴             | 🔴       | NULL               | 🔴    | NULL                             |
 | transaction_type      | Type of transaction (EARNTRANSACTION, BURNTRANSACTION) | text      |                   |                    | 🔴             | 🔴             | 🟢       | NULL               | 🔴    | EARNTRANSACTION, BURNTRANSACTION |
 | loyalty               | Whether transaction has account (TRUE/FALSE)           | boolean   |                   |                    | 🔴             | 🔴             | 🟢       | NULL               | 🔴    | NULL                             |
 | partner_id            | Convercus partnerId                                    | uuid      | partner           | id                 | 🔴             | 🔴             | 🔴       | NULL               | 🟢    | NULL                             |
 | store_id              | Convercus storeId                                      | uuid      | store             | id                 | 🔴             | 🔴             | 🔴       | NULL               | 🟢    | NULL                             |
 | status_level_id       | Convercus statusLevelId                                | uuid      | status_level      | id                 | 🔴             | 🔴             | 🔴       | NULL               | 🟢    | NULL                             |
+
+## Notes and caveats
+
+- `transaction_aggregate_daily` is a pre-aggregated reporting table, not a view over raw rows returned at query time.
+- It is designed for daily rollups across transaction type, loyalty participation, and partner/store/status-level dimensions.

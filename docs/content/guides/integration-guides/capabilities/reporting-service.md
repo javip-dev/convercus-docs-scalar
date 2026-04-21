@@ -67,6 +67,7 @@ Treat reporting as eventually consistent with the upstream systems. If the sourc
 ## Related Reference and Next Steps
 
 - [Reporting API reference](/report) for endpoints and schemas
-- [Account Service](/usage/account-service) for account-side source behavior
-- [Coupon Service](/usage/coupon-service) for coupon and redemption source behavior
-- [Transaction Service](/usage/transaction-service) for transaction-side source behavior
+- [Account Service](/guides/usage/capabilities/account-service) for account-side source behavior
+- [Coupon Service](/guides/usage/capabilities/coupon-service) for coupon and redemption source behavior
+- [Transaction Service](/guides/usage/capabilities/transaction-service) for transaction-side source behavior
+- [Reporting Overview](/guides/reports-kpis/reporting-overview) for the KPI catalog and DWH reporting docs

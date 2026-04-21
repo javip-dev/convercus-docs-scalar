@@ -1,56 +1,63 @@
 # Preparation for Onboarding
 
-Welcome to your Convercus onboarding journey. This guide is designed to give you a clear, structured overview of the complete onboarding lifecycle — from the first preparation steps to the successful handover to operations. It is your roadmap to understanding what to expect, what to prepare, and how Convercus and your team will work together to bring your loyalty program to life.
+Use this page to prepare the minimum inputs, stakeholders, and decisions needed before kickoff.
 
-The onboarding journey ensures a smooth and coordinated project start, provides transparency on responsibilities and deliverables, and sets the foundation for long-term success.
+## What To Prepare
 
-***
+### Project owner and decision-makers
 
-## Summary
+Nominate one client-side project owner and make sure the people who can approve scope, timelines, and operational decisions are identified early.
 
-By following this guide, you will:
+### Business inputs
 
-* Understand the **full onboarding lifecycle** and its milestones.
-* Know which **deliverables** are expected from you and from Convercus at each stage.
-* Learn how to use our **project tools and communication channels** effectively.
-* Be fully prepared for a **successful go-live** and a seamless **transition to operations**.
+Prepare the core business context for the program:
 
-This documentation addresses Marketing and Loyalty Managers, Project Leads, and IT stakeholders who play an active role in the onboarding process.
+- loyalty objectives
+- included modules and channels
+- launch constraints
+- reporting expectations
 
-***
+### System landscape inputs
 
-## The Onboarding Lifecycle at a Glance
+Document the systems that will connect to Convercus, such as POS, webshop, CRM, marketing tools, and any support tooling that depends on loyalty data.
 
-Your onboarding process with Convercus follows six key phases. Each phase builds on the previous one to ensure a structured, transparent, and successful implementation.
+### Legal and privacy inputs
 
-<Cards columns={3}>
-  <Card title="Preparation for Onboarding" href="https://doc.convercus.io/update/docs/preparation-for-onboarding#/" icon="fa-clipboard-check">
-    Learn what to prepare before onboarding begins – including key data, project prerequisites, and team setup.
-  </Card>
+Prepare the relevant privacy, consent, and data-handling requirements that affect registration, communication, and customer data flows.
 
-  <Card title="Project Onboarding Steps" href="https://doc.convercus.io/update/docs/project-onboarding-steps#/" icon="fa-project-diagram">
-    Understand the structured process of onboarding, milestones, and responsibilities of all stakeholders.
-  </Card>
+### Rollout assumptions and timeline constraints
 
-  <Card title="Deliverables Throughout the Project" href="https://doc.convercus.io/update/docs/deliverables-throughout-the-project#/" icon="fa-tasks">
-    Discover the tangible outputs at each stage and the checkpoints for approval.
-  </Card>
+Capture known rollout dates, blackout periods, vendor dependencies, and any internal approval windows that can affect delivery planning.
 
-  <Card title="Project Tools and Communication" href="https://doc.convercus.io/update/docs/project-tools-and-communication#/" icon="fa-comments">
-    Explore the systems and channels that support efficient collaboration and documentation.
-  </Card>
+## Required Client Inputs
 
-  <Card title="Go-Live" href="https://doc.convercus.io/update/docs/go-live#/" icon="fa-rocket">
-    Learn how the go-live phase works, including testing, validation, and readiness reviews.
-  </Card>
+Bring these inputs into kickoff and early workshops:
 
-  <Card title="Handover to Operations" href="https://doc.convercus.io/update/docs/handover-to-operations#/" icon="fa-exchange-alt">
-    Understand how your project transitions from onboarding to operational excellence and ongoing support.
-  </Card>
-</Cards>
+- POS, webshop, CRM, and email or marketing system overview
+- partner, store, and channel structure
+- loyalty scope, included modules, and optional capabilities
+- preferred identity-provider model: Convercus IdP or client IdP
+- known reporting and KPI expectations
 
-***
+## Stakeholders To Involve
 
-## Final Note
+Make sure these roles are available early:
 
-Your onboarding journey marks the start of a long-term partnership with Convercus. We are committed to supporting you every step of the way — from initial setup to daily operations — ensuring your loyalty program performs at its full potential.
+- client project manager
+- business owner or loyalty lead
+- IT or integration lead
+- operations or support representative when post-launch processes matter
+
+## Readiness Checklist
+
+- A client-side project manager is assigned.
+- The main business and IT stakeholders are known.
+- The system landscape is documented at a high level.
+- The planned loyalty scope is understood.
+- Identity-provider preference is known.
+- Legal and privacy constraints are collected.
+- Known timeline constraints and launch expectations are documented.
+
+## Next Step
+
+Continue with [Project Onboarding Steps](/guides/onboarding/project-steps) for the full project sequence.

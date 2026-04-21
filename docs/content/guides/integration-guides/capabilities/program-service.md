@@ -54,3 +54,6 @@ Deletion is asynchronous. If you remove a program-scoped object, expect a short 
 ## Related Reference and Next Steps
 
 - [Program API reference](/programs)
+- [Partner](/guides/key-concepts/partners) for the business structure under a program
+- [Store](/guides/key-concepts/stores) for outlet-level context inside the hierarchy
+- [Interaction Point](/guides/key-concepts/interaction-points) for request-origin and channel context

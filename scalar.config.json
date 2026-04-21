@@ -190,12 +190,6 @@
                 "filepath": "docs/content/guides/technical-setup/configuration.md",
                 "title": "Configuration",
                 "icon": "phosphor/regular/sliders"
-              },
-              "/program-service": {
-                "type": "page",
-                "filepath": "docs/content/guides/technical-setup/program-service.md",
-                "title": "Program Service",
-                "icon": "phosphor/regular/buildings"
               }
             }
           },
@@ -403,6 +397,18 @@
                     "filepath": "docs/content/guides/integration-guides/capabilities/newsfeed-service.md",
                     "title": "Newsfeed Service",
                     "icon": "phosphor/regular/newspaper-clipping"
+                  },
+                  "/program-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/program-service.md",
+                    "title": "Program Service",
+                    "icon": "phosphor/regular/buildings"
+                  },
+                  "/reporting-service": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/capabilities/reporting-service.md",
+                    "title": "Reporting Service",
+                    "icon": "phosphor/regular/chart-line"
                   }
                 }
               }
@@ -460,12 +466,6 @@
                     "icon": "phosphor/regular/dots-three"
                   }
                 }
-              },
-              "/reporting-service": {
-                "type": "page",
-                "filepath": "docs/content/guides/reports-kpis/reporting-service.md",
-                "title": "Reporting Service",
-                "icon": "phosphor/regular/chart-line"
               }
             }
           }

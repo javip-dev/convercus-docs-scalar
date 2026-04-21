@@ -1,168 +1,59 @@
 # DWH Table Overview
 
-Here is a list of the most important tables of the loyalty platform. Some internal tables are currently not documented.
+These tables and views back the tenant-scoped reporting read models served by the Reporting API and its CSV exports. They describe how reporting data is projected in the warehouse, not which service owns the underlying business records.
 
-# account
+## Source of truth
 
-Stores account records including status information and the latest lifecycle event.
+The source of truth for this section is the `convercus-analytics` repository, which owns the reporting read model and the `report` runtime. Use the following artifacts in this order when verifying details:
 
-***
+- `convercus-analytics` entity definitions for base tables
+- `convercus-analytics` view definitions for derived reporting projections
+- `convercus-analytics` migrations and column comments for schema intent
+- [Reporting API reference](/report) for the public reporting contract
 
-# account_balance
+## How to use this section
 
-Provides calculated loyalty point balances per account, including locked and total points.
+Use the domain pages to understand which reporting objects exist, what they represent, and which columns are available in the read model. Treat these pages as warehouse and projection documentation, not as a replacement for the API reference.
 
-***
+- Use the API reference for endpoint paths, pagination, and export behavior.
+- Use the internal Reporting Service guide for architecture, ingestion, and operational context.
+- Use these DWH pages for object-level reporting schema details.
 
-# account_booking
+## Domain map
 
-Stores loyalty point bookings with metadata and links to related transactions or coupons per account.
-Remark: for a transaction which triggers the application of a Multiplier or extra point coupon booking, you have two lines. The booking for earning regular points linked to the transaction and the booking for the extra points linked to the coupon and the transaction.
+### Accounts and loyalty balance models
 
-***
+- `account`
+- `account_booking`
+- `account_identifier`
+- `account_balance` (view)
+- `account_user` (view)
 
-# account_coupon
+### Coupon and redemption models
 
-Contains coupons assigned to accounts, including validity, visibility and redemption limits.
+- `coupon`
+- `account_coupon`
+- `account_coupon_activations`
+- `account_coupon_assigment`
+- `coupon_batch`
+- `promocode_redemption`
+- `coupon_redemption` (view)
 
-***
+### Transaction and aggregate models
 
-# account_coupon_activations
+- `transaction`
+- `transaction_line_item`
+- `transaction_tender_item`
+- `transaction_aggregate_daily`
 
-Tracks currently active accountCoupon activations without storing historical deactivation records. Coupon redemption does not trigger deactivation.
+### Shared reference models
 
-***
+- `membership`
+- `partner`
+- `store`
+- `interaction_point`
+- `user`
 
-# account_coupon_assigment
+## Notes on tables vs views
 
-Stores coupon assignments to accounts for campaigncoupons, including validity windows and push‑notification metadata.
-
-# account_identifier
-
-Stores personal identifiers, which are alternative identifications for each account. E.g. Cardcodes or an external System Id.
-
-***
-
-# account_level_booking
-
-Stores level-point bookings, used for determining status levels (e.g. Bronze, Silver, Gold).
-
-***
-
-# account_push_permissions
-
-Contains push‑notification permissions at account and device‑level.
-
-# account_status_level
-
-Stores the current status level for each account including the date the status expires.
-
-***
-
-# account_user (view)
-
-Combines account, membership and user data into a unified view.
-
-***
-
-# coupon
-
-Defines coupon master records, including conditions, content and status.
-
-***
-
-# coupon_batch
-
-Contains batch metadata for mass coupon assignments including variables for personalization.
-
-***
-
-# coupon_history
-
-Tracks historical changes to coupon definitions. (To be Deprecated)
-
-***
-
-# coupon_redemption (view)
-
-Stores coupon redemption events per account with partner, store and point information.
-
-***
-
-# interaction_point
-
-Defines system interaction points such as POS cash registers, Webshop or APP.
-
-***
-
-# membership
-
-Stores the relationship between users and accounts, including opt‑ins.
-
-***
-
-# partner
-
-Stores partner configurations and network‑partner relationships.
-
-***
-
-# promocode_redemption
-
-Stores redemption events for promo‑code coupons.
-
-***
-
-# push_token
-
-Stores device tokens for push notifications associated with an account.
-
-***
-
-# status_level
-
-Defines the available loyalty status levels.
-
-***
-
-# status_level_set
-
-Stores grouped status-level definitions and defines which set of statuses is active.
-
-***
-
-# store
-
-Holds store configurations and metadata.
-
-***
-
-# transaction
-
-Stores purchase transactions including loyalty data, amounts and metadata.
-Transactions can be anonymous or linked to a loyalty account. In the latter case, we speak of loyalty transactions and the account_id in this table is populated (account_id is not null).  
-If applicable the transaction creates a point booking. These bookings can be found in the account_booking table. Linked tables with more detail information of the transaction are transaction_line_item and transaction_tender_item.
-
-***
-
-# transaction_aggregate_daily
-
-Contains daily aggregation of the transaction table, summing the transaction amount grouping by partner_id, store_id, status, if it is a loyalty transaction as well as transaction type.
-
-***
-
-# transaction_line_item
-
-Stores the individual purchase positions of a transaction including VAT rates and if it is a SALE or RETURN.
-
-***
-
-# transaction_tender_item
-
-Stores all payment method entries for a transaction.
-
-***
-
-# user
-
-Stores user profiles including personal data and custom properties.
+Base tables store reporting rows synchronized into the tenant warehouse. Views expose derived reporting projections assembled from one or more base tables. When a page documents a view, column names reflect the projection returned by the view definition rather than an independently stored table schema.

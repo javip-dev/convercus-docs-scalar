@@ -1,54 +1,30 @@
 # Technical Setup
 
-Welcome to the **Technical Setup** guide. This section is designed to support your technical teams, IT administrators, and integration partners as they prepare, configure, and validate the environments required for your Convercus solution.
+Use this section for the practical setup work that prepares a Convercus environment for testing and launch.
 
-The technical setup phase lays the foundation for a secure, scalable, and stable implementation. It ensures that all systems — from environments to user roles — are correctly configured and ready for the subsequent onboarding, integration, and go-live phases.
+## What This Section Covers
 
-***
+These guides focus on:
 
-## Summary
+- environment access and first technical validation
+- program and environment preparation from staging to production
+- administrator access and role setup
+- DNS-based outbound IP whitelisting for webhook traffic
 
-By following this guide, you will:
-
-* Understand how to **prepare your environments** for Convercus staging and production.
-* Learn how to **configure and connect systems** to the Convercus platform.
-* Manage **users and permissions** effectively.
-* Ensure your implementation meets all **technical and certification requirements**.
-
-This documentation is primarily intended for IT stakeholders, technical project managers, and system integrators who are responsible for setup, access management, and validation of the technical environment.
-
-***
-
-## The Technical Setup Overview
-
-Your technical setup consists of five major steps that together ensure a seamless transition from preparation to operation.
-
-<Cards columns={3}>
-  <Card title="Setup & Configuration" href="https://doc.convercus.io/docs/setup-and-configuration#/" icon="fa-cogs">
-    Learn how to set up your Convercus environments, install required components, and configure essential services.
+<Cards columns={2}>
+  <Card title="Setup and Configuration" href="/guides/technical-setup/configuration" icon="fa-cogs">
+    Set up environment access, authentication, and the first technical validation steps.
   </Card>
 
-  <Card title="Environment Preparation & Program Setup" href="https://doc.convercus.io/docs/environment-preparation-program-setup#/" icon="fa-database">
-    Understand the environment structure and prepare the initial program configuration for staging and production.
+  <Card title="Environment and Program Setup" href="/guides/technical-setup/environment-and-program-setup" icon="fa-database">
+    Prepare staging and production environments and align the main setup responsibilities.
   </Card>
 
-  <Card title="User Management" href="https://doc.convercus.io/docs/user-management#/" icon="fa-users">
-    Set up and maintain user roles, permissions, and authentication methods for your team and integration partners.
+  <Card title="User Management" href="/guides/technical-setup/user-management" icon="fa-users">
+    Manage administrator access, roles, and portal-based user operations.
   </Card>
 
-  <Card title="Configure Environment (Coming Soon)" href="" icon="fa-sliders-h">
-    Advanced configuration steps to fine-tune integrations, APIs, and data flows for your Convercus instance.
-  </Card>
-
-  <Card title="Testing & Certification (Coming Soon)" href="" icon="fa-check-circle">
-    Guidelines for final validation, technical testing, and certification before production go-live.
+  <Card title="IP Whitelisting via DNS" href="/guides/technical-setup/ip-whitelisting" icon="fa-shield-alt">
+    Whitelist Convercus outbound traffic through stable DNS entries instead of fixed IPs.
   </Card>
 </Cards>
-
-
-
-***
-
-## Final Note
-
-The technical setup is a key milestone in your Convercus journey. It ensures that your environment is ready for data exchange, user operations, and production deployment. Our team and documentation resources are available to assist you through each configuration, validation, and certification step — ensuring your system is stable, secure, and fully aligned with Convercus standards.

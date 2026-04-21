@@ -1,8 +1,20 @@
-# Table definitions: Accounts Domain
+# DWH Tables: Accounts
 
-The Accounts domain forms the core of the loyalty program.   It includes accounts, transactions, coupons per account, identifiers, and views for linking accounts and user data.
+This page documents the account-centric reporting read models exposed from the `convercus-analytics` warehouse. It covers base account records, booking projections, identifier mappings, and derived balance and account-user views.
 
-# TABLES
+## What this domain covers
+
+The Accounts domain in reporting focuses on account state and account-linked loyalty activity. These objects are optimized for read and export use cases rather than transactional ownership.
+
+## Reporting objects in this domain
+
+- `account`: Base account record synchronized into the reporting warehouse.
+- `account_booking`: Loyalty point booking rows linked to accounts, transactions, and coupons.
+- `account_identifier`: Alternative identifiers attached to accounts.
+- `account_balance` (view): Derived points, locked points, and total points per account.
+- `account_user` (view): Projection that joins account, membership, and user attributes.
+
+## Tables
 
 ## `account`
 
@@ -30,14 +42,14 @@ The Accounts domain forms the core of the loyalty program.   It includes account
 | user_name         | Last modified by                                                    | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | store_id          | Convercus storeId                                                   | uuid                        | store              | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | partner_id        | Convercus partnerId                                                 | uuid                        | partner            | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🟢    | NULL       |
-| identifier_code   | FK to account_identifier.code or (depending on customer) account_id | text                        | account_identifier | code               | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| identifier_code   | FK to account_identifier.code or, in some tenant implementations, account_id | text                  | account_identifier | code               | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | booking_time      | Timestamp when booking happened                                     | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | value_time        | Timestamp from which points are available                           | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | booking_type_code | Type of booking (REV, COU, GWB, MRG, END, EXP …)                    | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | reason            | Manual reason for booking (also APP text)                           | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | merged_from       | Original account during merge                                       | text                        | account            | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| reference_id      | DEPRECATED                                                          | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
-| booking_type      | EARN (points), BURN (pay with points), STORNO                       | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| reference_id      | Deprecated legacy reference field                                  | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
+| booking_type      | EARN or BURN booking classification                                | text                        |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | locked            | Points locked before value_time                                     | boolean                     |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | storno            | Negative correction                                                 | boolean                     |                    |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL       |
 | created_at        | Record creation                                                     | timestamp without time zone |                    |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL       |
@@ -51,29 +63,27 @@ The Accounts domain forms the core of the loyalty program.   It includes account
 
 ## `account_identifier`
 
-| Column Name            | Column Description                                        | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value                                             |
-| ---------------------- | --------------------------------------------------------- | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ------------------------------------------------------ |
-| id                     | Combination of identifierId & accountId converted to UUID | uuid                        |                   |                    | 🟢             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                                   |
-| user_id                | Convercus userId of membership=OWNER                      | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| account_id             | Convercus accountId                                       | character varying           | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| identifier_id          | Convercus identifierId                                    | character varying           |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                                   |
-| type                   | Type of identifier.                                       | identifier_type_enum        |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | APPCODE, CARDCODE, EXTERNALCODE, PAYBACK, MILESANDMORE |
-| code                   | Identifier code                                           | character varying           |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                                   |
-| displayCode            | Display code                                              | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| status                 | Identifier status                                         | identifier_status_enum      |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | ACTIVE, LOCKED, TERMINATED                             |
-| locked                 | Locked flag                                               | boolean                     |                   |                    | 🔴             | 🔴             | 🟢       | FALSE         | 🔴    | NULL                                                   |
-| created_at             | Created                                                   | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                                   |
-| updated_at             | Updated                                                   | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                                   |
-| interaction_id         | Interaction ID                                            | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| user_name              | Last modified by                                          | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| merged_from_account_id | Account ID before merge                                   | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| merged                 | Merge flag                                                | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | FALSE         | 🔴    | NULL                                                   |
-| last_event_type        | Last event                                                | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                                   |
-| record_changed_at      | Last change in DWH                                        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL                                                   |
+| Column Name            | Column Description                                        | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value | Index | Enum Value                             |
+| ---------------------- | --------------------------------------------------------- | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | -------------------------------------- |
+| id                     | Combination of identifierId and accountId converted to UUID | uuid                      |                   |                    | 🟢             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                   |
+| user_id                | Convercus userId of membership=OWNER                      | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| account_id             | Convercus accountId                                       | character varying           | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| identifier_id          | Convercus identifierId                                    | character varying           |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                   |
+| type                   | Type of identifier.                                       | identifier_type_enum        |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | APPCODE, CARDCODE, EXTERNALCODE, ID    |
+| code                   | Identifier code                                           | character varying           |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | NULL                                   |
+| displayCode            | Display code                                              | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| status                 | Identifier status                                         | identifier_status_enum      |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🔴    | ACTIVE, LOCKED, TERMINATED             |
+| locked                 | Locked flag                                               | boolean                     |                   |                    | 🔴             | 🔴             | 🟢       | FALSE         | 🔴    | NULL                                   |
+| created_at             | Created                                                   | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                   |
+| updated_at             | Updated                                                   | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL          | 🟢    | NULL                                   |
+| interaction_id         | Interaction ID                                            | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| user_name              | Last modified by                                          | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| merged_from_account_id | Account ID before merge                                   | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| merged                 | Merge flag                                                | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | FALSE         | 🔴    | NULL                                   |
+| last_event_type        | Last event                                                | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                   |
+| record_changed_at      | Last change in DWH                                        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()         | 🟢    | NULL                                   |
 
-***
-
-# VIEWS
+## Views
 
 ## `account_balance`
 
@@ -81,10 +91,10 @@ The Accounts domain forms the core of the loyalty program.   It includes account
 | -------------- | --------------------------------------- | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | ------------- | ----- | ------------------------------------ |
 | account_id     | Convercus accountId                     | uuid                        | account           | id                 | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
 | account_status | Status of the Convercus account.        | account_status_enum         |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | ACTIVE, INACTIVE, LOCKED, TERMINATED |
-| points         | Points available (value_time \<= now()) | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
-| locked_points  | Locked points (value_time > now())      | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
-| total_points   | Sum of points + locked_points           | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
-| updated_at     | Update timestamp                        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| points         | Points available (`value_time <= now()`) | numeric                    |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| locked_points  | Locked points (`value_time > now()`)    | numeric                    |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| total_points   | Sum of available and locked points      | numeric                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
+| updated_at     | Latest update timestamp used by the view | timestamp without time zone |                  |                    | 🔴             | 🔴             | 🔴       | NULL          |       | NULL                                 |
 
 ***
 
@@ -110,7 +120,7 @@ The Accounts domain forms the core of the loyalty program.   It includes account
 | record_changed_at | Last record update in DWH        | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
 | interaction_id    | Interaction ID (from membership) | character varying           | interaction_point | interaction_id     | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
 | membership_id     | Membership ID                    | uuid                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
-| last_event_tyoe   | Last event on membership         | character varying           |                   |                    | 🔴             | 🔴             | 🔴       |               | 🔴    | NULL                                 |
+| last_event_type   | Last event on membership         | character varying           |                   |                    | 🔴             | 🔴             | 🔴       |               | 🔴    | NULL                                 |
 | partner_id        | Partner ID (from membership)     | text                        | partner           | id                 | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
 | member_role       | Member role                      | membership_member_role_enum |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
 | allowed_opt_ins   | Allowed opt-ins                  | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
@@ -118,4 +128,8 @@ The Accounts domain forms the core of the loyalty program.   It includes account
 | anonymized        | User anonymized                  | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
 | custom_properties | Custom properties                | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL          | 🔴    | NULL                                 |
 
-``
+## Notes and caveats
+
+- `account_balance` and `account_user` are views, not base tables.
+- `account_balance` is derived from `account` and `account_booking`.
+- `account_user` is derived from `account`, `membership`, and `user`.
