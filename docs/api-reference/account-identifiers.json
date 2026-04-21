@@ -4,50 +4,56 @@
       "Identifier": {
         "properties": {
           "accountId": {
-            "description": "technical accountId",
+            "description": "Technical account identifier when the identifier is already assigned to an account.",
             "example": "b3166c5e-68c2-4a47-88aa-67ce2e4e4f4c",
             "type": "string"
           },
           "batchId": {
-            "description": "unique id of the batch when identifier is created by batch",
+            "description": "Unique batch identifier when the identifier was generated as part of a batch.",
             "example": 101,
             "format": "int64",
             "type": "integer"
           },
           "displayCode": {
-            "description": "can be used for other formats",
+            "description": "Human-friendly rendering of the identifier code when a formatted variant is available.",
             "example": "BLA-123-456Q",
             "type": "string"
           },
           "identifierCode": {
-            "description": "alphanumeric code length 10",
+            "description": "Identifier code value.",
             "example": "BLA123456Q",
             "type": "string"
           },
           "identifierId": {
-            "description": "technical Id",
+            "description": "Technical identifier ID.",
             "example": "a3166c5e-68c2-4a47-88aa-67ce2e4e4f4c",
             "type": "string"
           },
           "identifierStatus": {
-            "description": "shows the current state of the identifier",
+            "description": "Current lifecycle state of the identifier.",
             "enum": ["ACTIVE", "CREATED", "TERMINATED"],
             "example": "ACTIVE",
-            "type": "string"
+            "type": "string",
+            "x-enum-descriptions": [
+              "The identifier is assigned and usable.",
+              "The identifier has been created but is not yet active on an account.",
+              "The identifier has been terminated and can no longer be used."
+            ]
           },
           "identifierType": {
+            "description": "Identifier format or business type.",
             "enum": ["APPCODE", "CARDCODE", "EXTERNALID", "PAYBACK"],
             "type": "string"
           },
           "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
           "locked": { "example": false, "type": "boolean" },
           "program": {
-            "description": "identifies the loyalty program",
+            "description": "Loyalty program that owns the identifier.",
             "example": "p4m",
             "type": "string"
           },
           "userId": {
-            "description": "technical userId when the identifier is mapped to a user",
+            "description": "Technical user ID when the identifier is linked to a user.",
             "example": "c3166c5e-68c2-4a47-88aa-67ce2e4e4f4c",
             "type": "string"
           }
@@ -58,7 +64,7 @@
       "IdentifierBatch": {
         "properties": {
           "activeIdentifierCount": {
-            "description": "number of the identifiers that are active and can be used",
+            "description": "Number of generated identifiers that are active and usable.",
             "example": 10000,
             "format": "int64",
             "type": "integer"
@@ -70,49 +76,55 @@
             "type": "integer"
           },
           "createdAt": {
-            "description": "created Timestamp in ISO-8601 format",
+            "description": "Batch creation timestamp in ISO-8601 format.",
             "example": "2019-12-06T11:15:45.000Z",
             "type": "string"
           },
           "createdIdentifierCount": {
-            "description": "number of the identifiers that are created with te batch",
+            "description": "Number of identifiers that have been created for the batch so far.",
             "example": 10000,
             "format": "int64",
             "type": "integer"
           },
           "description": {
-            "description": "text which more information about the batch",
+            "description": "Operator-provided description for the batch.",
             "example": "Flyer XY",
             "type": "string"
           },
           "finishedAt": {
-            "description": "finsihed Timestamp in ISO-8601 format",
+            "description": "Batch completion timestamp in ISO-8601 format when processing has finished.",
             "example": "2019-12-06T11:15:45.000Z",
             "type": "string"
           },
           "identifierCount": {
-            "description": "number of the identifiers that are created with te batch",
+            "description": "Total number of identifiers requested for the batch.",
             "example": 10000,
             "format": "int64",
             "type": "integer"
           },
           "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
           "program": {
-            "description": "identifies the loyalty program",
+            "description": "Loyalty program that owns the batch.",
             "example": "p4m",
             "type": "string"
           },
           "status": {
+            "description": "Current processing state of the batch.",
             "enum": ["COMPLETED", "CREATE_COMPLETED", "PENDING"],
-            "type": "string"
+            "type": "string",
+            "x-enum-descriptions": [
+              "Batch creation and identifier activation are complete.",
+              "All identifiers have been created, but follow-up processing is still converging.",
+              "Batch processing is still running."
+            ]
           },
           "urlFile": {
-            "description": "URL to file containing the identifiers",
+            "description": "Resource URL for the generated batch export file when it has been stored.",
             "example": "/programs/con/resources/batch-9-con",
             "type": "string"
           },
           "userName": {
-            "description": "admin user who created the batch",
+            "description": "Admin user who created the batch.",
             "example": "mustermann",
             "type": "string"
           }
@@ -123,7 +135,7 @@
       "IdentifierBatchData": {
         "properties": {
           "description": {
-            "description": "text which more information about the batch",
+            "description": "Operator-provided description for the batch.",
             "example": "Flyer XY",
             "type": "string"
           },
@@ -142,12 +154,12 @@
       "IdentifierBatchV3Data": {
         "properties": {
           "description": {
-            "description": "text which more information about the batch",
+            "description": "Operator-provided description for the batch.",
             "example": "Flyer XY",
             "type": "string"
           },
           "format": {
-            "description": "format (optional for v4)",
+            "description": "Requested code format for configured batch generation.",
             "enum": ["ALPHANUMERIC", "NUMERIC", "EAN13"],
             "type": "string"
           },
@@ -159,14 +171,14 @@
           },
           "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
           "length": {
-            "description": "total length",
+            "description": "Requested total identifier length.",
             "example": 10,
             "format": "int32",
             "maximum": 20,
             "type": "integer"
           },
           "prefix": {
-            "description": "numeric prefix for numeric formats",
+            "description": "Numeric prefix used for numeric-based formats.",
             "example": "20",
             "type": "string"
           },
@@ -222,12 +234,16 @@
       "Bearer": { "bearerFormat": "JWT", "scheme": "bearer", "type": "http" }
     }
   },
-  "info": { "title": "Convercus API", "version": "2.0.0" },
+  "info": {
+    "description": "Manage identifier inventory and identifier lifecycle operations for account-linked loyalty programs. The API supports batch generation, batch export, identifier lookup, and identifier termination, including legacy batch-creation routes retained for existing integrations.",
+    "title": "Account Identifiers API",
+    "version": "2.0.0"
+  },
   "openapi": "3.0.1",
   "paths": {
     "/identifierbatches": {
       "get": {
-        "description": "returns all identifierbatches",
+        "description": "List identifier batches for the current program.",
         "operationId": "getBatchesUsingGET",
         "parameters": [
           {
@@ -256,12 +272,11 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "list all identifierbatches",
-        "tags": ["IdentifierBatch"]
+        "summary": "List batches",
+        "tags": ["Identifier Batches"]
       },
       "post": {
-        "description": "Performs a new batch based on the given parameters",
+        "description": "Legacy batch-creation endpoint retained for existing integrations.",
         "operationId": "createBatchUsingPOST",
         "parameters": [
           {
@@ -290,15 +305,14 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "Performs a new Identifierbatch",
-        "tags": ["IdentifierBatch"],
+        "summary": "Create batch",
+        "tags": ["Identifier Batches Legacy"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/identifierbatches/{batchId}": {
       "get": {
-        "description": "return the specific IdentifierBatch",
+        "description": "Return batch status and summary details for one identifier batch.",
         "operationId": "getBatchUsingGET",
         "parameters": [
           {
@@ -331,14 +345,13 @@
           "404": { "content": {}, "description": "Not found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "return the specific IdentifierBatch",
-        "tags": ["IdentifierBatch"]
+        "summary": "Get batch",
+        "tags": ["Identifier Batches"]
       }
     },
     "/identifierbatches/{batchId}/identifiers": {
       "get": {
-        "description": "return all batch specific identifiers",
+        "description": "Return the identifiers generated for one batch as JSON or CSV export content.",
         "operationId": "getIdentifiersByBatchIdUsingGET",
         "parameters": [
           {
@@ -387,14 +400,13 @@
           "404": { "content": {}, "description": "Not found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "return all identifiers that belongs to the specific batchId",
-        "tags": ["IdentifierBatch"]
+        "summary": "Export batch identifiers",
+        "tags": ["Identifier Batches"]
       }
     },
     "/identifiers/{identifierId}": {
       "delete": {
-        "description": "Terminates an Identifier",
+        "description": "Mark the identifier as terminated so it can no longer be used. This operation changes identifier state instead of hard-deleting the record.",
         "operationId": "terminateIdentifierUsingDELETE",
         "parameters": [
           {
@@ -420,12 +432,11 @@
           "404": { "content": {}, "description": "Not found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "Terminates an Identifier",
-        "tags": ["Identifier"]
+        "summary": "Terminate identifier",
+        "tags": ["Identifiers"]
       },
       "get": {
-        "description": "return the specific Identifier",
+        "description": "Return one non-terminated identifier by technical ID.",
         "operationId": "getIdentifierUsingGET",
         "parameters": [
           {
@@ -457,14 +468,13 @@
           "404": { "content": {}, "description": "Not found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "return the specific Identifier",
-        "tags": ["Identifier"]
+        "summary": "Get identifier",
+        "tags": ["Identifiers"]
       }
     },
     "/v2/identifierbatches": {
       "post": {
-        "description": "Performs a new batch based on the given parameters",
+        "description": "Legacy batch-creation endpoint retained for existing integrations.",
         "operationId": "createBatchUsingV2POST",
         "parameters": [
           {
@@ -499,15 +509,14 @@
           "404": { "content": {}, "description": "Not Found" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "Performs a new Identifierbatch",
-        "tags": ["IdentifierBatch V2"],
+        "summary": "Create batch",
+        "tags": ["Identifier Batches Legacy"],
         "x-codegen-request-body-name": "body"
       }
     },
     "/v3/identifierbatches": {
       "post": {
-        "description": "Creates an asynchronous identifier batch. The response body contains the created batch and the Location header points to /v2/identifierbatches/{batchId} for batch polling.",
+        "description": "Create an asynchronous identifier batch. The response body contains the created batch and the Location header points clients to the unversioned batch-status route for follow-up polling.",
         "operationId": "/v3/identifierbatches",
         "parameters": [
           {
@@ -540,13 +549,39 @@
           "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
           "500": { "content": {}, "description": "Error" }
         },
-        "security": [{ "Bearer": [] }],
-        "summary": "Performs a new Identifier batch",
-        "tags": ["IdentifierBatch V3"],
+        "summary": "Create batch",
+        "tags": ["Identifier Batches"],
         "x-codegen-request-body-name": "body"
       }
     }
   },
-  "servers": [{ "url": "https://staging.convercus.io/" }],
-  "tags": []
+  "security": [{ "Bearer": [] }],
+  "servers": [
+    { "url": "https://staging.convercus.io/", "description": "Staging" },
+    { "url": "https://api.convercus.io/", "description": "Production" }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": ["Identifiers", "Identifier Batches"]
+    },
+    {
+      "name": "Legacy",
+      "tags": ["Identifier Batches Legacy"]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Identifiers",
+      "description": "Retrieve identifier records and terminate identifiers that should no longer be used."
+    },
+    {
+      "name": "Identifier Batches",
+      "description": "Create identifier batches, inspect batch status, and export generated identifiers."
+    },
+    {
+      "name": "Identifier Batches Legacy",
+      "description": "Superseded batch-creation operations kept visible for existing integrators."
+    }
+  ]
 }

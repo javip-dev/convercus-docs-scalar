@@ -114,6 +114,8 @@ The account aggregate is the account-owned internal projection of current state.
 
 An identifier is an external handle such as a card, code, or alias used to resolve the account. Account flows attach identifiers in account context, but the dedicated `identifier` service owns lock state and generation logic.
 
+This guide stays focused on account-scoped identifier behavior. Bulk identifier generation, batch polling or export, and inventory-style identifier administration are documented under [Account Identifiers](/internal/account-identifiers).
+
 ### AccountBalance and Reservation State
 
 The account balance is the points view of the account. Reservation moves points out of the immediately spendable pool without deleting them from the account.
@@ -154,6 +156,8 @@ sequenceDiagram
 ```
 
 The important point is that account-side intent and identifier-side ownership are deliberately split.
+
+If the debugging question is about batch creation, batch progress, or exported identifier files rather than account attachment, move to the [Account Identifiers](/internal/account-identifiers) guide and the [Account Identifiers API reference](/account-identifiers).
 
 ### Composite reads and account details
 
@@ -216,7 +220,7 @@ Owns account-coupon state, coupon-redemption views, and the wider coupon lifecyc
 
 ### `identifier`
 
-Owns identifier generation, issuer lookup, lock and unlock state, and asynchronous identifier-batch behavior.
+Owns identifier generation, issuer lookup, lock and unlock state, and asynchronous identifier-batch behavior. The dedicated batch and inventory flows are covered in [Account Identifiers](/internal/account-identifiers).
 
 ### `ratingengine`
 
@@ -253,6 +257,7 @@ The practical consequence is that read-after-write assumptions are safe only for
 ## Related Specs and Adjacent Domains
 
 - [Account API reference](/account): contract truth for the account surface
+- [Account Identifiers](/internal/account-identifiers): internal guide for identifier inventory, batch generation, and batch export behavior
+- [Account Identifiers API reference](/account-identifiers): contract truth for the standalone identifier-management surface
 - [Coupon Service](/internal/coupon-service): adjacent domain guide for account-coupon ownership and redemption behavior
 - [User Service](/internal/user-service): adjacent domain guide for program-scoped user profiles and registration flows
-

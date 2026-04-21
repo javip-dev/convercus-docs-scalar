@@ -32,7 +32,9 @@ The details response is the enriched account view. Use it when you need more tha
 
 ### Identifier
 
-Identifiers are external handles such as card numbers, barcodes, or aliases that resolve an account. They are how most real integrations find the account they want to read or operate on.
+Identifiers are external handles such as card numbers, barcodes, or aliases that resolve an account. In the account surface, the identifier story is account-scoped: resolving an account, attaching identifiers to an account, and working through account workflows that start from that identifier.
+
+Bulk identifier generation, batch polling, and identifier export are documented separately under [Account Identifiers](/usage/account-identifiers).
 
 ### Balance and reservation state
 
@@ -62,6 +64,8 @@ Account creation establishes the loyalty container. After that, clients typicall
 ### Resolve or attach identifiers
 
 Use identifiers when the account is known by a card, code, or similar external handle. Identifier operations are often part of onboarding, replacement, and account-lookup flows.
+
+If the task is generating pools of identifiers, monitoring batch progress, or exporting generated codes, use [Account Identifiers](/usage/account-identifiers) and the [Account Identifiers API reference](/account-identifiers) instead of the broader account guide.
 
 ### Inspect balances and reservation-sensitive state
 
@@ -97,5 +101,7 @@ Use the account-facing coupon views when the integration needs to show what this
 ## Related Reference and Next Steps
 
 - [Account API reference](/account) for endpoints and schemas
+- [Account Identifiers](/usage/account-identifiers) for identifier inventory, batch generation, and batch export workflows
+- [Account Identifiers API reference](/account-identifiers) for standalone identifier-management endpoints
 - [Coupon Service](/usage/coupon-service) for coupon and account-coupon behavior
 - [User Service](/usage/user-service) when the adjacent workflow is user registration or profile management

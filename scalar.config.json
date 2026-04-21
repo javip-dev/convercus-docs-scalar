@@ -34,6 +34,12 @@
                 "title": "Account Service",
                 "icon": "phosphor/regular/user"
               },
+              "/account-identifiers": {
+                "type": "page",
+                "filepath": "docs/content/account-identifiers.md",
+                "title": "Account Identifiers",
+                "icon": "phosphor/regular/user"
+              },
               "/rule-engine": {
                 "type": "page",
                 "filepath": "docs/content/rule-engine.md",
@@ -113,6 +119,12 @@
                 "title": "Account Service",
                 "icon": "phosphor/regular/user"
               },
+              "/account-identifiers": {
+                "type": "page",
+                "filepath": "docs/content/internal/account-identifiers.md",
+                "title": "Account Identifiers",
+                "icon": "phosphor/regular/user"
+              },
               "/transaction-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/transaction-service.md",
@@ -184,6 +196,12 @@
                 "type": "openapi",
                 "filepath": "docs/api-reference/account.json",
                 "title": "Account API",
+                "icon": "phosphor/regular/user"
+              },
+              "/account-identifiers": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/account-identifiers.json",
+                "title": "Account Identifiers API",
                 "icon": "phosphor/regular/user"
               },
               "/transaction": {
