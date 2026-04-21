@@ -46,6 +46,24 @@
                 "title": "Transaction Service",
                 "icon": "phosphor/regular/receipt"
               },
+              "/workflow-service": {
+                "type": "page",
+                "filepath": "docs/content/workflow-service.md",
+                "title": "Workflow Service",
+                "icon": "phosphor/regular/share-network"
+              },
+              "/reporting-service": {
+                "type": "page",
+                "filepath": "docs/content/reporting-service.md",
+                "title": "Reporting Service",
+                "icon": "phosphor/regular/chart-bar"
+              },
+              "/search-service": {
+                "type": "page",
+                "filepath": "docs/content/search-service.md",
+                "title": "Search Service",
+                "icon": "phosphor/regular/magnifying-glass"
+              },
               "/push-notification-service": {
                 "type": "page",
                 "filepath": "docs/content/push-notification-service.md",
@@ -101,6 +119,24 @@
                 "title": "Transaction Service",
                 "icon": "phosphor/regular/receipt"
               },
+              "/workflow-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/workflow-service.md",
+                "title": "Workflow Service",
+                "icon": "phosphor/regular/share-network"
+              },
+              "/reporting-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/reporting-service.md",
+                "title": "Reporting Service",
+                "icon": "phosphor/regular/chart-bar"
+              },
+              "/search-service": {
+                "type": "page",
+                "filepath": "docs/content/internal/search-service.md",
+                "title": "Search Service",
+                "icon": "phosphor/regular/magnifying-glass"
+              },
               "/push-notification-service": {
                 "type": "page",
                 "filepath": "docs/content/internal/push-notification-service.md",
@@ -155,6 +191,24 @@
                 "filepath": "docs/api-reference/transaction.json",
                 "title": "Transaction API",
                 "icon": "phosphor/regular/receipt"
+              },
+              "/workflows": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/workflows.json",
+                "title": "Workflow API",
+                "icon": "phosphor/regular/share-network"
+              },
+              "/report": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/report.json",
+                "title": "Reporting API",
+                "icon": "phosphor/regular/chart-bar"
+              },
+              "/search": {
+                "type": "openapi",
+                "filepath": "docs/api-reference/search.json",
+                "title": "Search API",
+                "icon": "phosphor/regular/magnifying-glass"
               },
               "/push-notification": {
                 "type": "openapi",

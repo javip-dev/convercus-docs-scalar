@@ -1,0 +1,5649 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/reports/v4/account-balance/export": {
+      "get": {
+        "operationId": "AccountBalanceReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Balance"
+        ],
+        "summary": "Export account balances",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-balance": {
+      "get": {
+        "operationId": "AccountBalanceReportV4Controller_getAll",
+        "summary": "List account balances",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountBalance"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Balance"
+        ],
+        "description": "The `recordChangedAt` sort field is not supported for this report."
+      }
+    },
+    "/reports/v4/account-booking/export": {
+      "get": {
+        "operationId": "AccountBookingReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Booking"
+        ],
+        "summary": "Export account bookings",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-booking": {
+      "get": {
+        "operationId": "AccountBookingReportV4Controller_getAll",
+        "summary": "List account bookings",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountBooking"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Booking"
+        ]
+      }
+    },
+    "/reports/v4/account-coupon-activations/export": {
+      "get": {
+        "operationId": "AccountCouponActivationsReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Coupon Activations"
+        ],
+        "summary": "Export account coupon activations",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-coupon-activations": {
+      "get": {
+        "operationId": "AccountCouponActivationsReportV4Controller_getAll",
+        "summary": "List account coupon activations",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountCouponActivations"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Coupon Activations"
+        ]
+      }
+    },
+    "/reports/v4/account-coupon/export": {
+      "get": {
+        "operationId": "AccountCouponReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Coupon"
+        ],
+        "summary": "Export account coupons",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-coupon": {
+      "get": {
+        "operationId": "AccountCouponReportV4Controller_getAll",
+        "summary": "List account coupons",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountCoupon"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Coupon"
+        ]
+      }
+    },
+    "/reports/v4/account-identifier/export": {
+      "get": {
+        "operationId": "AccountIdentifierReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Identifier"
+        ],
+        "summary": "Export account identifiers",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-identifier": {
+      "get": {
+        "operationId": "AccountIdentifierReportV4Controller_getAll",
+        "summary": "List account identifiers",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountIdentifier"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Identifier"
+        ]
+      }
+    },
+    "/reports/v4/account-level-booking/export": {
+      "get": {
+        "operationId": "AccountLevelBookingReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Level Booking"
+        ],
+        "summary": "Export account level bookings",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-level-booking": {
+      "get": {
+        "operationId": "AccountLevelBookingReportV4Controller_getAll",
+        "summary": "List account level bookings",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountLevelBooking"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Level Booking"
+        ]
+      }
+    },
+    "/reports/v4/account/export": {
+      "get": {
+        "operationId": "AccountReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ],
+        "summary": "Export accounts",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account": {
+      "get": {
+        "operationId": "AccountReportV4Controller_getAll",
+        "summary": "List accounts",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Account"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/reports/v4/account-snapshot/export": {
+      "get": {
+        "operationId": "AccountSnapshotReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Snapshot"
+        ],
+        "summary": "Export account snapshots",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-snapshot": {
+      "get": {
+        "operationId": "AccountSnapshotReportV4Controller_getAll",
+        "summary": "List account snapshots",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountSnapshot"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Snapshot"
+        ]
+      }
+    },
+    "/reports/v4/account-status-level/export": {
+      "get": {
+        "operationId": "AccountStatusLevelReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account Status Level"
+        ],
+        "summary": "Export account status levels",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-status-level": {
+      "get": {
+        "operationId": "AccountStatusLevelReportV4Controller_getAll",
+        "summary": "List account status levels",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountStatusLevel"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account Status Level"
+        ]
+      }
+    },
+    "/reports/v4/account-user/export": {
+      "get": {
+        "operationId": "AccountUserReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account User"
+        ],
+        "summary": "Export account users",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/account-user": {
+      "get": {
+        "operationId": "AccountUserReportV4Controller_getAll",
+        "summary": "List account users",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountUser"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account User"
+        ]
+      }
+    },
+    "/reports/v4/coupon-redemption/export": {
+      "get": {
+        "operationId": "CouponRedemptionReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Coupon Redemption"
+        ],
+        "summary": "Export coupon redemptions",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/coupon-redemption": {
+      "get": {
+        "operationId": "CouponRedemptionReportV4Controller_getAll",
+        "summary": "List coupon redemptions",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CouponRedemption"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Coupon Redemption"
+        ]
+      }
+    },
+    "/reports/v4/coupon/export": {
+      "get": {
+        "operationId": "CouponReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Coupon"
+        ],
+        "summary": "Export coupons",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/coupon": {
+      "get": {
+        "operationId": "CouponReportV4Controller_getAll",
+        "summary": "List coupons",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Coupon"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Coupon"
+        ]
+      }
+    },
+    "/reports/v4/interaction-points/export": {
+      "get": {
+        "operationId": "InteractionPointReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Interaction Point"
+        ],
+        "summary": "Export interaction points",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/interaction-points": {
+      "get": {
+        "operationId": "InteractionPointReportV4Controller_getAll",
+        "summary": "List interaction points",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/InteractionPoint"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Interaction Point"
+        ]
+      }
+    },
+    "/reports/v4/membership/export": {
+      "get": {
+        "operationId": "MembershipReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Membership"
+        ],
+        "summary": "Export memberships",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/membership": {
+      "get": {
+        "operationId": "MembershipReportV4Controller_getAll",
+        "summary": "List memberships",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Membership"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
+    "/reports/v4/news-post/export": {
+      "get": {
+        "operationId": "NewsPostReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "News Post"
+        ],
+        "summary": "Export news posts",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/news-post": {
+      "get": {
+        "operationId": "NewsPostReportV4Controller_getAll",
+        "summary": "List news posts",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NewsPost"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "News Post"
+        ]
+      }
+    },
+    "/reports/v4/news-assign/export": {
+      "get": {
+        "operationId": "NewsAssignReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "News Assign"
+        ],
+        "summary": "Export news assignments",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/news-assign": {
+      "get": {
+        "operationId": "NewsAssignReportV4Controller_getAll",
+        "summary": "List news assignments",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NewsAssign"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "News Assign"
+        ]
+      }
+    },
+    "/reports/v4/partner/export": {
+      "get": {
+        "operationId": "PartnerReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Partner"
+        ],
+        "summary": "Export partners",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/partner": {
+      "get": {
+        "operationId": "PartnerReportV4Controller_getAll",
+        "summary": "List partners",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Partner"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Partner"
+        ]
+      }
+    },
+    "/reports/v4/push-tokens/export": {
+      "get": {
+        "operationId": "PushTokenReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Push Token"
+        ],
+        "summary": "Export push tokens",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/push-tokens": {
+      "get": {
+        "operationId": "PushTokenReportV4Controller_getAll",
+        "summary": "List push tokens",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountPushToken"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Push Token"
+        ]
+      }
+    },
+    "/reports/v4/store/export": {
+      "get": {
+        "operationId": "StoreReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Store"
+        ],
+        "summary": "Export stores",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/store": {
+      "get": {
+        "operationId": "StoreReportV4Controller_getAll",
+        "summary": "List stores",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Store"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Store"
+        ]
+      }
+    },
+    "/reports/v4/transaction/export": {
+      "get": {
+        "operationId": "TransactionReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Transaction"
+        ],
+        "summary": "Export transactions",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/transaction": {
+      "get": {
+        "operationId": "TransactionReportV4Controller_getAll",
+        "summary": "List transactions",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Transaction"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Transaction"
+        ]
+      }
+    },
+    "/reports/v4/user/export": {
+      "get": {
+        "operationId": "UserReportV4Controller_export",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 200,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "filterBy",
+            "required": false,
+            "in": "query",
+            "description": "Select `UPDATED_AT` to filter the data using the date when the event was created.\n\n Select `RECORD_CHANGED_AT` to filter the data using the date when the row was inserted into the DWH.",
+            "schema": {
+              "default": "UPDATED_AT",
+              "enum": [
+                "UPDATED_AT",
+                "RECORD_CHANGED_AT"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": false,
+            "in": "query",
+            "description": "Earliest date in UTC (e.g. 2019-12-31 will be translated to 2019-12-31T00:00:00Z)",
+            "schema": {
+              "example": "2021-07-16T15:16:00.245Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": false,
+            "in": "query",
+            "description": "Latest date in UTC (e.g. 2019-12-31 will be translated to 2019-12-31T23:59:59Z)",
+            "schema": {
+              "example": "2021-07-16T15:16:00.245Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "User"
+        ],
+        "summary": "Export users",
+        "description": "Download the current report family as CSV using the same filters as the list endpoint."
+      }
+    },
+    "/reports/v4/user": {
+      "get": {
+        "operationId": "UserReportV4Controller_getAll",
+        "summary": "List users",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items to return in the response. Defaults to 10. Cannot exceed 100.",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Opaque base64-encoded cursor returned from the previous response.\n\nWhen this is provided, the 'field', 'order', and 'value' parameters are ignored.\n\nThe cursor contains encoded information about the field, value, and sort order to resume pagination from a specific position.",
+            "schema": {
+              "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": false,
+            "in": "query",
+            "description": "The field to sort and paginate by. Used only on the initial request when no 'cursor' is provided.\n\nDefaults to 'updatedAt'. Must be a sortable timestamp-like field.",
+            "schema": {
+              "example": "updatedAt",
+              "enum": [
+                "updatedAt",
+                "recordChangedAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction (ASC or DESC) for the chosen field. Used only when 'cursor' is not provided.\n\nDefaults to 'DESC'.",
+            "schema": {
+              "example": "DESC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "in": "query",
+            "description": "Optional starting value for the field, used only on the first request (when 'cursor' is not given).\n\nThis allows filtering items starting *after* this value (e.g. after a specific date). Format must match the chosen field (usually an ISO timestamp).",
+            "schema": {
+              "example": "2025-06-01T00:00:00.000Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of items with cursor-based pagination metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/CursorPaginationResultDto"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0=",
+                      "description": "Base64-encoded opaque cursor to fetch the next page. Null if no more results."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Convercus reports V4",
+    "description": "Provide tenant-scoped reporting and export APIs for loyalty analytics data synchronized from platform events and scheduled backfills. The v4 surface exposes cursor-paginated read models and CSV exports across account, coupon, membership, partner, store, transaction, user, push-token, interaction-point, and news reporting families.",
+    "version": "1.0.33084",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Account",
+      "description": "List and export base account report rows for the tenant reporting model."
+    },
+    {
+      "name": "Account Balance",
+      "description": "List and export account balances for tenant reporting analysis."
+    },
+    {
+      "name": "Account Booking",
+      "description": "List and export account booking rows for loyalty accounting and reconciliation."
+    },
+    {
+      "name": "Account Coupon",
+      "description": "List and export account-coupon rows that show which coupons are linked to accounts."
+    },
+    {
+      "name": "Account Coupon Activations",
+      "description": "List and export account coupon activations to inspect when coupons became usable."
+    },
+    {
+      "name": "Account Identifier",
+      "description": "List and export account identifiers used to link external identifiers to accounts."
+    },
+    {
+      "name": "Account Level Booking",
+      "description": "List and export account-level booking rows for aggregate account booking analysis."
+    },
+    {
+      "name": "Account Snapshot",
+      "description": "List and export account snapshots for point-in-time account state."
+    },
+    {
+      "name": "Account Status Level",
+      "description": "List and export account status-level rows for membership and account status reporting."
+    },
+    {
+      "name": "Account User",
+      "description": "List and export account-user rows that join accounts to users."
+    },
+    {
+      "name": "Coupon",
+      "description": "List and export coupon report rows for coupon catalog analysis."
+    },
+    {
+      "name": "Coupon Redemption",
+      "description": "List and export coupon redemption rows for redemption analysis."
+    },
+    {
+      "name": "Membership",
+      "description": "List and export membership report rows for loyalty membership analysis."
+    },
+    {
+      "name": "Partner",
+      "description": "List and export partner report rows for partner-level reporting."
+    },
+    {
+      "name": "Store",
+      "description": "List and export store report rows for store-level reporting."
+    },
+    {
+      "name": "Transaction",
+      "description": "List and export transaction report rows for transaction analysis."
+    },
+    {
+      "name": "User",
+      "description": "List and export user report rows for user-level reporting."
+    },
+    {
+      "name": "Push Token",
+      "description": "List and export push-token report rows for device token analysis."
+    },
+    {
+      "name": "Interaction Point",
+      "description": "List and export interaction-point report rows for engagement analysis."
+    },
+    {
+      "name": "News Post",
+      "description": "List and export news-post report rows for content publication analysis."
+    },
+    {
+      "name": "News Assign",
+      "description": "List and export news-assignment report rows for content assignment analysis."
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://staging.convercus.io/",
+      "description": "Staging"
+    },
+    {
+      "url": "https://api.convercus.io/",
+      "description": "Production"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "AccountBalance": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "accountStatus": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "lockedPoints": {
+            "type": "number"
+          },
+          "totalPoints": {
+            "type": "number"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "accountStatus",
+          "points",
+          "lockedPoints",
+          "totalPoints",
+          "updatedAt"
+        ]
+      },
+      "CursorPaginationResultDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "description": "List of items returned in this page of the paginated response.",
+            "type": "array",
+            "items": {
+              "type": "array"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor to retrieve the next page of results.\n\nThis is an opaque base64-encoded string that includes the pagination field, value, and sort order. If null or missing, there are no more results.",
+            "example": "eyJmaWVsZCI6InVwZGF0ZWRBdCIsInZhbHVlIjoiMjAyNS0wNi0yNlQxMjowMDowMC4wMDBaIiwib3JkZXIiOiJERVNDIn0="
+          }
+        }
+      },
+      "AccountBooking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "identifierCode": {
+            "type": "string"
+          },
+          "bookingTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "valueTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "bookingTypeCode": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "mergedFrom": {
+            "type": "string"
+          },
+          "referenceId": {
+            "type": "string"
+          },
+          "bookingType": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "storno": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "accountId",
+          "interactionId",
+          "userName",
+          "storeId",
+          "partnerId",
+          "identifierCode",
+          "bookingTime",
+          "valueTime",
+          "bookingTypeCode",
+          "points",
+          "reason",
+          "mergedFrom",
+          "referenceId",
+          "bookingType",
+          "locked",
+          "storno",
+          "createdAt",
+          "updatedAt",
+          "transactionId",
+          "couponId",
+          "recordChangedAt"
+        ]
+      },
+      "AccountCouponActivations": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "activationDateTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "accountId",
+          "couponId",
+          "activationDateTime",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "CustomProperty": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "value"
+        ]
+      },
+      "AccountCoupon": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accountCouponId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "usageType": {
+            "type": "string"
+          },
+          "externalReference": {
+            "type": "string"
+          },
+          "validFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "validTo": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "stateLevel": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "couponValue": {
+            "type": "number"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            }
+          },
+          "redeemActionType": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "maxRedeemCount": {
+            "type": "number"
+          },
+          "maxRedeemCountGlobal": {
+            "type": "number"
+          },
+          "redeemCount": {
+            "type": "number"
+          },
+          "redeemCountGlobal": {
+            "type": "number"
+          },
+          "externalCode": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "accountCouponId",
+          "accountId",
+          "interactionId",
+          "couponId",
+          "name",
+          "usageType",
+          "externalReference",
+          "validFrom",
+          "validTo",
+          "stateLevel",
+          "points",
+          "couponValue",
+          "customProperties",
+          "redeemActionType",
+          "value",
+          "maxRedeemCount",
+          "maxRedeemCountGlobal",
+          "redeemCount",
+          "redeemCountGlobal",
+          "externalCode",
+          "trigger",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "AccountIdentifier": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "mergedFromAccountId": {
+            "type": "string"
+          },
+          "identifierId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "displayCode": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "merged": {
+            "type": "boolean"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "accountId",
+          "mergedFromAccountId",
+          "identifierId",
+          "type",
+          "code",
+          "displayCode",
+          "status",
+          "locked",
+          "merged",
+          "interactionId",
+          "userName",
+          "lastEventType",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "AccountLevelBooking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "adminUserId": {
+            "type": "string"
+          },
+          "identifierCode": {
+            "type": "string"
+          },
+          "bookingTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "valueTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "bookingTypeCode": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "accountId",
+          "adminUserId",
+          "identifierCode",
+          "bookingTime",
+          "valueTime",
+          "bookingTypeCode",
+          "points",
+          "reason",
+          "transactionId",
+          "userName",
+          "interactionId",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "interactionId",
+          "lastEventType",
+          "userName",
+          "customProperties",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "AccountSnapshot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "lockedPoints": {
+            "type": "number"
+          },
+          "statusPoints": {
+            "type": "number"
+          },
+          "statusLevelId": {
+            "type": "string"
+          },
+          "accountStatus": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "points",
+          "lockedPoints",
+          "statusPoints",
+          "statusLevelId",
+          "accountStatus",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "AccountStatusLevel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statusLevelSetId": {
+            "type": "string"
+          },
+          "statusLevelId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "validTo": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "statusLevelSetId",
+          "statusLevelId",
+          "accountId",
+          "userName",
+          "interactionId",
+          "validTo",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "AccountUser": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "emailAddress": {
+            "type": "string"
+          },
+          "givenName": {
+            "type": "string"
+          },
+          "familyName": {
+            "type": "string"
+          },
+          "streetHouseNo": {
+            "type": "string"
+          },
+          "zipCode": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "genderCode": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "birthdate": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "membershipId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "memberRole": {
+            "type": "string"
+          },
+          "allowedOptIns": {
+            "type": "string"
+          },
+          "declinedOptIns": {
+            "type": "string"
+          },
+          "anonymized": {
+            "type": "string"
+          },
+          "customProperties": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "status",
+          "userId",
+          "emailAddress",
+          "givenName",
+          "familyName",
+          "streetHouseNo",
+          "zipCode",
+          "city",
+          "countryCode",
+          "genderCode",
+          "phone",
+          "birthdate",
+          "interactionId",
+          "membershipId",
+          "partnerId",
+          "memberRole",
+          "allowedOptIns",
+          "declinedOptIns",
+          "anonymized",
+          "customProperties"
+        ]
+      },
+      "CouponRedemption": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "couponId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "interactionPointId": {
+            "type": "string"
+          },
+          "partnerName": {
+            "type": "string"
+          },
+          "points": {
+            "type": "string"
+          },
+          "redeemTime": {
+            "type": "string"
+          },
+          "storeName": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "usageType": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "couponId",
+          "name",
+          "description",
+          "interactionPointId",
+          "partnerName",
+          "points",
+          "redeemTime",
+          "storeName",
+          "subtitle",
+          "title",
+          "usageType",
+          "partnerId"
+        ]
+      },
+      "CouponCondition": {
+        "type": "object",
+        "properties": {
+          "conditionType": {
+            "type": "string"
+          },
+          "conditionUsage": {
+            "type": "string"
+          },
+          "conditionalProperty": {
+            "type": "string"
+          },
+          "conditionOperator": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "conditionType",
+          "conditionUsage",
+          "conditionalProperty",
+          "conditionOperator",
+          "value"
+        ]
+      },
+      "Coupon": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "couponTitle": {
+            "type": "string"
+          },
+          "couponSubtitle": {
+            "type": "string"
+          },
+          "bookingText": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "couponType": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "externalCode": {
+            "type": "string"
+          },
+          "triggerType": {
+            "type": "string"
+          },
+          "redeemActionType": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "activatable": {
+            "type": "boolean"
+          },
+          "sponsorId": {
+            "type": "string"
+          },
+          "sponsorType": {
+            "type": "string"
+          },
+          "assignationType": {
+            "type": "string"
+          },
+          "externalCodeValue": {
+            "type": "string"
+          },
+          "externalCodeType": {
+            "type": "string"
+          },
+          "managingUnitId": {
+            "type": "string"
+          },
+          "managingUnitType": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CouponCondition"
+            }
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "couponTitle",
+          "couponSubtitle",
+          "bookingText",
+          "name",
+          "couponType",
+          "status",
+          "externalCode",
+          "triggerType",
+          "redeemActionType",
+          "value",
+          "activatable",
+          "sponsorId",
+          "sponsorType",
+          "assignationType",
+          "externalCodeValue",
+          "externalCodeType",
+          "managingUnitId",
+          "managingUnitType",
+          "conditions",
+          "customProperties",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "InteractionPoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "businessUnitId": {
+            "type": "string"
+          },
+          "businessUnitType": {
+            "type": "string",
+            "enum": [
+              "PARTNER",
+              "STORE",
+              "PROGRAM"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CASHIER",
+              "APP",
+              "ONLINE"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "interactionId",
+          "businessUnitId",
+          "businessUnitType",
+          "type",
+          "status",
+          "lastEventType",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "Membership": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "memberRole": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "COOWNER",
+              "COLLECTOR"
+            ]
+          },
+          "partnerNewsletter": {
+            "type": "boolean"
+          },
+          "programNewsletter": {
+            "type": "boolean"
+          },
+          "dataConsent": {
+            "type": "boolean"
+          },
+          "terminated": {
+            "type": "boolean"
+          },
+          "allowedOptIns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "declinedOptIns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "interactionId",
+          "lastEventType",
+          "accountId",
+          "userId",
+          "partnerId",
+          "memberRole",
+          "partnerNewsletter",
+          "programNewsletter",
+          "dataConsent",
+          "terminated",
+          "allowedOptIns",
+          "declinedOptIns",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "NewsPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "imagePath": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          },
+          "pushNotificationId": {
+            "type": "string"
+          },
+          "visibleFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "object"
+          },
+          "i18nFields": {
+            "type": "object"
+          },
+          "variables": {
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "displayOptions": {
+            "type": "object"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deletedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "topic",
+          "imagePath",
+          "content",
+          "title",
+          "kind",
+          "status",
+          "pushNotification",
+          "pushNotificationId",
+          "visibleFrom",
+          "visibleUntil",
+          "timezone",
+          "audience",
+          "i18nFields",
+          "variables",
+          "pinned",
+          "displayOptions",
+          "userName",
+          "userId",
+          "lastEventType",
+          "createdAt",
+          "updatedAt",
+          "deletedAt",
+          "recordChangedAt"
+        ]
+      },
+      "NewsAssign": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "newsId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "pushDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibleUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pushNotification": {
+            "type": "boolean"
+          },
+          "pushNotificationId": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "newsId",
+          "accountId",
+          "pushDate",
+          "visibleFrom",
+          "visibleUntil",
+          "pushNotification",
+          "pushNotificationId",
+          "payload",
+          "userName",
+          "userId",
+          "lastEventType",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "Partner": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "partnerName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE",
+              "LOCKED",
+              "TERMINATED"
+            ]
+          },
+          "partnerTypeLabel": {
+            "type": "string"
+          },
+          "partnerTypeName": {
+            "type": "string"
+          },
+          "networkPartnerId": {
+            "type": "string"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "partnerName",
+          "status",
+          "partnerTypeLabel",
+          "partnerTypeName",
+          "networkPartnerId",
+          "customProperties",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "AccountPushToken": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "lang",
+          "timezone",
+          "userId",
+          "partnerId",
+          "active",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "Store": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "storeName": {
+            "type": "string"
+          },
+          "externalReferenceCode": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "houseNo": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "zipcode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "vatId": {
+            "type": "string"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "partnerId",
+          "storeName",
+          "externalReferenceCode",
+          "city",
+          "countryCode",
+          "houseNo",
+          "street",
+          "zipcode",
+          "latitude",
+          "longitude",
+          "status",
+          "vatId",
+          "customProperties",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "TransactionTenderItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "type": "number"
+          },
+          "tenderType": {
+            "type": "string"
+          },
+          "tenderId": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "taxRate": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sequenceNumber",
+          "tenderType",
+          "tenderId",
+          "amount",
+          "taxRate",
+          "currencyCode",
+          "transactionId",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "Transaction": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "interactionId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "identifierCode": {
+            "type": "string"
+          },
+          "incentivationTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "valueTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "transactionTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "transactionType": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "extraPoints": {
+            "type": "number"
+          },
+          "basePoints": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "pointRelevantAmount": {
+            "type": "number"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "taxRate": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "linkedTransaction": {
+            "type": "object"
+          },
+          "coalitionPrograms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lineItems": {
+            "example": [
+              {
+                "actualSalesUnitPrice": 0,
+                "basePoints": 0,
+                "basePointsNotRounded": 0,
+                "currencyCode": "",
+                "discountAmount": 0,
+                "discountReason": "",
+                "discountType": "",
+                "description": "",
+                "extendedAmount": 0,
+                "extraPoints": "",
+                "extraPointsByCouponId": "",
+                "id": "",
+                "itemID": "",
+                "listPrice": 0,
+                "merchandiseGroupCode": "",
+                "merchandiseGroupName": "",
+                "merchandiseSubGroupCode": "",
+                "merchandiseSubGroupName": "",
+                "originalAmount": 0,
+                "pointRelevant": false,
+                "points": 0,
+                "quantity": 0,
+                "sequenceNumber": 0,
+                "taxRate": 0,
+                "transactionId": "",
+                "brandCode": "",
+                "brandName": "",
+                "type": ""
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "array"
+            }
+          },
+          "tenderItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionTenderItem"
+            }
+          },
+          "ratingCouponIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "interactionId",
+          "partnerId",
+          "storeId",
+          "accountId",
+          "identifierCode",
+          "incentivationTime",
+          "valueTime",
+          "transactionTime",
+          "transactionType",
+          "points",
+          "extraPoints",
+          "basePoints",
+          "amount",
+          "pointRelevantAmount",
+          "currencyCode",
+          "taxRate",
+          "reason",
+          "linkedTransaction",
+          "coalitionPrograms",
+          "lineItems",
+          "tenderItems",
+          "ratingCouponIds",
+          "lastEventType",
+          "externalId",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "TransactionLineItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "itemID": {
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "actualSalesUnitPrice": {
+            "type": "number"
+          },
+          "listPrice": {
+            "type": "number"
+          },
+          "originalAmount": {
+            "type": "number"
+          },
+          "extendedAmount": {
+            "type": "number"
+          },
+          "discountAmount": {
+            "type": "number"
+          },
+          "discountType": {
+            "type": "string"
+          },
+          "discountReason": {
+            "type": "string"
+          },
+          "pointRelevant": {
+            "type": "boolean"
+          },
+          "points": {
+            "type": "number"
+          },
+          "extraPointsByCouponId": {
+            "type": "string"
+          },
+          "basePointsNotRounded": {
+            "type": "number"
+          },
+          "basePoints": {
+            "type": "number"
+          },
+          "taxRate": {
+            "type": "number"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "merchandiseGroupCode": {
+            "type": "string"
+          },
+          "merchandiseGroupName": {
+            "type": "string"
+          },
+          "merchandiseSubGroupCode": {
+            "type": "string"
+          },
+          "merchandiseSubGroupName": {
+            "type": "string"
+          },
+          "brandCode": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "extraPoints": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "itemID",
+          "sequenceNumber",
+          "description",
+          "actualSalesUnitPrice",
+          "listPrice",
+          "originalAmount",
+          "extendedAmount",
+          "discountAmount",
+          "discountType",
+          "discountReason",
+          "pointRelevant",
+          "points",
+          "extraPointsByCouponId",
+          "basePointsNotRounded",
+          "basePoints",
+          "taxRate",
+          "currencyCode",
+          "type",
+          "quantity",
+          "merchandiseGroupCode",
+          "merchandiseGroupName",
+          "merchandiseSubGroupCode",
+          "merchandiseSubGroupName",
+          "brandCode",
+          "brandName",
+          "extraPoints",
+          "transactionId",
+          "createdAt",
+          "updatedAt",
+          "recordChangedAt"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "emailAddress": {
+            "type": "string"
+          },
+          "givenName": {
+            "type": "string"
+          },
+          "familyName": {
+            "type": "string"
+          },
+          "streetHouseNo": {
+            "type": "string"
+          },
+          "zipCode": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "genderCode": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "birthDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lastEventType": {
+            "type": "string"
+          },
+          "anonymized": {
+            "type": "boolean"
+          },
+          "customProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomProperty"
+            }
+          },
+          "recordChangedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "emailAddress",
+          "givenName",
+          "familyName",
+          "streetHouseNo",
+          "zipCode",
+          "city",
+          "countryCode",
+          "genderCode",
+          "phone",
+          "birthDate",
+          "createdAt",
+          "updatedAt",
+          "lastEventType",
+          "anonymized",
+          "customProperties",
+          "recordChangedAt"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Accounts",
+      "tags": [
+        "Account",
+        "Account Balance",
+        "Account Booking",
+        "Account Coupon",
+        "Account Coupon Activations",
+        "Account Identifier",
+        "Account Level Booking",
+        "Account Snapshot",
+        "Account Status Level",
+        "Account User"
+      ]
+    },
+    {
+      "name": "Loyalty",
+      "tags": [
+        "Coupon",
+        "Coupon Redemption",
+        "Membership",
+        "Partner",
+        "Store",
+        "Transaction"
+      ]
+    },
+    {
+      "name": "Identity",
+      "tags": [
+        "User",
+        "Push Token"
+      ]
+    },
+    {
+      "name": "Engagement",
+      "tags": [
+        "Interaction Point"
+      ]
+    },
+    {
+      "name": "Content",
+      "tags": [
+        "News Post",
+        "News Assign"
+      ]
+    }
+  ]
+}

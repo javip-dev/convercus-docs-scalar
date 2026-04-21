@@ -1,0 +1,262 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Search API",
+    "description": "Search across program-scoped Elasticsearch indexes for coupon, account, user, store, partner, and interaction-point data. The service fans out over the supported domains, can narrow to a single domain with `type`, and returns relevance-ranked preview results or extended source payloads.",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://staging.convercus.io/",
+      "description": "Staging"
+    },
+    {
+      "url": "https://api.convercus.io/",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Search",
+      "description": "Search the supported program-scoped indexes and return grouped, relevance-ranked results."
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Domains",
+      "tags": [
+        "Search"
+      ]
+    }
+  ],
+  "paths": {
+    "/search": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Search entities",
+        "description": "Search the supported program-scoped domain indexes and return grouped results ordered by relevance. Omit `type` to search every supported index, use `limit` to cap the number of hits returned per domain, and set `extended` when you need the full indexed source instead of preview-only results.",
+        "operationId": "/search",
+        "parameters": [
+          {
+            "name": "interaction-id",
+            "in": "header",
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "maximum number of displayed results. Valid values between 1 and 100. If not provided, set to default value 10.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "extended",
+            "in": "query",
+            "description": "should return an extended preview of the matching document. If not provided, defaults to false.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Forbidden (Invalid Token)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SearchQuery": {
+        "required": [
+          "searchTerm"
+        ],
+        "type": "object",
+        "description": "Search criteria for one program-scoped domain or for all supported domains.",
+        "properties": {
+          "searchTerm": {
+            "type": "string",
+            "properties": {},
+            "description": "Search string used for the query."
+          },
+          "type": {
+            "type": "string",
+            "properties": {},
+            "description": "Optional domain filter. Omit it to search every supported index.",
+            "enum": [
+              "COUPON",
+              "USER",
+              "STORE",
+              "INTERACTIONPOINT",
+              "PARTNER",
+              "ACCOUNT"
+            ],
+            "x-enum-descriptions": {
+              "COUPON": "Search the coupon index.",
+              "USER": "Search the user index.",
+              "STORE": "Search the store index.",
+              "INTERACTIONPOINT": "Search the interaction-point index.",
+              "PARTNER": "Search the partner index.",
+              "ACCOUNT": "Search the account index."
+            }
+          }
+        }
+      },
+      "SingleSearchResult": {
+        "type": "object",
+        "properties": {
+          "preview": {
+            "type": "string",
+            "properties": {},
+            "example": "Max Mustermann, 12345 Munich"
+          },
+          "source": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "object",
+              "description": "Full indexed object"
+            },
+            "description": "Full indexed object returned when `extended=true`."
+          },
+          "refId": {
+            "type": "string",
+            "properties": {},
+            "description": "ID which identifies the returned object, e.g. the refId of a type: USER result is the userId"
+          },
+          "type": {
+            "type": "string",
+            "properties": {},
+            "description": "The domain type of the result",
+            "enum": [
+              "COUPON",
+              "USER",
+              "STORE",
+              "INTERACTIONPOINT",
+              "PARTNER",
+              "ACCOUNT"
+            ]
+          }
+        },
+        "description": "Contains the results grouped by domain type"
+      },
+      "ErrorInfo": {
+        "type": "object",
+        "properties": {
+          "errorType": {
+            "type": "string",
+            "properties": {}
+          },
+          "serviceName": {
+            "type": "string",
+            "properties": {}
+          },
+          "message": {
+            "type": "string",
+            "properties": {}
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "searchTerm": {
+            "type": "string",
+            "properties": {},
+            "description": "Can be the identifier, an email address or user data.",
+            "example": "user@fakemail.com"
+          },
+          "nrOfResults": {
+            "type": "integer",
+            "properties": {},
+            "description": "Total hits across the matched domain indexes.",
+            "format": "int64",
+            "example": 7634
+          },
+          "results": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "array",
+              "description": "Contains the results grouped by domain type.",
+              "items": {
+                "$ref": "#/components/schemas/SingleSearchResult"
+              }
+            },
+            "description": "Grouped results keyed by domain type."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "jwt": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "jwt": []
+    }
+  ]
+}

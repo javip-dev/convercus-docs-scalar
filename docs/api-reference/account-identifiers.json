@@ -1,0 +1,552 @@
+{
+  "components": {
+    "schemas": {
+      "Identifier": {
+        "properties": {
+          "accountId": {
+            "description": "technical accountId",
+            "example": "b3166c5e-68c2-4a47-88aa-67ce2e4e4f4c",
+            "type": "string"
+          },
+          "batchId": {
+            "description": "unique id of the batch when identifier is created by batch",
+            "example": 101,
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayCode": {
+            "description": "can be used for other formats",
+            "example": "BLA-123-456Q",
+            "type": "string"
+          },
+          "identifierCode": {
+            "description": "alphanumeric code length 10",
+            "example": "BLA123456Q",
+            "type": "string"
+          },
+          "identifierId": {
+            "description": "technical Id",
+            "example": "a3166c5e-68c2-4a47-88aa-67ce2e4e4f4c",
+            "type": "string"
+          },
+          "identifierStatus": {
+            "description": "shows the current state of the identifier",
+            "enum": ["ACTIVE", "CREATED", "TERMINATED"],
+            "example": "ACTIVE",
+            "type": "string"
+          },
+          "identifierType": {
+            "enum": ["APPCODE", "CARDCODE", "EXTERNALID", "PAYBACK"],
+            "type": "string"
+          },
+          "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
+          "locked": { "example": false, "type": "boolean" },
+          "program": {
+            "description": "identifies the loyalty program",
+            "example": "p4m",
+            "type": "string"
+          },
+          "userId": {
+            "description": "technical userId when the identifier is mapped to a user",
+            "example": "c3166c5e-68c2-4a47-88aa-67ce2e4e4f4c",
+            "type": "string"
+          }
+        },
+        "title": "Identifier",
+        "type": "object"
+      },
+      "IdentifierBatch": {
+        "properties": {
+          "activeIdentifierCount": {
+            "description": "number of the identifiers that are active and can be used",
+            "example": 10000,
+            "format": "int64",
+            "type": "integer"
+          },
+          "batchId": {
+            "description": "unique id of the batch",
+            "example": 101,
+            "format": "int64",
+            "type": "integer"
+          },
+          "createdAt": {
+            "description": "created Timestamp in ISO-8601 format",
+            "example": "2019-12-06T11:15:45.000Z",
+            "type": "string"
+          },
+          "createdIdentifierCount": {
+            "description": "number of the identifiers that are created with te batch",
+            "example": 10000,
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": {
+            "description": "text which more information about the batch",
+            "example": "Flyer XY",
+            "type": "string"
+          },
+          "finishedAt": {
+            "description": "finsihed Timestamp in ISO-8601 format",
+            "example": "2019-12-06T11:15:45.000Z",
+            "type": "string"
+          },
+          "identifierCount": {
+            "description": "number of the identifiers that are created with te batch",
+            "example": 10000,
+            "format": "int64",
+            "type": "integer"
+          },
+          "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
+          "program": {
+            "description": "identifies the loyalty program",
+            "example": "p4m",
+            "type": "string"
+          },
+          "status": {
+            "enum": ["COMPLETED", "CREATE_COMPLETED", "PENDING"],
+            "type": "string"
+          },
+          "urlFile": {
+            "description": "URL to file containing the identifiers",
+            "example": "/programs/con/resources/batch-9-con",
+            "type": "string"
+          },
+          "userName": {
+            "description": "admin user who created the batch",
+            "example": "mustermann",
+            "type": "string"
+          }
+        },
+        "title": "IdentifierBatch",
+        "type": "object"
+      },
+      "IdentifierBatchData": {
+        "properties": {
+          "description": {
+            "description": "text which more information about the batch",
+            "example": "Flyer XY",
+            "type": "string"
+          },
+          "identifierCount": {
+            "description": "number of identifiers to generate",
+            "example": 10000,
+            "format": "int64",
+            "type": "integer"
+          },
+          "issuer": { "$ref": "#/components/schemas/ProgramUnit" }
+        },
+        "required": ["identifierCount", "issuer"],
+        "title": "IdentifierBatchData",
+        "type": "object"
+      },
+      "IdentifierBatchV3Data": {
+        "properties": {
+          "description": {
+            "description": "text which more information about the batch",
+            "example": "Flyer XY",
+            "type": "string"
+          },
+          "format": {
+            "description": "format (optional for v4)",
+            "enum": ["ALPHANUMERIC", "NUMERIC", "EAN13"],
+            "type": "string"
+          },
+          "identifierCount": {
+            "description": "number of identifiers to generate",
+            "example": 10000,
+            "format": "int64",
+            "type": "integer"
+          },
+          "issuer": { "$ref": "#/components/schemas/ProgramUnit" },
+          "length": {
+            "description": "total length",
+            "example": 10,
+            "format": "int32",
+            "maximum": 20,
+            "type": "integer"
+          },
+          "prefix": {
+            "description": "numeric prefix for numeric formats",
+            "example": "20",
+            "type": "string"
+          },
+          "type": {
+            "description": "identifier type (defaults to CARDCODE)",
+            "enum": ["APPCODE", "CARDCODE", "EXTERNALCODE", "PAYBACK"],
+            "type": "string"
+          }
+        },
+        "required": ["identifierCount", "issuer"],
+        "title": "IdentifierBatchV3Data",
+        "type": "object"
+      },
+      "ProgramUnit": {
+        "properties": {
+          "unitType": { "enum": ["PARTNER", "PROGRAM"], "type": "string" },
+          "value": { "type": "string" }
+        },
+        "required": ["unitType", "value"],
+        "title": "ProgramUnit",
+        "type": "object"
+      },
+      "ReportIdentifier": {
+        "properties": {
+          "batchId": {
+            "description": "unique id of the batch",
+            "example": 101,
+            "format": "int64",
+            "type": "integer"
+          },
+          "identifierCode": {
+            "description": "alphanumeric code length 10",
+            "example": "BLA123456Q",
+            "type": "string"
+          },
+          "identifierType": { "enum": ["CARDCODE"], "type": "string" },
+          "issuerName": {
+            "description": "program- or partnername",
+            "example": "convercus",
+            "type": "string"
+          },
+          "qrCodeContent": {
+            "description": "content of the QRCode if this identifier shall be represented as that",
+            "example": "",
+            "type": "string"
+          }
+        },
+        "title": "ReportIdentifier",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": { "bearerFormat": "JWT", "scheme": "bearer", "type": "http" }
+    }
+  },
+  "info": { "title": "Convercus API", "version": "2.0.0" },
+  "openapi": "3.0.1",
+  "paths": {
+    "/identifierbatches": {
+      "get": {
+        "description": "returns all identifierbatches",
+        "operationId": "getBatchesUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/IdentifierBatch" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "list all identifierbatches",
+        "tags": ["IdentifierBatch"]
+      },
+      "post": {
+        "description": "Performs a new batch based on the given parameters",
+        "operationId": "createBatchUsingPOST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/IdentifierBatchData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "201": { "content": {}, "description": "success" },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "Performs a new Identifierbatch",
+        "tags": ["IdentifierBatch"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/identifierbatches/{batchId}": {
+      "get": {
+        "description": "return the specific IdentifierBatch",
+        "operationId": "getBatchUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of the batch",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": { "format": "int64", "type": "integer" }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/IdentifierBatch" }
+              }
+            },
+            "description": "success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "return the specific IdentifierBatch",
+        "tags": ["IdentifierBatch"]
+      }
+    },
+    "/identifierbatches/{batchId}/identifiers": {
+      "get": {
+        "description": "return all batch specific identifiers",
+        "operationId": "getIdentifiersByBatchIdUsingGET",
+        "parameters": [
+          {
+            "description": "unique id of the batch",
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": { "format": "int64", "type": "integer" }
+          },
+          {
+            "description": "mediaType csv or json",
+            "in": "query",
+            "name": "exportType",
+            "required": true,
+            "schema": { "enum": ["CSV", "JSON"], "type": "string" }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/ReportIdentifier" },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/ReportIdentifier" },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "return all identifiers that belongs to the specific batchId",
+        "tags": ["IdentifierBatch"]
+      }
+    },
+    "/identifiers/{identifierId}": {
+      "delete": {
+        "description": "Terminates an Identifier",
+        "operationId": "terminateIdentifierUsingDELETE",
+        "parameters": [
+          {
+            "description": "unique technical id of the Identifier",
+            "in": "path",
+            "name": "identifierId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "content": {}, "description": "OK" },
+          "204": { "content": {}, "description": "Deleted" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "Terminates an Identifier",
+        "tags": ["Identifier"]
+      },
+      "get": {
+        "description": "return the specific Identifier",
+        "operationId": "getIdentifierUsingGET",
+        "parameters": [
+          {
+            "description": "unique technical id of the Identifier",
+            "in": "path",
+            "name": "identifierId",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Identifier" }
+              }
+            },
+            "description": "success"
+          },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "return the specific Identifier",
+        "tags": ["Identifier"]
+      }
+    },
+    "/v2/identifierbatches": {
+      "post": {
+        "description": "Performs a new batch based on the given parameters",
+        "operationId": "createBatchUsingV2POST",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/IdentifierBatchData" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": { "$ref": "#/components/schemas/IdentifierBatch" }
+              }
+            },
+            "description": "success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "403": { "content": {}, "description": "Forbidden" },
+          "404": { "content": {}, "description": "Not Found" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "Performs a new Identifierbatch",
+        "tags": ["IdentifierBatch V2"],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/v3/identifierbatches": {
+      "post": {
+        "description": "Creates an asynchronous identifier batch. The response body contains the created batch and the Location header points to /v2/identifierbatches/{batchId} for batch polling.",
+        "operationId": "/v3/identifierbatches",
+        "parameters": [
+          {
+            "description": "unique id of an interaction point which can be mapped to one client",
+            "in": "header",
+            "name": "interaction-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/IdentifierBatchV3Data" }
+            }
+          },
+          "description": "body",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/IdentifierBatch" }
+              }
+            },
+            "description": "success"
+          },
+          "400": { "content": {}, "description": "Bad request" },
+          "401": { "content": {}, "description": "Forbidden (Invalid Token)" },
+          "500": { "content": {}, "description": "Error" }
+        },
+        "security": [{ "Bearer": [] }],
+        "summary": "Performs a new Identifier batch",
+        "tags": ["IdentifierBatch V3"],
+        "x-codegen-request-body-name": "body"
+      }
+    }
+  },
+  "servers": [{ "url": "https://staging.convercus.io/" }],
+  "tags": []
+}
