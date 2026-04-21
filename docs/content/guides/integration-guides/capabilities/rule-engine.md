@@ -187,3 +187,8 @@ When the rule engine determines that a coupon is not redeemable, it returns one 
 > **`CONDITION_EVALUATION_ERROR` signals a configuration problem, not a business state.**
 > Unlike the other reason codes, this code does not mean the account failed to meet a threshold — it means the rule engine could not evaluate the condition at all. When this code appears, inspect the coupon's condition definitions for type/path mismatches, or check whether the required data context (transaction payload) was present in the call.
 
+## Related Reference and Next Steps
+
+- [Redeem Coupons](/guides/usage/scenarios/redeem-coupons) for the client-side coupon flow that invokes these checks
+- [Coupon Service](/guides/usage/capabilities/coupon-service) for how rule evaluation appears in coupon visibility and redemption behavior
+- [Coupon API reference](/coupon) for endpoint and schema contract

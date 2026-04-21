@@ -125,5 +125,6 @@ Use generic promo codes when one code can be reused. Use unique-code batches whe
 ## Related Reference and Next Steps
 
 - [Coupon API reference](/coupon) for endpoints and schemas
-- [Rule Engine](/usage/rule-engine) for the condition model and reason-code behavior
-- [Account Service](/usage/account-service) for the account-facing surface that exposes account coupons and related views
+- [Redeem Coupons](/guides/usage/scenarios/redeem-coupons) for the checkout-facing coupon flow
+- [Rule Engine](/guides/usage/capabilities/rule-engine) for the condition model and reason-code behavior
+- [Account Service](/guides/usage/capabilities/account-service) for the account-facing surface that exposes account coupons and related views

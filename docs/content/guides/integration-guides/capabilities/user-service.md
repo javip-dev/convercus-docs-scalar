@@ -87,5 +87,8 @@ Use `GET /events/users/{userId}` when you need a lightweight event timeline for 
 
 ## Related Reference
 
+- [Customer Registration and Onboarding](/guides/usage/scenarios/customer-registration-and-onboarding) for the end-to-end registration flow
+- [Update Customer Profile and Opt-Ins](/guides/usage/scenarios/update-customer-profile-and-opt-ins) for ongoing maintenance flows
+- [Update Semantics FAQ](/guides/usage/faqs/update-semantics-faq) for replace-versus-patch caveats
 - [User API reference](/user) for the full endpoint and schema contract
-- [Account Service](/usage/account-service) if the next step after profile creation is linking that person to account and membership flows
+- [Account Service](/guides/usage/capabilities/account-service) if the next step after profile creation is linking that person to account and membership flows

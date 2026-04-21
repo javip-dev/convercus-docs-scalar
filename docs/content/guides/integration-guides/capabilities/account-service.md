@@ -101,7 +101,10 @@ Use the account-facing coupon views when the integration needs to show what this
 ## Related Reference and Next Steps
 
 - [Account API reference](/account) for endpoints and schemas
-- [Account Identifiers](/usage/account-identifiers) for identifier inventory, batch generation, and batch export workflows
+- [Identify a Customer at POS or Checkout](/guides/usage/scenarios/identify-a-customer) for account and identifier resolution patterns
+- [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) for account-linked purchase flows
+- [Pay With Points](/guides/usage/scenarios/pay-with-points) for balance-sensitive spend flows
+- [Account Identifiers](/guides/usage/capabilities/account-identifiers) for identifier inventory, batch generation, and batch export workflows
 - [Account Identifiers API reference](/account-identifiers) for standalone identifier-management endpoints
-- [Coupon Service](/usage/coupon-service) for coupon and account-coupon behavior
-- [User Service](/usage/user-service) when the adjacent workflow is user registration or profile management
+- [Coupon Service](/guides/usage/capabilities/coupon-service) for coupon and account-coupon behavior
+- [User Service](/guides/usage/capabilities/user-service) when the adjacent workflow is user registration or profile management

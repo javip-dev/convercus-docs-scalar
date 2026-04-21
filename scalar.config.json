@@ -203,83 +203,90 @@
             "type": "group",
             "title": "Integration Guides",
             "children": {
-              "/customer-onboarding": {
+              "/scenarios": {
                 "type": "group",
-                "title": "Customer Onboarding / User Management",
+                "title": "Scenarios",
                 "mode": "flat",
                 "children": {
-                  "/intro": {
+                  "/customer-registration-and-onboarding": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/user-management/intro.md",
-                    "title": "Overview",
+                    "filepath": "docs/content/guides/integration-guides/scenarios/customer-registration-and-onboarding.md",
+                    "title": "Customer Registration and Onboarding",
                     "icon": "phosphor/regular/users-three"
                   },
-                  "/general-info": {
+                  "/identify-a-customer": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/user-management/general-info.md",
-                    "title": "General Info",
-                    "icon": "phosphor/regular/info"
+                    "filepath": "docs/content/guides/integration-guides/scenarios/identify-a-customer-at-pos-or-checkout.md",
+                    "title": "Identify a Customer at POS or Checkout",
+                    "icon": "phosphor/regular/fingerprint"
                   },
-                  "/users": {
+                  "/send-earn-transactions": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/user-management/users.md",
-                    "title": "Users",
-                    "icon": "phosphor/regular/user"
+                    "filepath": "docs/content/guides/integration-guides/scenarios/send-earn-transactions.md",
+                    "title": "Send Earn Transactions",
+                    "icon": "phosphor/regular/receipt"
                   },
-                  "/accounts": {
+                  "/handle-returns-and-negative-receipts": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/user-management/accounts.md",
-                    "title": "Accounts",
-                    "icon": "phosphor/regular/user-circle"
+                    "filepath": "docs/content/guides/integration-guides/scenarios/handle-returns-and-negative-receipts.md",
+                    "title": "Handle Returns and Negative Receipts",
+                    "icon": "phosphor/regular/arrow-counter-clockwise"
                   },
-                  "/identifiers": {
+                  "/redeem-coupons": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/user-management/identifiers.md",
-                    "title": "Identifiers",
-                    "icon": "phosphor/regular/identification-card"
+                    "filepath": "docs/content/guides/integration-guides/scenarios/redeem-coupons.md",
+                    "title": "Redeem Coupons",
+                    "icon": "phosphor/regular/ticket"
                   },
-                  "/membership": {
+                  "/pay-with-points": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/user-management/membership.md",
-                    "title": "Membership",
-                    "icon": "phosphor/regular/link"
+                    "filepath": "docs/content/guides/integration-guides/scenarios/pay-with-points.md",
+                    "title": "Pay With Points",
+                    "icon": "phosphor/regular/coins"
+                  },
+                  "/update-customer-profile-and-opt-ins": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/scenarios/update-customer-profile-and-opt-ins.md",
+                    "title": "Update Customer Profile and Opt-Ins",
+                    "icon": "phosphor/regular/user-circle-gear"
                   }
                 }
               },
-              "/transaction-integration": {
+              "/faqs": {
                 "type": "group",
-                "title": "Transaction Integration",
+                "title": "FAQs and Gotchas",
                 "mode": "flat",
                 "children": {
-                  "/intro": {
+                  "/transaction-faq": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/transaction/intro.md",
-                    "title": "Overview",
-                    "icon": "phosphor/regular/receipt"
-                  },
-                  "/setup": {
-                    "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/transaction/setup.md",
-                    "title": "Setup",
-                    "icon": "phosphor/regular/wrench"
-                  },
-                  "/questions": {
-                    "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/transaction/questions.md",
-                    "title": "Questions",
+                    "filepath": "docs/content/guides/integration-guides/faqs/transaction-faq.md",
+                    "title": "Transaction FAQ",
                     "icon": "phosphor/regular/question"
                   },
-                  "/request-body": {
+                  "/identification-and-search-faq": {
                     "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/transaction/request-body.md",
-                    "title": "Request Body",
-                    "icon": "phosphor/regular/brackets-curly"
-                  },
-                  "/user-account-id": {
-                    "type": "page",
-                    "filepath": "docs/content/guides/integration-guides/transaction/user-account-id.md",
-                    "title": "User / Account ID",
+                    "filepath": "docs/content/guides/integration-guides/faqs/identification-and-search-faq.md",
+                    "title": "Identification and Search FAQ",
                     "icon": "phosphor/regular/fingerprint"
+                  },
+                  "/update-semantics-faq": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/faqs/update-semantics-faq.md",
+                    "title": "Update Semantics FAQ",
+                    "icon": "phosphor/regular/arrows-clockwise"
+                  }
+                }
+              },
+              "/payload-rules": {
+                "type": "group",
+                "title": "Payload Rules",
+                "mode": "flat",
+                "children": {
+                  "/transaction-payload-rules": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/payload-rules/transaction-payload-rules.md",
+                    "title": "Transaction Payload Rules",
+                    "icon": "phosphor/regular/brackets-curly"
                   }
                 }
               },

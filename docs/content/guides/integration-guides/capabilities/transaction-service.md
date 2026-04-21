@@ -65,5 +65,8 @@ The response may include partner and store details when those ids can be resolve
 ## Related Reference and Next Steps
 
 - [Transaction API reference](/transaction) for endpoints and schemas
-- [Account Service](/usage/account-service) when the transaction flow needs account context
-- [Rule Engine](/usage/rule-engine) when coupon or eligibility rules affect the outcome
+- [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) for the recommended earn flow
+- [Handle Returns and Negative Receipts](/guides/usage/scenarios/handle-returns-and-negative-receipts) for reversal modeling
+- [Transaction Payload Rules](/guides/usage/payload-rules/transaction-payload-rules) for the compact payload checklist
+- [Account Service](/guides/usage/capabilities/account-service) when the transaction flow needs account context
+- [Rule Engine](/guides/usage/capabilities/rule-engine) when coupon or eligibility rules affect the outcome

@@ -59,6 +59,7 @@ Use `extended=true` when you need the raw indexed source instead of the short pr
 ## Related Reference and Next Steps
 
 - [Search API reference](/search) for endpoints and schemas
-- [Account Service](/usage/account-service) when the search result is account-related
-- [Coupon Service](/usage/coupon-service) when the search result is coupon-related
-- [User Service](/usage/user-service) when the search result is user-related
+- [Identification and Search FAQ](/guides/usage/faqs/identification-and-search-faq) for account-first lookup guidance
+- [Account Service](/guides/usage/capabilities/account-service) when the search result is account-related
+- [Coupon Service](/guides/usage/capabilities/coupon-service) when the search result is coupon-related
+- [User Service](/guides/usage/capabilities/user-service) when the search result is user-related
