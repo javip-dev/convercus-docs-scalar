@@ -13978,7 +13978,12 @@
   },
   "servers": [
     {
-      "url": "https://staging.convercus.io/"
+      "url": "https://staging.convercus.io/",
+      "description": "Staging"
+    },
+    {
+      "url": "https://api.convercus.io/",
+      "description": "Production"
     }
   ],
   "tags": [

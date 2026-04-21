@@ -5,8 +5,8 @@ Use this checklist before and after editing a spec.
 ## Pre-edit
 
 - Confirm the target file is `docs/api-reference/*.json`
-- Inspect `info`, `tags`, `x-tagGroups`, `paths`, `components.schemas`,
-  `components.securitySchemes`, and top-level `security`
+- Inspect `info`, top-level `servers`, `tags`, `x-tagGroups`, `paths`,
+  `components.schemas`, `components.securitySchemes`, and top-level `security`
 - Detect versioned route families and likely duplicates
 - Note deprecated operations and current legacy handling
 
@@ -41,5 +41,7 @@ Use this checklist before and after editing a spec.
 ## Validation
 
 - Run `jq empty <target-spec>`
+- Confirm top-level `servers` matches `docs/api-reference/coupon.json` unless
+  the user explicitly asked for different server entries
 - Re-open the tag and security sections after editing
 - Confirm no paths, field names, required arrays, or enum values were changed

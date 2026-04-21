@@ -6,6 +6,29 @@ documents.
 
 ---
 
+## `servers`
+
+Unless the user explicitly asks for different server entries, use the same
+top-level `servers` array as `docs/api-reference/coupon.json`.
+
+```json
+[
+  {
+    "url": "https://staging.convercus.io/",
+    "description": "Staging"
+  },
+  {
+    "url": "https://api.convercus.io/",
+    "description": "Production"
+  }
+]
+```
+
+Replace empty, partial, or inconsistent `servers` arrays with this canonical
+block.
+
+---
+
 ## `info.description`
 
 Multi-sentence overview that covers what the service manages end-to-end:

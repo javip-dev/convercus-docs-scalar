@@ -1738,7 +1738,16 @@
       "description": "Superseded newsfeed operations kept visible for existing integrators."
     }
   ],
-  "servers": [],
+  "servers": [
+    {
+      "url": "https://staging.convercus.io/",
+      "description": "Staging"
+    },
+    {
+      "url": "https://api.convercus.io/",
+      "description": "Production"
+    }
+  ],
   "components": {
     "securitySchemes": {
       "bearer": {

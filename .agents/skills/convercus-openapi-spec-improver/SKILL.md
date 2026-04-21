@@ -44,6 +44,7 @@ This MVP does not support:
 Inspect at least:
 
 - `info`
+- top-level `servers`
 - top-level `tags`
 - `x-tagGroups`
 - `paths`
@@ -54,6 +55,7 @@ Inspect at least:
 Identify:
 
 - missing or weak `info.description`
+- missing, partial, or inconsistent `servers`
 - missing tag descriptions
 - missing or weak `x-tagGroups`
 - operation-level auth that should move to top-level `security`
@@ -65,6 +67,11 @@ Identify:
 - existing legacy or deprecated patterns
 - deprecated operations that are still tagged under active domain tags
 - superseded version families that should move to `... Legacy` tags
+
+Normalize top-level `servers` to match `docs/api-reference/coupon.json`
+unless the user explicitly asks otherwise. Replace empty, partial, or
+inconsistent `servers` arrays with the coupon-style staging and production
+entries.
 
 ### 2. Reorganize by business domain
 
