@@ -6,10 +6,22 @@
     "description": "Service guides and API references for Convercus user, coupon, account, transaction, push notification, webhook, program, and newsfeed domains."
   },
   "navigation": {
+    "tabs": [
+      {
+        "title": "Guides",
+        "path": "/guides",
+        "icon": "phosphor/regular/book-open"
+      },
+      {
+        "title": "API References",
+        "path": "/api-references",
+        "icon": "phosphor/regular/plug"
+      }
+    ],
     "routes": {
-      "/": {
+      "/guides": {
         "type": "group",
-        "title": "Convercus Docs",
+        "title": "Guides",
         "children": {
           "/usage": {
             "type": "group",
@@ -174,12 +186,14 @@
                 "icon": "phosphor/regular/newspaper-clipping"
               }
             }
-          },
-          "/api-references": {
-            "type": "group",
-            "title": "API References",
-            "mode": "flat",
-            "children": {
+          }
+        }
+      },
+      "/api-references": {
+        "type": "group",
+        "title": "API References",
+        "mode": "flat",
+        "children": {
               "/user": {
                 "type": "openapi",
                 "filepath": "docs/api-reference/user.json",
@@ -257,5 +271,4 @@
         }
       }
     }
-  }
-}
+
