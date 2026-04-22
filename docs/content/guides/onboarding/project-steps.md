@@ -4,31 +4,29 @@ Use this guide for the phase-by-phase view of a typical Convercus onboarding pro
 
 ## Timeline
 
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor': '#00B4D8', 'secondaryColor': '#090685', 'tertiaryColor': '#F72585', 'primaryBorderColor': '#092BFD', 'lineColor': '#092BFD'}}}%%
-gantt
-title Convercus Onboarding Timeline
-dateFormat  X
-axisFormat
+The onboarding project usually follows this sequence. Exact timing depends on scope, integrations, approvals, and client-side availability.
 
-section Preparation
-Contract Signature & Handover :done, sig, 1, 7d
-Project Preparation :prep, after sig, 14d
+| Phase | Typical Duration | Main Outcome |
+| --- | --- | --- |
+| 1. Contract Signature and Handover | 1 week | Scope, assumptions, and project ownership are handed over from sales to delivery. |
+| 2. Project Preparation | 2 weeks | Both sides gather inputs, confirm stakeholders, and prepare the baseline for kickoff. |
+| 3. Kickoff | 1 day | Teams align on scope, governance, milestones, and decision-making. |
+| 4. Conception | 3 weeks | Requirements are turned into implementation-ready decisions through workshops and setup planning. |
+| 5. Implementation and Configuration | 8 to 9 weeks | Convercus configures the platform while the client adapts connected systems in parallel. |
+| 6. Acceptance Testing and Training | 4 weeks | The solution is validated, issues are resolved, and operational users are trained. |
+| 7. Go-Live Preparation | 2 weeks | Cutover planning, remaining dependencies, and launch readiness are finalized. |
+| 8. Go-Live and Intense Support | 4 weeks | The live setup is stabilized and monitored before transition into normal operations. |
 
-section Alignment
-Kickoff :kick, after prep, 1d
-Conception :conce, after kick, 21d
+## Timeline at a Glance
 
-section Implementation
-Implementation & Configuration :impl, after conce, 60d
-
-section Validation
-Acceptance Testing & Training :test, after impl, 28d
-
-section Launch
-Go-Live Preparation :prepgo, after test, 14d
-Go-Live & Intense Support :live, after prepgo, 28d
-```
+1. Week 1: Contract signature and handover
+2. Weeks 2 to 3: Project preparation
+3. Week 4: Kickoff
+4. Weeks 4 to 6: Conception
+5. Weeks 7 to 15: Implementation and configuration
+6. Weeks 16 to 19: Acceptance testing and training
+7. Weeks 20 to 21: Go-live preparation
+8. Weeks 22 to 25: Go-live and intense support
 
 ## 1. Contract Signature and Handover
 
