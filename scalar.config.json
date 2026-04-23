@@ -465,6 +465,30 @@
                     "title": "Transactions",
                     "icon": "phosphor/regular/receipt"
                   },
+                  "/status-and-scoring": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/status-and-scoring.md",
+                    "title": "Status and Scoring",
+                    "icon": "phosphor/regular/chart-line-up"
+                  },
+                  "/push-and-engagement": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/push-and-engagement.md",
+                    "title": "Push and Engagement",
+                    "icon": "phosphor/regular/bell-ringing"
+                  },
+                  "/content": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/content.md",
+                    "title": "Content",
+                    "icon": "phosphor/regular/newspaper"
+                  },
+                  "/operational": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/reports-kpis/dwh-tables/operational.md",
+                    "title": "Operational Appendix",
+                    "icon": "phosphor/regular/wrench"
+                  },
                   "/others": {
                     "type": "page",
                     "filepath": "docs/content/guides/reports-kpis/dwh-tables/others.md",

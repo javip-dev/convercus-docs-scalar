@@ -9,6 +9,7 @@ The Coupon domain in reporting captures coupon metadata and the projections used
 ## Reporting objects in this domain
 
 - `coupon`: Base coupon definition rows synchronized into reporting.
+- `coupon_history`: Historical coupon definition rows synchronized into reporting.
 - `account_coupon`: Account-linked coupon rows used for usage and redemption analysis.
 - `account_coupon_activations`: Activation timestamps for account coupons.
 - `account_coupon_assigment`: Assignment rows, including batch and push-notification attributes.
@@ -46,6 +47,31 @@ The Coupon domain in reporting captures coupon metadata and the projections used
 | record_changed_at   | Last record update in DWH.                                                              | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()                      | 🟢    | NULL             |
 | status              | Status of the coupon.                                                                   | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | ACTIVE'::character varying | 🔴    | DEFAULT : ACTIVE |
 | name                | Technical name of the coupon.                                                           | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+
+***
+
+## `coupon_history`
+
+| Column Name       | Column Description                                           | Data Type                   | Foreign Key Table | Foreign Key Column | Is Primary Key | Is Foreign Key | Not NULL | Default Value              | Index | Enum Value       |
+| ----------------- | ------------------------------------------------------------ | --------------------------- | ----------------- | ------------------ | -------------- | -------------- | -------- | -------------------------- | ----- | ---------------- |
+| id                | Convercus couponHistoryId                                    | uuid                        |                   |                    | 🟢             | 🔴             | 🟢       | NULL                       | 🔴    | NULL             |
+| coupon_id         | Convercus couponId                                           | character varying           | coupon            | id                 | 🔴             | 🔴             | 🟢       | NULL                       | 🔴    | NULL             |
+| coupon_title      | Title displayed on the coupon                                | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| coupon_subtitle   | Subtitle displayed on the coupon                             | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| booking_text      | Text appearing at booking time                               | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| name              | Technical coupon name                                        | text                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| coupon_type       | Coupon type                                                  | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| status            | Coupon status                                                | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | ACTIVE                     | 🔴    | DEFAULT : ACTIVE |
+| external_code     | External coupon code                                         | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| trigger_type      | Trigger type                                                 | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| redeem_action_type | Redeem action type                                          | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| value             | Coupon value                                                 | character varying           |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| activatable       | Whether the coupon can be activated                          | boolean                     |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| sponsor_id        | Sponsor identifier                                           | uuid                        |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| conditions        | Coupon conditions                                            | jsonb                       |                   |                    | 🔴             | 🔴             | 🔴       | NULL                       | 🔴    | NULL             |
+| created_at        | Record creation                                              | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL                       | 🟢    | NULL             |
+| updated_at        | Last record update                                           | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | NULL                       | 🟢    | NULL             |
+| record_changed_at | Last record update in DWH                                    | timestamp without time zone |                   |                    | 🔴             | 🔴             | 🟢       | now()                      | 🟢    | NULL             |
 
 ***
 
@@ -192,4 +218,5 @@ The Coupon domain in reporting captures coupon metadata and the projections used
 
 - `coupon_redemption` is a view, not a base table.
 - The view is derived from `account_coupon` and enriched through joins to `coupon`, `interaction_point`, `store`, and `partner`.
-- The `description` column is a projection that uses coupon booking text when present and falls back to coupon title.
+- The `description` column is a projection equivalent to `COALESCE(c.booking_text, c.coupon_title)`.
+- The view includes `name` from `coupon` and `record_changed_at` from `account_coupon`.
