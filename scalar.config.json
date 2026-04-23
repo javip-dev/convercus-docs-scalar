@@ -167,23 +167,17 @@
                 "title": "Overview",
                 "icon": "phosphor/regular/gear"
               },
+              "/configuration": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/configuration.md",
+                "title": "Configuration",
+                "icon": "phosphor/regular/sliders"
+              },
               "/api-authentication": {
                 "type": "page",
                 "filepath": "docs/content/guides/technical-setup/api-authentication.md",
                 "title": "API Authentication",
                 "icon": "phosphor/regular/key"
-              },
-              "/environment-and-program-setup": {
-                "type": "page",
-                "filepath": "docs/content/guides/technical-setup/environment-and-program-setup.md",
-                "title": "Environment & Program Setup",
-                "icon": "phosphor/regular/database"
-              },
-              "/ip-whitelisting": {
-                "type": "page",
-                "filepath": "docs/content/guides/technical-setup/ip-whitelisting.md",
-                "title": "IP Whitelisting",
-                "icon": "phosphor/regular/shield-check"
               },
               "/user-management": {
                 "type": "page",
@@ -191,11 +185,11 @@
                 "title": "User Management",
                 "icon": "phosphor/regular/users-three"
               },
-              "/configuration": {
+              "/ip-whitelisting": {
                 "type": "page",
-                "filepath": "docs/content/guides/technical-setup/configuration.md",
-                "title": "Configuration",
-                "icon": "phosphor/regular/sliders"
+                "filepath": "docs/content/guides/technical-setup/ip-whitelisting.md",
+                "title": "IP Whitelisting",
+                "icon": "phosphor/regular/shield-check"
               }
             }
           },

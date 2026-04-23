@@ -189,6 +189,5 @@ Legacy tokens expire after about 24 hours. Generate a new token regularly to mai
 ## Related Pages
 
 - Use [Setup and Configuration](/guides/technical-setup/configuration) for initial environment access and validation.
-- Use [Environment and Program Setup](/guides/technical-setup/environment-and-program-setup) for staging and production preparation.
 - Use [User Management](/guides/technical-setup/user-management) for administrator access in the SelfService Portal.
 - Use [User Service](/guides/usage/capabilities/user-service), [Account Service](/guides/usage/capabilities/account-service), and [Transaction Service](/guides/usage/capabilities/transaction-service) for authenticated API workflows.
