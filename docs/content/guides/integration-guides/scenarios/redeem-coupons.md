@@ -35,6 +35,28 @@ flowchart TD
     H -->|Yes| J[Redeem in transaction flow]
 ```
 
+Recommended order:
+
+1. Identify the account first.
+2. List account-facing coupons.
+3. Select the account coupon or redeemable candidate.
+4. Activate only when the coupon is activatable and not already activated.
+5. Preview when basket or account context matters.
+6. Redeem only when the preview or current state says it is redeemable.
+7. Surface reason codes as business-state feedback.
+8. Cancel redemption only for supported support or reversal flows.
+
+## Key Endpoints and Fields
+
+| Step | Use | Endpoint | Key fields / notes |
+| --- | --- | --- | --- |
+| 1 | List visible account coupons | `GET /v2/accounts/{accountid}/accountcoupons` | Account-scoped coupon view. Use to show visible coupons, activation state, redeemability, usage limits, and reason codes when present. |
+| 2 | Read account coupon details | `GET /v2/accountcoupons/{accountcouponid}` or `GET /v3/accountcoupons/{redeemableId}` | Use when the client needs the current state for one selected coupon or redeemable. |
+| 3 | Activate account coupon | `PATCH /v2/accountcoupons/{accountcouponid}/activation` | Use only when `activatable` is true. Activation state is not relevant for every coupon. |
+| 4 | Preview redemption | `PATCH /v2/accountcoupons/{accountcouponid}/preview` or `PATCH /v3/accountcoupons/{redeemableId}/preview` | Validate redemption without committing it. Use basket or transaction context when eligibility depends on the current cart. |
+| 5 | Redeem coupon | `PATCH /v2/accountcoupons/{accountcouponid}` or `PATCH /v3/accountcoupons/{redeemableId}` | Commit the redemption. Treat failed conditions as business-state results, not generic transport failures. |
+| 6 | Cancel redemption | `DELETE /v3/accountcoupons/{redemptionId}` | Use only when the integration has a valid redemption id and the support or reversal flow requires cancellation. |
+
 ## Key Decisions
 
 ### Is visibility the same as redeemability?
@@ -48,6 +70,22 @@ Use preview when the checkout needs to know what the coupon would do before comm
 ### What should the client surface to operators or customers?
 
 Surface blocked-state explanations when available. Coupon failure is often a business-rule outcome, not a transport failure.
+
+### Does every coupon need activation?
+
+No. Activate only when the account coupon is activatable and the current state is not already activated.
+
+### Is preview a reservation?
+
+No. Preview validates expected behavior without committing redemption or reserving the outcome.
+
+### Can transaction-triggered coupons be redeemed manually?
+
+Do not force transaction-triggered coupons through manual redemption. If the coupon depends on transaction or product context, use the transaction-oriented flow that supplies that context.
+
+### Do promo codes bypass account-coupon rules?
+
+No. Promo-code and account-coupon identifiers converge on the same eligibility model. The identifier changes how the candidate is resolved, not the underlying business rules.
 
 ## Failure Modes and Edge Cases
 

@@ -2,6 +2,8 @@
 
 Use this blueprint when the transaction should still be represented correctly but should not produce a normal earn outcome.
 
+This blueprint explains the orchestration. Use the linked scenario for endpoint-level implementation guidance.
+
 ## Flow Overview
 
 ```mermaid
@@ -13,10 +15,20 @@ flowchart TD
     E --> F[Let Convercus rules determine non-earning outcome]
 ```
 
-## Decision Points
+## Scenario Map
 
-- Do not strip non-eligible items out of the receipt just to force the expected earn result.
+| Need | Use this scenario | Main surfaces |
+| --- | --- | --- |
+| Submit receipts that may earn nothing or only partially earn | [No-Earn and Partially Earning Receipts](/guides/usage/scenarios/no-earn-and-partially-earning-receipts) | Transaction API, Account API |
+| Submit a normal earn receipt | [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) | Transaction API, Account API |
+| Validate receipt payload rules | [Transaction Payload Rules](/guides/usage/payload-rules/transaction-payload-rules) | Transaction API, Account API |
+
+## Orchestration Decisions
+
+- Do not pre-filter receipt line items just to force the expected earn result.
+- Keep the full receipt context in the submitted payload.
 - Keep product identifiers and pricing consistent so exclusion logic can be applied correctly.
+- Let Convercus rules determine the earn outcome.
 - Treat "no earn" as a business-rule outcome, not as a reason to stop representing the retail event.
 
 ## Business Rules and Failure Modes

@@ -2,6 +2,8 @@
 
 Use this blueprint when a channel needs the high-level lifecycle for assigned or dynamically visible coupons.
 
+This blueprint explains the coupon lifecycle. Use the linked scenario for checkout-facing endpoint guidance.
+
 ## Flow Overview
 
 ```mermaid
@@ -19,7 +21,15 @@ sequenceDiagram
     CH->>API: Redeem if allowed
 ```
 
-## Decision Points
+## Scenario Map
+
+| Need | Use this scenario or guide | Main surfaces |
+| --- | --- | --- |
+| Show, activate, preview, or redeem account coupons | [Redeem Coupons](/guides/usage/scenarios/redeem-coupons) | Account API, Coupon API |
+| Understand coupon conditions and reason codes | [Rule Engine](/guides/usage/capabilities/rule-engine) | Coupon API |
+| Manage coupon definitions, assignments, promo codes, and batches | [Coupon Service](/guides/usage/capabilities/coupon-service) | Coupon API |
+
+## Orchestration Decisions
 
 - Distinguish visibility from redeemability.
 - Use preview when basket-dependent behavior matters.

@@ -26,6 +26,7 @@ flowchart TD
 | Submit a normal earn receipt | [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) | Transaction API, Account API |
 | Check payload shape and receipt rules | [Transaction Payload Rules](/guides/usage/payload-rules/transaction-payload-rules) | Transaction API, Account API |
 | Model returns or negative receipts | [Handle Returns and Negative Receipts](/guides/usage/scenarios/handle-returns-and-negative-receipts) | Transaction API, Account API |
+| Represent no-earn or partially earning receipts | [No-Earn and Partially Earning Receipts](/guides/usage/scenarios/no-earn-and-partially-earning-receipts) | Transaction API, Account API |
 
 ## Orchestration Decisions
 
@@ -35,6 +36,7 @@ flowchart TD
 - Use preview when the operator, checkout, or integration layer needs confidence before committing the write.
 - Keep external transaction references stable and unique.
 - Keep product identifiers consistent across channels so incentive logic stays predictable.
+- Represent complete commercial receipts consistently even when the expected loyalty outcome is zero or partial earn.
 
 ## Business Rules and Failure Modes
 

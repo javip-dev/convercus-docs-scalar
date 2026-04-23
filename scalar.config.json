@@ -220,6 +220,12 @@
                     "title": "Send Earn Transactions",
                     "icon": "phosphor/regular/receipt"
                   },
+                  "/no-earn-and-partially-earning-receipts": {
+                    "type": "page",
+                    "filepath": "docs/content/guides/integration-guides/scenarios/no-earn-and-partially-earning-receipts.md",
+                    "title": "No-Earn and Partially Earning Receipts",
+                    "icon": "phosphor/regular/prohibit"
+                  },
                   "/handle-returns-and-negative-receipts": {
                     "type": "page",
                     "filepath": "docs/content/guides/integration-guides/scenarios/handle-returns-and-negative-receipts.md",
