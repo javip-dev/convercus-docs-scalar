@@ -167,6 +167,12 @@
                 "title": "Overview",
                 "icon": "phosphor/regular/gear"
               },
+              "/api-authentication": {
+                "type": "page",
+                "filepath": "docs/content/guides/technical-setup/api-authentication.md",
+                "title": "API Authentication",
+                "icon": "phosphor/regular/key"
+              },
               "/environment-and-program-setup": {
                 "type": "page",
                 "filepath": "docs/content/guides/technical-setup/environment-and-program-setup.md",
