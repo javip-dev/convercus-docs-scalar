@@ -137,7 +137,8 @@
             "items": {
               "$ref": "#/components/schemas/CustomProperty"
             },
-            "type": "array"
+            "type": "array",
+            "description": "Array of program-defined custom properties on the user profile."
           },
           "emailAddress": {
             "example": "member1@convercus.de",
@@ -206,7 +207,8 @@
             "items": {
               "$ref": "#/components/schemas/CustomProperty"
             },
-            "type": "array"
+            "type": "array",
+            "description": "Array of program-defined custom properties to set when creating the user profile."
           },
           "emailAddress": {
             "example": "member1@convercus.de",
@@ -333,7 +335,8 @@
             "items": {
               "$ref": "#/components/schemas/CustomProperty"
             },
-            "type": "array"
+            "type": "array",
+            "description": "Array of program-defined custom properties. For profile PATCH, omit this field to preserve current entries; if included, send the full desired array."
           },
           "emailAddress": {
             "example": "member1@convercus.de",
@@ -762,7 +765,7 @@
         "description": "Retrieve the specified user."
       },
       "patch": {
-        "description": "Partially update the specified user with the legacy user-management route.",
+        "description": "Partially update the specified user. Normal profile fields are patched field by field. For `customProperties`, omit the field to preserve the current array. If included, send the full desired array; entries left out of the submitted array are removed. Use `/users/{userId}/customproperties/{custompropertyId}` for single-property changes when possible. This is the legacy user-management route.",
         "operationId": "patchUserUsingPATCH",
         "parameters": [
           {
@@ -1432,7 +1435,7 @@
     },
     "/v2/users/{userId}": {
       "patch": {
-        "description": "Partially update the specified user with the preferred v2 user-management route.",
+        "description": "Partially update the specified user. Normal profile fields are patched field by field. For `customProperties`, omit the field to preserve the current array. If included, send the full desired array; entries left out of the submitted array are removed. Use `/users/{userId}/customproperties/{custompropertyId}` for single-property changes when possible. This is the preferred v2 user-management route.",
         "operationId": "patchUserUsingV2PATCH",
         "parameters": [
           {

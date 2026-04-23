@@ -10,7 +10,9 @@ Use replace-style updates only when the client intentionally owns the full objec
 
 ## Are custom properties patch-safe?
 
-Treat them carefully. Legacy integration guidance indicates that custom-property updates can require sending the whole array rather than only the changed element. Verify the exact contract you use and prefer full-array submission when the update path is array-replacement oriented.
+For user profile PATCH, normal profile fields are patched field by field. `customProperties` is different: omit it to keep the current array. If you include `customProperties`, Convercus stores the submitted array as the full next value, so entries left out of the request are removed.
+
+If you need to change one custom property through profile PATCH, read the user first, merge the change into the current array, and send the full desired `customProperties` array. When possible, use the single-property endpoints under `/users/{userId}/customproperties/{custompropertyId}` instead.
 
 ## Are membership opt-ins patch-safe?
 

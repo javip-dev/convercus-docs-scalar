@@ -142,6 +142,8 @@ If event publication fails during creation, the service attempts to roll the ins
 
 Replace and patch both load the current user, enforce email uniqueness when email changes, validate custom-property rules, and emit `USER_CHANGED`. Internally, the write path is event-first from a system perspective: the service constructs the next user state and publishes the change event that downstream consumers react to.
 
+Profile PATCH preserves `customProperties` only when the patch map omits that field. When `customProperties` is present, the submitted list is assigned as the full next list; omitted existing entries are not merged back into the user.
+
 ### Password update and password reset
 
 There are two separate concepts:
@@ -181,6 +183,8 @@ The service enforces:
 - mandatory custom properties cannot be removed
 
 Custom-property add, update, and delete operations ultimately emit `USER_CHANGED` with a modified user payload.
+
+Dedicated user custom-property routes mutate one property while preserving the rest of the user's custom-property list.
 
 ## Participating Services and Repositories
 

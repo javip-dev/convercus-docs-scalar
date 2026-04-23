@@ -36,7 +36,7 @@ sequenceDiagram
 - Let account-first onboarding exist when the program allows anonymous or not-yet-registered loyalty usage.
 - Treat registration completion as separate from simple profile creation when `completedAt` matters.
 - Use replace-style profile updates only when the client intentionally owns full object state.
-- Treat membership opt-ins and custom-property arrays carefully because some write paths behave like full replacement.
+- Treat membership opt-ins and user custom-property arrays carefully because some writes replace the submitted set.
 
 ## Business Rules and Failure Modes
 

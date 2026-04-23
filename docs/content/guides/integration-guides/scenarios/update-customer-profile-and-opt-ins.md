@@ -50,7 +50,7 @@ Recommended order:
 
 | Step | Use | Endpoint | Key fields / notes |
 | --- | --- | --- | --- |
-| 1 | Partially update profile fields | `PATCH /v2/users/{userId}` | `interaction-id`, changed profile fields, changed custom properties when supported by the contract. |
+| 1 | Partially update profile fields | `PATCH /v2/users/{userId}` | `interaction-id`, changed profile fields. Omit `customProperties` to preserve them; if included, send the full desired array. |
 | 2 | Replace the full profile | `PUT /v2/users/{userId}` | `interaction-id`, `emailAddress`, all fields the client intends to preserve. |
 | 3 | Read registration completion | `GET /v2/users/{userId}/registrationdata` | Inspect `completedAt` when completion state matters after profile changes. |
 | 4 | Read membership before opt-in change | `GET /accounts/{accountId}/memberships/{membershipId}` | `accountId`, `membershipId`; use the current opt-in set to avoid accidental removal. |
@@ -68,12 +68,19 @@ Membership-linked opt-in updates are easy to misuse because some flows behave li
 
 ### What about custom properties?
 
-Custom properties are program-defined and should be treated carefully. If the update path expects the full array, send the full current set rather than only the changed entry.
+For `PATCH /v2/users/{userId}`, `customProperties` is not merged entry by entry. Omit the field to keep the current array. If you include it, send the complete desired array; anything missing from that array is removed from the user profile.
+
+When changing one custom property through profile PATCH:
+
+1. Read the current user.
+2. Merge the custom-property change into the current `customProperties` array.
+3. Submit the complete resulting `customProperties` array.
+4. Confirm the returned or subsequent user state.
 
 ## Failure Modes and Edge Cases
 
 - Replace-style profile updates can clear omitted fields.
-- Custom-property arrays may need full-array replacement even in otherwise partial flows.
+- User profile PATCH replaces `customProperties` as a full array when the field is present.
 - Membership opt-in writes may remove unspecified opt-ins if the contract expects the full set.
 - Program-specific fields can differ by tenant, so clients should tolerate shape expansion.
 

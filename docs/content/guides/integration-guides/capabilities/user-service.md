@@ -31,6 +31,8 @@ Use this surface when the channel owns profile, registration, credential, or use
 
 Use `POST /v2/users` for new profiles. Use `PATCH /v2/users/{userId}` when the client is changing only part of the profile, and `PUT /v2/users/{userId}` only when the client intentionally owns the full replacement state.
 
+On profile PATCH, omit `customProperties` to preserve the current array. If `customProperties` is included, send the full desired array.
+
 ### Follow registration state
 
 Profile creation and registration completion are separate concerns. Use `GET /v2/users/{userId}/registrationdata` and inspect `completedAt` when the integration needs to know whether onboarding has completed.
