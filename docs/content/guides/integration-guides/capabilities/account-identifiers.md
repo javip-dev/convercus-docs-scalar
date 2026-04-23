@@ -12,7 +12,7 @@ Use Account Identifiers when you need to:
 - retrieve one identifier by technical ID
 - terminate an identifier so it can no longer be used
 
-Use the broader [Account Service](/usage/account-service) when the workflow is account-centric, such as attaching identifiers to an account or working with balances, memberships, and transactions around that account.
+Use the broader [Account Service](/guides/usage/capabilities/account-service) when the workflow is account-centric, such as attaching identifiers to an account or working with balances, memberships, and transactions around that account.
 
 ## Key Concepts
 
@@ -66,5 +66,5 @@ This is different from account-facing identifier workflows, where the caller usu
 ## Related Reference and Next Steps
 
 - [Account Identifiers API reference](/account-identifiers) for endpoints and schemas
-- [Account Service](/usage/account-service) for account-scoped identifier operations and adjacent account workflows
+- [Account Service](/guides/usage/capabilities/account-service) for account-scoped identifier operations and adjacent account workflows
 - [Account API reference](/account) for account-facing routes such as account identifier attachment and lock or unlock behavior

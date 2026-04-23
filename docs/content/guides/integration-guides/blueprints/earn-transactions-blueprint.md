@@ -1,6 +1,8 @@
 # Earn Transactions Blueprint
 
-Use this blueprint when a retail channel needs the orchestration for sending loyalty-relevant purchases into Convercus.
+Use this blueprint when a retail channel needs the high-level orchestration for sending loyalty-relevant purchases into Convercus.
+
+This blueprint explains the decision tree. Use the linked scenario and payload guides for implementation details.
 
 ## Flow Overview
 
@@ -8,8 +10,8 @@ Use this blueprint when a retail channel needs the orchestration for sending loy
 flowchart TD
     A[Completed purchase] --> B{Loyalty identity known?}
     B -->|Yes| C[Use account-linked transaction flow]
-    B -->|No| D[Use transaction flow without account context]
-    C --> E{Need dry run?}
+    B -->|No| D[Use standalone transaction flow]
+    C --> E{Need confidence before commit?}
     D --> E
     E -->|Yes| F[Preview]
     E -->|No| G[Create transaction]
@@ -17,10 +19,20 @@ flowchart TD
     G --> H[Allow for short read-after-write lag]
 ```
 
-## Decision Points
+## Scenario Map
+
+| Need | Use this guide | Main surfaces |
+| --- | --- | --- |
+| Submit a normal earn receipt | [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) | Transaction API, Account API |
+| Check payload shape and receipt rules | [Transaction Payload Rules](/guides/usage/payload-rules/transaction-payload-rules) | Transaction API, Account API |
+| Model returns or negative receipts | [Handle Returns and Negative Receipts](/guides/usage/scenarios/handle-returns-and-negative-receipts) | Transaction API, Account API |
+
+## Orchestration Decisions
 
 - Only submit completed receipts.
-- Use preview when the operator or checkout flow needs confidence before commit.
+- Use account-linked transaction flows when the purchase should affect a known loyalty account.
+- Use standalone transaction flows when the receipt should be stored without account context.
+- Use preview when the operator, checkout, or integration layer needs confidence before committing the write.
 - Keep external transaction references stable and unique.
 - Keep product identifiers consistent across channels so incentive logic stays predictable.
 
@@ -33,6 +45,7 @@ flowchart TD
 
 ## Related Guides
 
-- [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions)
-- [Transaction Payload Rules](/guides/usage/payload-rules/transaction-payload-rules)
+- [Transactions](/guides/key-concepts/transactions)
+- [Transaction Service](/guides/usage/capabilities/transaction-service)
+- [Account Service](/guides/usage/capabilities/account-service)
 - [Transaction FAQ](/guides/usage/faqs/transaction-faq)

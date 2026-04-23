@@ -1,72 +1,62 @@
 # Transaction Service
 
-The Transaction service lets clients create, preview, list, and retrieve retail transactions for a Convercus program. It rates transactions, enriches reads with partner and store context when available, and uses event-driven persistence for writes. For the full contract surface, see the [Transaction API reference](/transaction).
+The Transaction service lets clients create, preview, list, and retrieve retail transactions for a Convercus program. It rates transaction payloads, enriches reads with partner and store context when available, and uses event-driven persistence for writes. For the full contract surface, see the [Transaction API reference](/transaction).
 
 ## What This Capability Does
 
-Use the Transaction service when you need to:
+Use the Transaction service to:
 
-- create a retail transaction
-- preview a transaction before committing it
+- preview a retail transaction before committing it
+- create a non-account transaction
 - list transactions by external reference
-- retrieve a transaction by id
-- work with earn or pay-with-points transaction types
+- retrieve a transaction by internal id
+- work with earn or pay-with-points transaction types when the route is not account-scoped
 - attach a receipt image to an executed transaction
 
-## Key Concepts
+## When To Use This Surface
 
-### Preview versus create
+Use this surface when the transaction is not being submitted through a known account route, or when the integration is reading transaction history from the standalone transaction surface.
 
-Preview runs the same validation and rating path as create, but it stops before the event is published. Use it when you want to check the outcome without persisting anything.
+Use account-linked transaction routes through [Account Service](/guides/usage/capabilities/account-service) when a receipt should affect a specific loyalty account. The scenario guides call out the account routes explicitly where they matter.
 
-### Transaction type
+## Main Objects This Surface Works With
 
-The service supports two transaction modes:
+- [Transaction](/guides/key-concepts/transactions): the commercial event being evaluated or stored.
+- [Interaction Point](/guides/key-concepts/interaction-points): the context used to evaluate where the transaction originates.
+- [Account](/guides/key-concepts/accounts): used by account-linked transaction routes, not by every standalone transaction.
+- [Booking](/guides/key-concepts/bookings): the account-side point movement that can result from transaction activity.
 
-- `EARNTRANSACTION` for a standard earn flow
-- `PAYWITHPOINTSTRANSACTION` for a pay-with-points flow
+## High-Value Workflows
 
-Pay-with-points requests have extra account and balance checks, so they can fail for business reasons even when the request shape is valid.
+### Preview before committing
 
-### External reference
+Use `POST /transactions/preview` when the downstream effect should not be persisted yet. Preview runs validation and rating behavior without publishing the transaction write.
 
-`externalId` is the filter used by the list endpoint. Treat it as the external transaction reference, not as the internal `transactionId`.
+### Create a standalone transaction
 
-### Program and interaction context
-
-Requests are evaluated in a program and interaction-point context. That context is what lets the service resolve partner/store enrichment and apply the correct rating rules.
-
-## Common Workflows
-
-### Create a transaction
-
-Use `POST /transactions` when you want to commit a retail transaction. The service rates the transaction, publishes it, and returns the resulting transaction model.
-
-If you include a receipt image, it is uploaded as part of the executed flow. Large images are rejected before publication.
-
-### Preview first
-
-Use `POST /transactions/preview` when the downstream effect should not be committed yet. This is the safest way to validate a transaction before triggering the write path.
+Use `POST /transactions` to commit a retail transaction outside the account-scoped route family. The service rates the transaction, publishes it, and returns the resulting transaction model.
 
 ### Read back a transaction
 
-Use `GET /transactions/{transactionId}` when you already know the internal id. Use `GET /transactions?externalId=...` when you only have the external reference.
+Use `GET /transactions/{transactionId}` when you know the internal transaction id. Use `GET /transactions?externalId=...` when you only have the external transaction reference.
 
-The response may include partner and store details when those ids can be resolved from the current program projection.
+### Use account-linked transaction routes when the account is known
 
-## Client-Relevant Caveats and Constraints
+When a receipt is tied to one loyalty account, use `POST /accounts/{accountId}/transactions/preview` and `POST /accounts/{accountId}/transactions`. Those routes are covered in the Account service and scenario guides because account state changes the integration behavior.
+
+## Client-Relevant Caveats
 
 - Preview does not persist or publish a transaction.
 - Writes are event-driven, so read-after-write visibility can lag briefly.
 - Receipt images are limited to 10 MB after Base64 decoding.
-- Missing partner or store projections do not fail a read; they simply leave enrichment incomplete.
+- Missing partner or store projections do not fail a read; they leave enrichment incomplete.
 - Pay-with-points requests can fail for account, balance, or program-policy reasons even when the request payload is valid.
 
-## Related Reference and Next Steps
+## Related Guides and References
 
 - [Transaction API reference](/transaction) for endpoints and schemas
 - [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) for the recommended earn flow
+- [Pay With Points](/guides/usage/scenarios/pay-with-points) for account-linked spend flows
 - [Handle Returns and Negative Receipts](/guides/usage/scenarios/handle-returns-and-negative-receipts) for reversal modeling
 - [Transaction Payload Rules](/guides/usage/payload-rules/transaction-payload-rules) for the compact payload checklist
 - [Account Service](/guides/usage/capabilities/account-service) when the transaction flow needs account context
-- [Rule Engine](/guides/usage/capabilities/rule-engine) when coupon or eligibility rules affect the outcome

@@ -1,6 +1,6 @@
 # Rule Engine
 
-The Rule Engine is the Convercus evaluation service responsible for determining whether a coupon's conditions are satisfied for a given account at a given moment. It is called by the Coupon Service at two points in the coupon flow — visibility check and redemption check — and returns either a pass result or a set of reason codes that explain why eligibility failed. For how those two call sites are integrated into the coupon lifecycle, see [Coupon Service](/usage/coupon-service). For the full API surface, see the [Coupon API reference](/coupon).
+The Rule Engine is the Convercus evaluation service responsible for determining whether a coupon's conditions are satisfied for a given account at a given moment. It is called by the Coupon Service at two points in the coupon flow — visibility check and redemption check — and returns either a pass result or a set of reason codes that explain why eligibility failed. For how those two call sites are integrated into the coupon lifecycle, see [Coupon Service](/guides/usage/capabilities/coupon-service). For the full API surface, see the [Coupon API reference](/coupon).
 
 ---
 

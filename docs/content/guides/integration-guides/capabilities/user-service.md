@@ -1,94 +1,68 @@
-# Users
+# User Service
 
-The User service manages program-scoped end-user profiles, registration data, credential-related request flows, custom-property values, and user lifecycle history. Create and profile-update flows use the newer `/v2/users` routes, while several supporting operations remain under `/users/...`. For the full contract surface, see the [User API reference](/user).
-
----
+The User service manages program-scoped end-user profiles, registration data, credential request flows, custom-property values, and user lifecycle history. Create and profile-update flows should use the newer `/v2/users` routes, while some supporting operations remain under `/users/...`. For the full contract surface, see the [User API reference](/user).
 
 ## What This Capability Does
 
-Use the User service when you need to work with:
+Use the User service to:
 
-- a person's profile inside one program
-- registration-state data attached to that profile
-- password-change and password-reset request flows
-- registration-notification resend flows
-- user-level custom-property values
-- user lifecycle history for audit or support
+- create and maintain a person's profile inside one program
+- read registration data and registration completion state
+- update user custom-property values
+- request password resets or directly change known-user passwords
+- resend pending registration notifications
+- inspect user lifecycle events for support or audit use cases
 
-## Where Users Fit
+## When To Use This Surface
 
-The user record is the profile anchor for one person inside one program. It is not the same thing as membership or account state, but those adjacent domains use the same person context when onboarding continues past profile creation. Registration data matters before or during completion of that onboarding path, while lifecycle events and event history matter later for audit, troubleshooting, and support.
+Use this surface when the channel owns profile, registration, credential, or user-audit behavior. If the task is loyalty balance, account identification, account-linked opt-ins, or account transactions, use [Account Service](/guides/usage/capabilities/account-service) as the anchor and link the user through membership.
 
-```mermaid
-flowchart LR
-    P[Person in a program] --> U[User profile]
-    U --> R[Registration data]
-    U --> A[Account and membership flows]
-    U --> E[Lifecycle history]
-    R --> N[Pending registration notification resend]
-    A --> C[Registration completion becomes visible via completedAt]
-    E --> S[Support and audit use cases]
-```
+## Main Objects This Surface Works With
 
-## Key Concepts
-
-### Program-scoped user
-
-A user belongs to one program context. Treat the profile as program-scoped rather than globally unique.
-
-### Registration data
-
-Registration data is separate from the base profile. It stores onboarding-related key-value information and later carries completion state through `completedAt`.
-
-This distinction matters because:
-
-- profile creation and registration completion are not the same moment
-- resend-notification behavior depends on pending registration state
-- completion should be read from registration data, not inferred from create success
-
-### User events
-
-The event-history endpoint exposes user lifecycle activity such as profile changes, credential events, registration-data events, and deletion. Use it when you need audit-style visibility into what happened to a user over time.
-
-### Custom properties
-
-Custom properties are program-defined values attached to the user profile. They matter when your integration has profile attributes that are not part of the fixed base schema.
+- [User](/guides/key-concepts/users): the program-scoped profile record for a person.
+- Registration data: onboarding data and completion state attached to the user.
+- Custom properties: program-defined profile attributes.
+- User events: lifecycle history for profile, credential, registration, and deletion activity.
+- [Membership](/guides/key-concepts/memberships): the account-linked relationship used when user profile state connects to loyalty account state.
 
 ## High-Value Workflows
 
+### Create or update a profile
+
+Use `POST /v2/users` for new profiles. Use `PATCH /v2/users/{userId}` when the client is changing only part of the profile, and `PUT /v2/users/{userId}` only when the client intentionally owns the full replacement state.
+
 ### Follow registration state
 
-User creation can include registration data, but that does not mean registration is already complete. If your integration needs to know whether onboarding has moved past the pending state, read `GET /v2/users/{userId}/registrationdata` and inspect `completedAt`.
+Profile creation and registration completion are separate concerns. Use `GET /v2/users/{userId}/registrationdata` and inspect `completedAt` when the integration needs to know whether onboarding has completed.
 
-### Password reset versus password change
+### Choose password reset or password change
 
-Use `PATCH /users/{userId}/password` when you already know the target `userId` and want to change stored credentials directly. Use `POST /users/password-reset-request` when the flow starts from `login` plus `program`.
+Use `PATCH /users/{userId}/password` when the target user is known and the integration is changing stored credentials directly. Use `POST /users/password-reset-request` when the flow starts from submitted login or program information.
 
-The reset-request endpoint should be treated as a submission flow, not as an existence check. In implementation, unknown users still resolve without exposing a not-found outcome.
+Password reset requests should be treated as submission flows, not as existence checks.
 
 ### Resend registration notification
 
-`POST /users/resend-notification-request` is narrower than its name suggests. It currently supports `NEW_REGISTRATION` and is effectively a pending-registration follow-up flow.
-
-In implementation, the request only emits when the user exists and still has pending registration data. If the user does not exist or the registration is already complete, the call still resolves quietly.
+`POST /users/resend-notification-request` is meaningful for pending registration follow-up, especially `NEW_REGISTRATION`. If the user does not exist or registration is already complete, the flow can still resolve without proving anything to the caller.
 
 ### Inspect lifecycle history
 
-Use `GET /events/users/{userId}` when you need a lightweight event timeline for audit, troubleshooting, or support tooling.
+Use the user event history when support or audit tooling needs to see profile, credential, registration-data, or deletion activity over time.
 
-## Constraints and Integration Caveats
+## Client-Relevant Caveats
 
 - Every operation in the published contract requires `interaction-id`.
 - `emailAddress` is required for create and replace flows.
-- Password-reset and resend-notification endpoints should be treated as request-submission operations, not as proof that a user exists.
-- Resend-notification is meaningful only for users with pending registration data.
-- Registration completion should be read from registration-data state and `completedAt`, not inferred from create success.
-- If you create or change credentials and then authenticate immediately, allow for short propagation time before treating login as failed.
+- Prefer `/v2/users` for create and profile update flows.
+- Replace-style updates can clear omitted state. Use them only when the client owns the full current profile.
+- Registration completion should be read from registration data and `completedAt`, not inferred from user creation.
+- Password reset and resend-notification endpoints are request-submission operations, not reliable existence checks.
+- If credentials are changed and then used immediately, allow for short propagation time before treating login as failed.
 
-## Related Reference
+## Related Guides and References
 
-- [Customer Registration and Onboarding](/guides/usage/scenarios/customer-registration-and-onboarding) for the end-to-end registration flow
-- [Update Customer Profile and Opt-Ins](/guides/usage/scenarios/update-customer-profile-and-opt-ins) for ongoing maintenance flows
-- [Update Semantics FAQ](/guides/usage/faqs/update-semantics-faq) for replace-versus-patch caveats
 - [User API reference](/user) for the full endpoint and schema contract
-- [Account Service](/guides/usage/capabilities/account-service) if the next step after profile creation is linking that person to account and membership flows
+- [Customer Registration and Onboarding](/guides/usage/scenarios/customer-registration-and-onboarding) for first-time registration
+- [Update Customer Profile and Opt-Ins](/guides/usage/scenarios/update-customer-profile-and-opt-ins) for profile and consent maintenance
+- [Update Semantics FAQ](/guides/usage/faqs/update-semantics-faq) for replace-versus-patch caveats
+- [Account Service](/guides/usage/capabilities/account-service) for account, membership, balance, and loyalty state

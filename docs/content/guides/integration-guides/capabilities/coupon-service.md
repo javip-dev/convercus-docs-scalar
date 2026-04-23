@@ -50,7 +50,7 @@ Coupon visibility and redeemability are driven by conditions. Those conditions c
 - whether the account can redeem it right now
 - which reason codes are returned when redemption is blocked
 
-For the condition model itself, see [Rule Engine](/usage/rule-engine).
+For the condition model itself, see [Rule Engine](/guides/usage/capabilities/rule-engine).
 
 ## Core Entities Clients Need To Understand
 

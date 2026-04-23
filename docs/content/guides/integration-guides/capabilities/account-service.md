@@ -1,110 +1,74 @@
 # Account Service
 
-The Account service is the account-centric API surface for loyalty balances, identifiers, memberships, transactions, and coupon views. It looks like one product surface to the client, but it is composed across several backing domains. For the full contract surface, see the [Account API reference](/account).
+The Account service is the account-centric API surface for loyalty accounts, balances, identifiers, memberships, account-linked transactions, and account-facing coupon views. It presents one account product surface to clients even when the underlying data is composed from several domains. For the full contract surface, see the [Account API reference](/account).
 
 ## What This Capability Does
 
-Use the Account service when you need to:
+Use the Account service to:
 
 - create and read loyalty accounts
-- resolve accounts through identifiers
-- inspect balances, bookings, and enriched account details
-- manage memberships in account context
-- preview, create, and search account-linked transactions
-- work with account-facing coupon and redemption views
+- resolve, attach, list, lock, or unlock account identifiers
+- inspect point balance, locked balance, currency balance, and account details
+- create and maintain memberships in account context
+- preview, create, attach, and list account-linked transactions
+- read account-facing coupon views and redemption history
 
-## Key Concepts
+## When To Use This Surface
 
-### Account
+Use this surface when the account is the anchor of the workflow. Typical examples are customer identification, registration flows that create a loyalty container, balance checks before checkout, account-linked transaction submission, membership and opt-in maintenance, and account coupon display.
 
-The account is the durable loyalty container. It is the stable identity used by surrounding services to attach balances, identifiers, transactions, memberships, and coupons.
+Do not use this guide for standalone identifier inventory generation or batch export. Those workflows belong to [Account Identifiers](/guides/usage/capabilities/account-identifiers).
 
-Its main lifecycle states are:
+## Main Objects This Surface Works With
 
-- `ACTIVE`
-- `LOCKED`
-- `INACTIVE`
-- `TERMINATED`
+- [Account](/guides/key-concepts/accounts): the loyalty container that anchors the workflow.
+- Identifier: the account-scoped lookup handle used by cards, barcodes, aliases, or similar codes.
+- [Membership](/guides/key-concepts/memberships): the account-user relationship and opt-in state.
+- [Transaction](/guides/key-concepts/transactions): the commercial activity submitted in account context.
+- [Booking](/guides/key-concepts/bookings): the account-side point movement created by loyalty activity.
+- [Coupons](/guides/key-concepts/coupons): account coupon views expose coupon-domain behavior in account context.
 
-### Account details
+## High-Value Workflows
 
-The details response is the enriched account view. Use it when you need more than the base account record and want the current account context assembled into one response.
+### Create and read accounts
 
-### Identifier
+Account creation establishes the loyalty container. Clients usually read the base account when they only need lifecycle state, or account details when they need a richer assembled view.
 
-Identifiers are external handles such as card numbers, barcodes, or aliases that resolve an account. In the account surface, the identifier story is account-scoped: resolving an account, attaching identifiers to an account, and working through account workflows that start from that identifier.
+### Resolve and maintain identifiers
 
-Bulk identifier generation, batch polling, and identifier export are documented separately under [Account Identifiers](/usage/account-identifiers).
+Identifier routes are used when an account is known by an external handle. In account context, identifiers support lookup, attachment, replacement, lock, and unlock workflows. Use the separate Account Identifiers guide when the task is batch generation, batch status, or export.
 
-### Balance and reservation state
+### Inspect balances
 
-The balance view includes total points and currently locked points. Locked points are points reserved for an in-flight operation and therefore not fully spendable at that moment.
+Balance routes expose total points, locked points, and currency-converted views derived from the current points state. Treat locked points as temporarily unavailable rather than removed.
 
-### Membership
+### Manage memberships
 
-Membership links a user to an account. The account surface exposes these operations because they are usually performed in account context.
+Membership routes sit under the account surface because the account is normally the anchor for the relationship. Use them for account-linked membership creation, reads, removal, and opt-in updates.
 
-### Account transaction
+### Submit account-linked transactions
 
-Account transactions are commercial operations attached to an account. They are related to bookings, but they are not the same thing.
+Use account transaction routes when a receipt should affect one known loyalty account. Preview before create when the channel needs confidence about rating or spend behavior before committing the write.
 
-### Account coupon
+### Read account coupons
 
-Account coupons are the coupon-domain view of what an account can currently see, activate, preview, or redeem.
+Use account coupon views when the integration needs to show what an account can see, activate, preview, redeem, or review without switching to coupon administration flows.
 
-## Common Workflows
+## Client-Relevant Caveats
 
-### Create an account and read it back
-
-Account creation establishes the loyalty container. After that, clients typically read either:
-
-- the base account when they only need core state
-- the details view when they need the richer account context in one response
-
-### Resolve or attach identifiers
-
-Use identifiers when the account is known by a card, code, or similar external handle. Identifier operations are often part of onboarding, replacement, and account-lookup flows.
-
-If the task is generating pools of identifiers, monitoring batch progress, or exporting generated codes, use [Account Identifiers](/usage/account-identifiers) and the [Account Identifiers API reference](/account-identifiers) instead of the broader account guide.
-
-### Inspect balances and reservation-sensitive state
-
-Use the balance endpoints when you need:
-
-- current points
-- currently locked points
-- currency-converted views derived from the points state
-
-Treat locked points as temporarily unavailable rather than deleted or lost.
-
-### Work with memberships in account context
-
-Membership operations are grouped under the account surface because the account is usually the anchor for the relationship. This is the right surface for create, read, update, and delete membership flows tied to one account.
-
-### Preview, create, and search account transactions
-
-Transactions can be previewed before committing. Once booked, they become part of the wider account activity story, but that does not mean every transaction is immediately visible everywhere at the same time.
-
-### Read account coupons and redemption history
-
-Use the account-facing coupon views when the integration needs to show what this account can redeem, inspect coupon state, or review coupon redemptions without switching to coupon-catalog administration flows.
-
-## Client-Relevant Caveats and Constraints
-
-- The account surface is federated. Some responses are composed from multiple backing domains, so read-after-write timing can vary by operation.
+- The account surface is federated. Some responses are assembled from multiple backing domains, so read-after-write timing can vary by operation.
 - Account status matters. Some flows only work for `ACTIVE` or `LOCKED` accounts.
-- Membership creation should be treated as eventually consistent. A successful write request may not mean the resulting membership is immediately visible on the next read.
+- Membership creation should be treated as eventually consistent. A successful write may not be visible on every read path immediately.
 - Transactions and bookings are related but not interchangeable. Transaction writes can later materialize as booking-side account history.
-- Currency balance is derived from the current points state and rating configuration. It should not be treated as a separate stored currency wallet.
-- Account coupons are coupon-domain behavior shown in account context. For coupon lifecycle and rule behavior, see [Coupon Service](/usage/coupon-service).
+- Currency balance is derived from points and rating configuration. It is not a separate stored currency wallet.
+- Account coupons are coupon-domain behavior shown in account context. For coupon lifecycle and rule behavior, see [Coupon Service](/guides/usage/capabilities/coupon-service).
 
-## Related Reference and Next Steps
+## Related Guides and References
 
 - [Account API reference](/account) for endpoints and schemas
-- [Identify a Customer at POS or Checkout](/guides/usage/scenarios/identify-a-customer) for account and identifier resolution patterns
+- [Identify a Customer at POS or Checkout](/guides/usage/scenarios/identify-a-customer-at-pos-or-checkout) for account and identifier resolution patterns
+- [Customer Registration and Onboarding](/guides/usage/scenarios/customer-registration-and-onboarding) for account, user, and membership setup
 - [Send Earn Transactions](/guides/usage/scenarios/send-earn-transactions) for account-linked purchase flows
 - [Pay With Points](/guides/usage/scenarios/pay-with-points) for balance-sensitive spend flows
 - [Account Identifiers](/guides/usage/capabilities/account-identifiers) for identifier inventory, batch generation, and batch export workflows
-- [Account Identifiers API reference](/account-identifiers) for standalone identifier-management endpoints
-- [Coupon Service](/guides/usage/capabilities/coupon-service) for coupon and account-coupon behavior
 - [User Service](/guides/usage/capabilities/user-service) when the adjacent workflow is user registration or profile management

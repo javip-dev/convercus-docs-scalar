@@ -2,12 +2,13 @@
 
 ## What This Scenario Covers
 
-Use this page when you need to submit a purchase so Convercus can rate it as an earn transaction.
+Use this page when you need to submit a completed purchase so Convercus can rate it as an earn transaction.
 
 This scenario focuses on:
 
-- choosing the correct write path
+- choosing the correct transaction path
 - deciding when to preview
+- preserving stable identifiers for duplicate handling and reconciliation
 - understanding which receipt-level business rules matter before submission
 
 ## When To Use It
@@ -16,7 +17,8 @@ Use this scenario when:
 
 - a completed purchase should award loyalty value
 - a POS or webshop sends a receipt to Convercus
-- you need to validate the effect before committing the write
+- the purchase may be account-linked or anonymous
+- the channel needs to validate the expected effect before committing the write
 
 ## Actors and Inputs
 
@@ -24,13 +26,14 @@ Use this scenario when:
 - program and interaction context
 - account or identifier when the purchase is loyalty-connected
 - stable external transaction reference when available
+- line items, totals, product identifiers, and partner/store context
 
 ## Recommended Flow
 
 ```mermaid
 flowchart TD
     A[Completed receipt] --> B{Loyalty account known?}
-    B -->|No| C[Use transaction flow without account context]
+    B -->|No| C[Use standalone transaction flow]
     B -->|Yes| D[Use account-linked transaction flow]
     C --> E{Need dry run?}
     D --> E
@@ -44,9 +47,20 @@ flowchart TD
 Recommended order:
 
 1. Only send completed receipts.
-2. If you need a persisted loyalty-linked earn flow, use the account-linked transaction surface.
-3. If the downstream effect is uncertain, preview first.
-4. Persist only after totals, identifiers, and transaction context are internally consistent.
+2. If the receipt is tied to a loyalty account, use the account-linked transaction surface.
+3. If the receipt is not tied to an account, use the standalone transaction surface.
+4. Preview first when the expected effect is uncertain or the operator needs confirmation.
+5. Persist only after totals, identifiers, and transaction context are internally consistent.
+
+## Key Endpoints and Fields
+
+| Step | Use | Endpoint | Key fields / notes |
+| --- | --- | --- | --- |
+| 1 | Preview an anonymous or non-account transaction | `POST /transactions/preview` | `externalId`, transaction type, receipt totals, line items, product identifiers, partner/store/interaction context. |
+| 2 | Create an anonymous or non-account transaction | `POST /transactions` | Use after preview or when the channel is ready to commit. Keep `externalId` stable and unique. |
+| 3 | Preview an account-linked transaction | `POST /accounts/{accountId}/transactions/preview` | `accountId`, `externalId`, `EARNTRANSACTION`, receipt totals, line items, product identifiers, partner/store/interaction context. |
+| 4 | Create an account-linked transaction | `POST /accounts/{accountId}/transactions` | Commits the earn flow for the account. Allow short read-after-write lag. |
+| 5 | Read by external reference after submission | `GET /transactions?externalId=...` | Use the same external reference supplied by the source system. |
 
 ## Key Decisions
 
@@ -60,7 +74,7 @@ Use preview when the client needs to validate likely outcome without publishing 
 
 ### What should be stable across systems?
 
-Treat the external reference and product identifiers as consistency anchors. They are how you avoid duplicate receipt handling and how product-based incentive logic stays reliable.
+Treat `externalId` and product identifiers as consistency anchors. They help avoid duplicate receipt handling and keep product-based incentive logic reliable.
 
 ## Failure Modes and Edge Cases
 

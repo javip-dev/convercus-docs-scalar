@@ -1,43 +1,68 @@
 # Webhook Service
 
-The Webhook Service lets programs subscribe to domain events, review delivery results, and bootstrap the Convercus Analytics integration. It sits on top of an asynchronous delivery pipeline, so writes are accepted first and the worker services converge the stored state afterward. For the contract surface, see the [Webhook API reference](/webhooks).
+The Webhook Service sends Convercus domain events to external systems. Programs define subscriptions, Convercus creates delivery actions when matching events occur, and clients can inspect delivery history or retry failed deliveries. For the contract surface, see the [Webhook API reference](/webhooks).
 
 ## What This Capability Does
 
-- create and maintain webhook subscriptions for a program
-- list the event catalog and the available domain types
-- inspect delivery actions, delivery history, and aggregated operations
-- retry failed deliveries, either one at a time or in batches
-- generate the webhook bundle needed to wire Convercus Analytics
+Use the Webhook Service to:
 
-## Key Concepts
+- create and maintain event subscriptions for a program
+- discover supported event types and domain types
+- inspect delivery attempts and delivery history
+- pause, resume, empty, or retry subscription queues
+- retry one failed delivery action
+- review dated delivery operation aggregates
+- create the predefined Convercus Analytics webhook bundle
 
-`Webhook subscription` is the rule that maps a program event to a target URL. `Action` is one delivery attempt created from a matching event. `Delivery history` records the outcome and state changes for each action. `Event catalog` is the set of supported domain events, and `Operations` are the daily aggregated counts used for reporting.
+## When To Use This Surface
 
-`All routes are program-scoped.` Clients must send the current program context, and subscription changes only become visible everywhere after the delivery pipeline finishes reconciling the new state.
+Use this surface when an external system needs to react to Convercus events without polling. Typical consumers include analytics pipelines, integration middleware, customer-data platforms, support tooling, and back-office systems that need event-driven updates.
 
-## Common Workflows
+Do not use this surface to create new event types. Clients can subscribe to supported events, but they cannot extend the event catalog through the public API.
 
-### Create Or Change A Subscription
+## Main Objects This Surface Works With
 
-Use the subscription endpoints to define the target URL, event, and optional queue behavior. The API validates that the event exists in the catalog and that the target URL is unique within the program. Because the underlying persistence is event-driven, a successful write does not mean every read path has converged yet.
+- Webhook subscription: maps one supported event to a target URL and queue behavior.
+- Action: one delivery attempt created from a matching event.
+- Delivery history: state and outcome records for delivery attempts.
+- Event catalog: supported events and domain types available for subscription.
+- Operations: dated aggregate counts for delivery activity.
 
-### Retry A Failed Delivery
+## High-Value Workflows
 
-Use the action retry endpoint when one delivery has failed and should be retried immediately. Use the subscription retry endpoint when you want to retry all failed actions for a subscription. Both flows re-enter the asynchronous delivery pipeline rather than replaying the HTTP request inline.
+### Create or change a subscription
+
+Use `POST /webhooks/action-config` to create a subscription. Use `PATCH /webhooks/action-config/{id}` for partial changes and `PUT /webhooks/action-config/{id}` when replacing the subscription configuration.
+
+The subscription defines the event, target URL, and queue behavior. The API validates that the event exists in the catalog and that the target URL is unique within the program.
+
+### Inspect the event catalog
+
+Use `GET /webhooks/event` to list supported events and `GET /webhooks/domain-type` to list the supported domain groupings. Use these reads before building configuration screens or validating client-side subscription choices.
+
+### Inspect delivery activity
+
+Use `GET /webhooks/action` for delivery attempts, `GET /webhooks/history` for delivery history, and `GET /webhooks/operations` for dated aggregate counts. Use these together when troubleshooting whether an event matched a subscription, whether delivery was attempted, and what the latest outcome was.
+
+### Retry failed delivery
+
+Use `POST /webhooks/action/retry/{actionId}` to retry one failed action. Use `POST /webhooks/action-config/{id}/retry` to retry failed actions for one subscription.
+
+Retries re-enter the delivery pipeline; they do not replay the outgoing HTTP request inline during the API call.
 
 ### Bootstrap Convercus Analytics
 
-The analytics integration endpoint creates a generated bundle of webhook subscriptions for Convercus Analytics. Treat it as setup rather than routine subscription management, because it creates many ActionConfig records at once and stores the integration API key on each generated subscription.
+Use `POST /webhooks/integration/convercus-analytics` when setting up the predefined webhook bundle for Convercus Analytics. Treat this as setup automation rather than routine subscription management.
 
-## Client-Relevant Caveats And Constraints
+## Client-Relevant Caveats
 
 - Subscription changes are asynchronous. Reads can briefly lag after create, update, or delete operations.
-- The event catalog is static and seeded from service data at startup. Clients cannot add new supported events through the public API.
+- The event catalog is static from the client perspective. Clients cannot add new supported events through the public API.
 - Delivery retries are delayed by the worker pipeline, so a failure is not immediately retried in place.
-- The operations endpoint is a dated aggregate report, not a raw history feed.
-- The analytics delete route uses the contract path spelling `concercus`, so clients must call the published path exactly.
+- The operations endpoint is an aggregate report, not a raw history feed.
+- The analytics delete route uses the published path spelling `DELETE /webhooks/integration/concercus-analytics/{alias}`. Call the contract path exactly as documented.
 
-## Related Reference And Next Steps
+## Related Guides and References
 
 - [Webhook API reference](/webhooks) for endpoint and schema details
+- [Workflow Service](/guides/usage/capabilities/workflow-service) when the event response should trigger Convercus-side automation

@@ -2,7 +2,9 @@
 
 ## What This Scenario Covers
 
-Use this page when a channel needs to change customer profile data, consent state, or other registration-linked details after onboarding.
+Use this page when a channel needs to change customer profile data, consent state, membership opt-ins, or other registration-linked details after onboarding.
+
+Profile data and opt-ins are related in the customer experience, but they are not the same API concern. Profile fields belong to the user surface; account-linked opt-ins belong to membership state in account context.
 
 ## When To Use It
 
@@ -11,11 +13,13 @@ Use this scenario when:
 - a customer edits profile data in app or webshop
 - support staff corrects customer information
 - a channel needs to update opt-ins on an existing membership
+- the integration must decide between partial update and full replacement behavior
 
 ## Actors and Inputs
 
-- user id and, when relevant, account and membership ids
-- updated profile fields
+- user id
+- account id and membership id when opt-ins are changing
+- changed profile fields
 - full opt-in set when the write path expects replacement semantics
 - `interaction-id`
 
@@ -24,13 +28,33 @@ Use this scenario when:
 ```mermaid
 flowchart TD
     A[Need to update customer data] --> B{Profile fields or opt-ins?}
-    B -->|Profile| C[Choose replace vs partial update intentionally]
-    B -->|Opt-ins| D[Read current membership state]
-    C --> E[Submit user update]
-    D --> F[Submit full opt-in set when required]
-    E --> G[Confirm resulting state]
-    F --> G
+    B -->|Profile| C{Partial change or full replacement?}
+    C -->|Partial| D[Patch user]
+    C -->|Full replacement| E[Replace user]
+    B -->|Opt-ins| F[Read current membership state]
+    F --> G[Submit opt-in update]
+    D --> H[Confirm resulting state]
+    E --> H
+    G --> H
 ```
+
+Recommended order:
+
+1. Decide whether the change belongs to user profile state or membership opt-in state.
+2. Use partial profile update when the client only owns changed fields.
+3. Use full replacement only when the client owns the full profile state.
+4. Read current membership state before changing opt-ins when the client needs to preserve existing choices.
+5. Confirm the resulting state when the UI or downstream process depends on it.
+
+## Key Endpoints and Fields
+
+| Step | Use | Endpoint | Key fields / notes |
+| --- | --- | --- | --- |
+| 1 | Partially update profile fields | `PATCH /v2/users/{userId}` | `interaction-id`, changed profile fields, changed custom properties when supported by the contract. |
+| 2 | Replace the full profile | `PUT /v2/users/{userId}` | `interaction-id`, `emailAddress`, all fields the client intends to preserve. |
+| 3 | Read registration completion | `GET /v2/users/{userId}/registrationdata` | Inspect `completedAt` when completion state matters after profile changes. |
+| 4 | Read membership before opt-in change | `GET /accounts/{accountId}/memberships/{membershipId}` | `accountId`, `membershipId`; use the current opt-in set to avoid accidental removal. |
+| 5 | Update membership opt-ins | `PATCH /v2/accounts/{accountId}/memberships/{membershipId}` | Opt-in fields only; treat omitted opt-ins according to the API contract. |
 
 ## Key Decisions
 
@@ -40,7 +64,7 @@ Use full replace only when the client intentionally owns the full current state.
 
 ### Why are opt-in writes special?
 
-Membership-linked opt-in updates are easy to misuse because some flows behave like full replacement rather than additive patching. Treat them as state replacement unless your verified contract says otherwise.
+Membership-linked opt-in updates are easy to misuse because some flows behave like full replacement rather than additive patching. Treat them as state replacement unless the verified contract says otherwise.
 
 ### What about custom properties?
 
