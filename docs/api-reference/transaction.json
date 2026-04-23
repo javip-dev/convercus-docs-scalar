@@ -213,12 +213,12 @@
             "type": "string"
           },
           "discountReason": {
-            "description": "Printable discount reason shown to end customers",
+            "description": "Human-readable discount label intended to be shown to end customers. Example: Employee discount 2026.",
             "example": "Employee discount 2026",
             "type": "string"
           },
           "discountType": {
-            "description": "Machine-readable discount classification",
+            "description": "Machine-readable discount classification used for reporting and rule evaluation. Example: EMPLOYEE, PROMO. Should be consistent across the program.",
             "example": "EMPLOYEE",
             "type": "string"
           },
@@ -233,7 +233,7 @@
             "type": "string"
           },
           "listPrice": {
-            "description": "Single item price before discount",
+            "description": "Regular unit price of a single item before any discounts are applied. Together with actualSalesUnitPrice this allows Convercus to derive the per-unit discount amount.",
             "example": 5.99,
             "format": "double",
             "type": "number"
@@ -259,7 +259,7 @@
             "type": "string"
           },
           "originalAmount": {
-            "description": "Total amount before discount",
+            "description": "Total line-item amount before discounts (equivalent to listPrice × quantity). Together with extendedAmount this allows Convercus to derive the total discount for the line.",
             "example": 23.96,
             "format": "double",
             "type": "number"
@@ -440,13 +440,13 @@
             "$ref": "#/components/schemas/LinkedTransaction"
           },
           "locked": {
-            "description": "True if valuetime is in the future, otherwise false",
+            "description": "True when valueTime is set to a future date. A locked transaction has points reserved but not yet active on the account. The account balance does not reflect these points until the value date is reached. Omitting valueTime on earn transactions avoids this state entirely.",
             "example": false,
             "type": "boolean"
           },
           "partner": { "$ref": "#/components/schemas/Partner" },
           "pointRelevantAmount": {
-            "description": "Amount (of currency) that has been passed to this transaction",
+            "description": "Portion of amount that was eligible for points calculation after program exclusion rules were applied. May be lower than amount when line items are excluded by merchandise group, product blacklist, or other program rules. Use this field — not amount — to understand how many points were earned.",
             "example": 19.95,
             "format": "double",
             "type": "number"
@@ -501,7 +501,7 @@
           "amount": { "example": 19.95, "format": "double", "type": "number" },
           "currencyCode": { "example": "EUR", "type": "string" },
           "externalId": {
-            "description": "External reference to uniquely identify this transaction in external systems. E.g. bon_id or webshop_transactionID",
+            "description": "Stable receipt or Bon-ID from the point-of-sale system (stored internally as billNo). Must be unique per program. Reusing the same value is rejected to prevent double incentivization. Keep this reference consistent across channels — downstream reconciliation and duplicate-handling depend on it.",
             "example": "bon_id_123456",
             "type": "string"
           },
@@ -529,7 +529,7 @@
             "type": "array"
           },
           "transactionTime": {
-            "description": "Date and time when the transaction is created as ISO-8601.",
+            "description": "ISO-8601 datetime of the physical purchase event at the point of sale (the timestamp printed on the receipt). When omitted on account-linked transactions the service defaults to the processing time. Use UTC or include a timezone offset — e.g. 2025-04-08T10:50:00Z or 2025-04-08T10:50:00+02:00.",
             "example": "2019-02-18T12:45:23.000Z",
             "type": "string"
           },
@@ -544,7 +544,7 @@
             "type": "string"
           },
           "valueTime": {
-            "description": "Value date of the transaction. Is in future for locked transactions as ISO-8601.",
+            "description": "ISO-8601 datetime when booked points become active on the account. For standalone retail transactions, omit this field to default to the processing time (standard immediate-earn behaviour). For account-linked earn transactions the service defaults valueTime to the transactionTime when this field is absent. Set to a future date only when delayed point activation is intentional — the response will carry locked: true and the account will not reflect the points until that date.",
             "example": "2019-02-18T12:45:23.000Z",
             "type": "string"
           }

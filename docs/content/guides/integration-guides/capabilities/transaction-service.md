@@ -51,6 +51,8 @@ When a receipt is tied to one loyalty account, use `POST /accounts/{accountId}/t
 - Receipt images are limited to 10 MB after Base64 decoding.
 - Missing partner or store projections do not fail a read; they leave enrichment incomplete.
 - Pay-with-points requests can fail for account, balance, or program-policy reasons even when the request payload is valid.
+- A `locked: true` response means `valueTime` is set to a future date — points are reserved but will not appear as active account balance until that date. Omitting `valueTime` avoids this state.
+- If both `receiptImageData` and `receiptImageUrl` are provided in the same request, `receiptImageData` is uploaded and the URL you supplied is silently replaced by the resource URL returned by the image store.
 
 ## Related Guides and References
 

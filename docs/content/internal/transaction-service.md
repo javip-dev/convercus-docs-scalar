@@ -192,6 +192,33 @@ The practical consequence is that a successful create response does not guarante
 - `account-core` must report the account as active for the relevant transaction type.
 - Transaction lookup and list enrichment depend on cached program projections; stale projections can temporarily affect partner/store hydration.
 - The transaction bootstrap path uses lazy initialization and only marks readiness after the delayed binding start completes in non-test profiles.
+- **`externalId` / `billNo` naming split.** The field is called `externalId` in the API request and response. Internally it is stored as `billNo` (MongoDB compound indices are `idx_program_billNo` and `idx_partnerId_billNo`; the duplicate-guard calls `verifyBillNoUniqueness(billNo, …)`). `DomainToApiConvert` maps `transaction.getBillNo()` back to `externalId` on the way out. The two names refer to the same value — the receipt number from the point-of-sale system.
+- **`customTransactionId` deduplication lock.** An optional `customTransactionId` query parameter is accepted on all transaction create endpoints (retail `POST /v2/transactions`, account-linked `POST /v2/accounts/{accountId}/transactions`, and the v3 account variant). When provided it is used as the `transactionId` and a distributed lock keyed `transaction-<customTransactionId>` is held for 5 minutes (`PT5M`). A second create request arriving with the same value while the lock is held is rejected immediately with `TransactionDuplicatedException`. When omitted the service generates a UUID. This parameter is not currently documented in the public IP reference because surfacing it requires a coordinated API contract change.
+- **`valueTime` defaults differ between retail and account-linked paths.** For standalone retail transactions (`POST /v2/transactions`), `valueTime` is passed through as-is from the request; if absent it remains null and the persistence layer records it as such. For account-linked earn transactions (`POST /v2/accounts/{accountId}/transactions`), `AccountTransactionService` explicitly defaults `valueTime` to `transactionTime` (and `transactionTime` to `LocalDateTime.now()` if also absent) before processing. This means omitting both dates on an account-linked earn will produce a transaction with `transactionTime` and `valueTime` both set to the server processing time — immediate earn, never locked.
+- **`locked: true` means points are reserved but not active.** When `valueTime` is in the future the response carries `locked: true`. The account balance does not reflect these points until the value date is reached. Downstream reads of account balance immediately after a locked transaction create will not show the earned points. This state is only reached intentionally by setting a future `valueTime`; both retail and account-linked paths honour it.
+- **`amount` vs `pointRelevantAmount` in the response.** `amount` is the total receipt value exactly as submitted. `pointRelevantAmount` is the portion of that amount that was eligible for points calculation after the rating engine applied exclusion rules (merchandise group blacklists, product exclusions, etc.). These two values diverge whenever any line items are excluded from earning. Use `pointRelevantAmount` — not `amount` — to understand the basis on which points were calculated. Neither field is the points count itself; `points` at the transaction level carries the earned point total.
+- **Root-level `taxRate` is deprecated.** The `taxRate` field on `TransactionData` has been superseded by per-`lineItem` `taxRate`. The field is still accepted and stored but carries no guarantee of continued support. Move tax information to the `taxRate` on each `LineItemData` entry.
+
+## Receipt Image Handling
+
+The service supports two ways to attach a receipt image. Only one should be relied on per request.
+
+### `receiptImageData` — upload via service
+
+Send the image as a Base64-encoded string. The service decodes the string, validates that the decoded byte size does not exceed 10 MB, uploads the bytes to `resourcestore-core`, and replaces the `receiptImageUrl` field on the persisted transaction with the resulting resource URL. This is the recommended path when the integration does not independently host images.
+
+Key constraints proven from `ResourceStoreService.validateSize` and `EarnTransactionDelegate.publishTransaction`:
+
+- The 10 MB cap applies to the **decoded byte array**, not the Base64 string. Base64 encoding adds approximately 33% overhead, so a Base64 string larger than roughly 13.3 MB will exceed the limit. The error code on violation is `IMAGE_LIMIT_EXCEEDED`.
+- The upload only runs on `Action.EXECUTE`. On preview requests (`Action.SIMULATE`) `receiptImageData` is silently skipped — no upload occurs, no error is raised, and the preview response will not carry a `receiptImageUrl`.
+
+### `receiptImageUrl` — direct URL reference
+
+Send a URL pointing to an image already hosted externally. The service stores the URL as-is without fetching or validating the image content. The `@ValidUrl` constraint on the field enforces syntactic URL validity — a malformed URL causes a 400 response before the transaction is processed.
+
+### Priority when both fields are provided
+
+If both `receiptImageData` and `receiptImageUrl` are present in the same request, `receiptImageData` takes priority. The service processes and uploads the image data, and the resulting resource URL overwrites whatever was supplied in `receiptImageUrl`. The client-supplied URL is silently discarded. Do not rely on sending both fields simultaneously.
 
 ## Related Specs and Adjacent Domains
 
