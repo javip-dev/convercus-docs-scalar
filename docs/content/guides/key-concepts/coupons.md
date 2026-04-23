@@ -13,7 +13,7 @@ Coupon flows are not just about whether an offer exists. Integrations usually ne
 - **Transaction**: Some coupons are transaction-triggered and need transaction context rather than a standalone manual redemption path.
 - **Rule evaluation**: Visibility and redeemability are not always the same check.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - define and manage coupon catalog entries
 - assign campaign coupons to accounts

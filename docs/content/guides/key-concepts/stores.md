@@ -13,7 +13,7 @@ Stores let a program represent physical or digital outlets more precisely. They 
 - **Transaction**: Transaction reads can include store context when the program projection resolves it.
 - **Coupon**: Coupon rules may depend on store context when campaigns are outlet-specific.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - create stores under the correct partner
 - use store context for reporting and targeting

@@ -15,7 +15,7 @@ The user concept is deliberately separate from the loyalty account. That separat
 - **Registration data**: Registration completion should be read from the user-side registration data flow when it matters.
 - **Lifecycle history**: User events provide audit and support context for profile and registration activity.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - create a program-scoped user profile
 - update profile data over time

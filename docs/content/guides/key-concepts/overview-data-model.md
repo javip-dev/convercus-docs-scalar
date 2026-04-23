@@ -34,47 +34,17 @@ erDiagram
 
 ## Key Concepts At A Glance
 
-<Cards columns={3}>
-  <Card title="Account" href="/guides/key-concepts/accounts" icon="fa-regular fa-house">
-    The loyalty container used for balances, transactions, memberships, and coupon visibility.
-  </Card>
-
-  <Card title="User" href="/guides/key-concepts/users" icon="fa-solid fa-user">
-    The profile record for a person inside one program.
-  </Card>
-
-  <Card title="Membership" href="/guides/key-concepts/memberships" icon="fa-solid fa-arrows-left-right">
-    The relationship between a user and an account, including opt-ins.
-  </Card>
-</Cards>
-
-<Cards columns={3}>
-  <Card title="Partner" href="/guides/key-concepts/partners" icon="fa-solid fa-sitemap">
-    The business structure that organizes participating entities inside a program.
-  </Card>
-
-  <Card title="Store" href="/guides/key-concepts/stores" icon="fa-solid fa-store">
-    An optional outlet under a partner used for more specific reporting and targeting.
-  </Card>
-
-  <Card title="Interaction Point" href="/guides/key-concepts/interaction-points" icon="fa-solid fa-cash-register">
-    The channel or request origin context used by Convercus APIs.
-  </Card>
-</Cards>
-
-<Cards columns={3}>
-  <Card title="Transaction" href="/guides/key-concepts/transactions" icon="fa-solid fa-cart-shopping">
-    A commercial event that can be anonymous or account-linked.
-  </Card>
-
-  <Card title="Loyalty Points and Bookings" href="/guides/key-concepts/bookings" icon="fa-solid fa-piggy-bank">
-    The balance state and accounting records that reflect loyalty activity.
-  </Card>
-
-  <Card title="Coupon" href="/guides/key-concepts/coupons" icon="fa-solid fa-gift">
-    A redeemable offer definition and its account-scoped runtime behavior.
-  </Card>
-</Cards>
+| Concept | Summary |
+| --- | --- |
+| [Account](/guides/key-concepts/accounts) | The loyalty container used for balances, transactions, memberships, and coupon visibility. |
+| [User](/guides/key-concepts/users) | The profile record for a person inside one program. |
+| [Membership](/guides/key-concepts/memberships) | The relationship between a user and an account, including opt-ins. |
+| [Partner](/guides/key-concepts/partners) | The business structure that organizes participating entities inside a program. |
+| [Store](/guides/key-concepts/stores) | An optional outlet under a partner used for more specific reporting and targeting. |
+| [Interaction Point](/guides/key-concepts/interaction-points) | The channel or request origin context used by Convercus APIs. |
+| [Transaction](/guides/key-concepts/transactions) | A commercial event that can be anonymous or account-linked. |
+| [Loyalty Points and Bookings](/guides/key-concepts/bookings) | The balance state and accounting records that reflect loyalty activity. |
+| [Coupon](/guides/key-concepts/coupons) | A redeemable offer definition and its account-scoped runtime behavior. |
 
 ## Where To Go Next
 

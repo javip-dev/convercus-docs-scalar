@@ -22,7 +22,7 @@ The published account lifecycle states are:
 - **Booking**: Bookings reflect point movements on the account.
 - **Coupon**: Account-facing coupon views show what this account can currently see, activate, preview, or redeem.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - create an account as the loyalty container
 - resolve an account from an identifier

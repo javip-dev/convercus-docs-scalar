@@ -13,7 +13,7 @@ Membership is the bridge between account-first loyalty flows and person-level pr
 - **Opt-ins**: Membership is the account-context relationship object used for opt-in state in the published guides.
 - **Registration**: Membership creation is a key step in registration and onboarding flows.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - create a membership after creating the account and user
 - read memberships in account context

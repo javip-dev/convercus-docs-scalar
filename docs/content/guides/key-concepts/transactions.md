@@ -18,7 +18,7 @@ The published transaction types are:
 - **Coupon**: Coupon behavior can affect transaction outcome, especially when redemption depends on transaction context.
 - **Interaction Point**: Requests are evaluated in interaction context, which identifies where the transaction originates.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - create an earn transaction for a completed purchase
 - preview a transaction before persisting it

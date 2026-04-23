@@ -15,7 +15,7 @@ Interaction point context matters because it helps determine where an operation 
 - **Store**: An interaction point can be attached at store level when the program models outlet-specific channels.
 - **Program context**: Interaction points are managed in the programs surface of the published references.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - send `interaction-id` on published API calls
 - map each calling client or channel to the correct configured interaction point

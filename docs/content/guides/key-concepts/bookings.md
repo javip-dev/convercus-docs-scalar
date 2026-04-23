@@ -23,7 +23,7 @@ Treat the balance as current state and bookings as the historical accounting tra
 - **Coupon**: Coupon-driven incentives can contribute to booking outcomes.
 - **Balance-sensitive flows**: Locked points are not the same thing as freely spendable points.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - read current account balance before balance-sensitive actions
 - inspect bookings to understand how points moved

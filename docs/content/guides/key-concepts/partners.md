@@ -13,7 +13,7 @@ Partners help organize where loyalty activity belongs from a business perspectiv
 - **Transaction**: Transaction reads can be enriched with partner context when that structure is available.
 - **Coupon**: Coupon rules and targeting can depend on partner context.
 
-## What Integrators Usually Do With It
+## In Practice
 
 - create or update partner structures inside a program
 - use partner context for reporting and targeting
