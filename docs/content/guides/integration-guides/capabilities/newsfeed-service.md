@@ -19,6 +19,15 @@ Use the Newsfeed service when you need to:
 
 Posts are localized editorial items. They can be published immediately, scheduled for later, duplicated, or marked as deleted. Some post routes are legacy and remain visible only for older integrations.
 
+### Post kind
+
+`kind` controls how a post reaches end users and which lifecycle operations are available.
+
+| `kind` | Behaviour |
+|---|---|
+| `PUBLIC` | Visible to all accounts in the program (or filtered by `audience.partnerIds`). Supports scheduled publication via `POST /posts/:postId/schedule` and scheduled deletion via `PATCH /posts/:postId/schedule/delete`. Push notifications are broadcast to the program or partner topic at publish time. |
+| `CAMPAIGN` | Visible only to accounts that hold an explicit assignment record. Cannot be scheduled — must be published immediately via `POST /posts/:postId/publish`, which auto-assigns all accounts resolved from `audience` at that moment. Additional accounts can be assigned later via `POST /v2/posts/:postId/accounts/batch`. Push notifications are sent per assignment, not broadcast. Supports per-account content variable interpolation when the `ContentVariables` feature flag is active. |
+
 ### Post assignments
 
 Campaign posts can be assigned to individual accounts or batches of accounts. Assignment can also trigger push-notification side effects when enabled.
